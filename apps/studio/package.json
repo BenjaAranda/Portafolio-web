@@ -11,14 +11,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "sanity": "6.23.0",
+    "sanity": "6.27.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "styled-components": "^6.1.15"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@types/node": "^22.20.4",
+    "@types/node": "^22.20.7",
     "typescript": "^5.9.0",
-    "@types/react": "^19.0.0"
+    "@types/react": "^19.3.3"
   }
 }
