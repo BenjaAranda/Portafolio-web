@@ -179,7 +179,7 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
       <div className="profile-stage">
         <section id="perfil" className="profile-intro shell">
           <div className="profile-identity">
-            <p className="profile-role">{es ? 'Desarrollador junior' : 'Junior developer'}</p>
+            <p className="profile-role">{es ? 'Analista programador junior' : 'Junior software developer'}</p>
             <h1>{data.settings?.name || 'Tu nombre'}</h1>
             <p className="profile-specialty">{local(data.profile?.role, locale)}</p>
             <p className="profile-summary">{local(data.profile?.introduction, locale)}</p>

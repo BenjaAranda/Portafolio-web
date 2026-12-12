@@ -25,7 +25,7 @@
 ## Requiere contenido o cuentas del propietario
 
 - [x] Corregir avisos altos de dependencias indirectas mediante actualizaciones acotadas; auditoría reducida de 13 a 6 avisos moderados.
-- [ ] Resolver aviso de uuid vía typeid-js y sus dependientes del editor (6 avisos moderados). Verificar compatibilidad antes de cambiar de versión principal.
+- [x] Resolver aviso de uuid vía typeid-js y sus dependientes del editor. Resuelto el 12 de noviembre de 2026: la auditoría pasa sin hallazgos (ver security-exceptions.md) y CI ejecuta `npm audit --audit-level=low` sin excepciones.
 - [x] Nombre profesional, correo, CV en español y enlaces reales de LinkedIn/GitHub.
 - [x] Siete casos bilingües: BecasFind, SIVIS, LevelUP React, LevelUP Móvil, CasosPrueba, Departamento T7 y Portafolio Web, con capturas identificadas por su origen.
 - [x] Revisar dependencias y configuración de BecasFind, ScraperBecasFind, LevelUP React, backend Java, app Android, backend Flask y CasosPrueba; incorporar Playwright y el stack omitido.
@@ -36,7 +36,7 @@
 - [x] Leer LinkedIn mediante sesión disponible: perfil, educación, experiencias, ocho credenciales y aptitudes.
 - [x] Reorganizar stack, retirar eslóganes ES/EN e incorporar logos y certificados desplegables.
 - [x] Incorporar la fotografía personal y el material de Departamento T7 entregados por el propietario.
-- [ ] CV en inglés y revisión de traducciones. El CV en español ya está publicado.
+- [ ] Revisión de traducciones del CV en inglés. Ambos CV (español e inglés) ya están publicados en Sanity.
 - [x] Práctica MasterBase, fechas y tres cursos sustentados por el informe y sus certificados.
 - [x] Incorporar enlaces publicados de EF SET, MCCR y validación de Duoc; conservar evidencias locales MasterBase.
 - [ ] Recibir archivos o enlaces de los cursos Santander si se desea mostrar el documento.

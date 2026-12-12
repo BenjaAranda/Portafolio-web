@@ -82,3 +82,9 @@ Diseño: fondo de presentación azul #183a4b, panel #234959, acción menta #b4e8
 Plan de diseño: conservar blanco #ffffff, tinta #243746, azul #183a4b, panel #234959, menta #b4e8dc y fondo suave #f1f5f6. Segoe UI para títulos e interfaz, textos alineados a la izquierda. BecasFind ocupa la fila principal en escritorio; SIVIS y LevelUP comparten la siguiente. En móvil, una columna. Las interfaces reales aportan identidad sin añadir decoraciones genéricas.
 
 Seis imágenes WebP locales, aproximadamente 411 KiB en total, con carga diferida salvo la portada del detalle. Se preservan los encuadres completos (object-fit contain), se ofrecen pies de imagen bilingües y apertura de galerías a tamaño completo. Solo se aceptan rutas locales estrictas bajo /projects y el CDN de Sanity. Las fuentes de investigación permanecen en backups, fuera del control de versiones y de la carpeta pública.
+
+## Actualización · 12 de diciembre de 2026
+
+- El listado de certificaciones del sitio tiene 13 entradas, tanto en `seed.ts` como en el CMS. El recuento de nueve de la sección del 20 de septiembre describe la revisión de entonces y no se modifica.
+- El CV en inglés ya está publicado en Sanity (campo `cvEn`) y la página `/en` lo enlaza.
+- Experiencia de Walmart Chile: se retira la abreviatura «RC», que no estaba explicada. Confirmar el nombre completo del sistema antes de volver a incluirla.

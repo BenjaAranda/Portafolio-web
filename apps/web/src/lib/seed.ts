@@ -547,8 +547,8 @@ export const seed: Portfolio = {
       title: { es: 'Bodeguero', en: 'Warehouse assistant' },
       period: { es: 'Ene. – mar. 2026', en: 'Jan – Mar 2026' },
       description: {
-        es: 'Control de inventarios mediante sistemas internos, registro en RC, recepción de camiones y control de productos. Contrato temporal en la Región de Valparaíso.',
-        en: 'Inventory control using internal systems, RC records, truck reception and product checks. Temporary position in the Valparaíso Region.',
+        es: 'Control de inventarios y registro de datos en sistemas internos, recepción de camiones y control de productos. Contrato temporal en la Región de Valparaíso.',
+        en: 'Inventory control and data records in internal systems, truck reception and product checks. Temporary position in the Valparaíso Region.',
       },
     },
     {
