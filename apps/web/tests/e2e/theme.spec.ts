@@ -35,16 +35,16 @@ test('dark mode has no WCAG A/AA violations', async ({ page }) => {
   }
 });
 
-test('opening one credential does not stretch the other cards', async ({ page }) => {
+test('opening one credential ID does not stretch the other cards', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/es');
   const cards = page.locator('.credential-card');
   const heights = () =>
     cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
   const before = await heights();
-  const opened = page.locator('.credential-card:has(.certificate-preview)').first();
+  const opened = page.locator('.credential-card:has(.credential-details)').first();
   const index = await opened.evaluate((el) => [...el.parentElement!.children].indexOf(el));
-  await opened.locator('.certificate-preview summary').click();
+  await opened.locator('.credential-details summary').click();
   const after = await heights();
   after.forEach((h, i) => {
     if (i === index) expect(h).toBeGreaterThan(before[i]);

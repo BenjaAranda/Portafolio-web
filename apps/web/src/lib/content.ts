@@ -21,7 +21,7 @@ const query = `{
   "skills": *[_type == "skillGroup"] | order(order asc){_id,title,description,technologies,learning},
   "experience": *[_type == "experience"] | order(order asc){_id,organization,title,period,description},
   "education": *[_type == "education"] | order(order asc){_id,organization,title,period,description},
-  "certifications": *[_type == "certification"] | order(order asc){_id,title,issuer,date,expires,credentialId,url,"file": file.asset->url,"image": image${asset}}
+  "certifications": *[_type == "certification"] | order(order asc){_id,title,issuer,description,date,expires,credentialId,url,"file": file.asset->url,"image": image${asset}}
 }`;
 export const getPortfolio = cache(async () => {
   if (!cmsConfigured) return seed;

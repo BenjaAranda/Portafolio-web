@@ -59,7 +59,16 @@ export const seed: Portfolio = {
         es: 'Frontend React, TypeScript, Vite y Tailwind CSS conectado a una API Spring Boot con Spring Security, JPA y PostgreSQL. El catálogo contempla búsqueda libre, combinación y limpieza de filtros, paginación, estados de carga, resultados vacíos, manejo de errores y una ficha con requisitos y enlace oficial. Incluye administración, importación CSV y pruebas E2E con Playwright; la recopilación usa Python y Scrapy en un repositorio complementario.',
         en: 'React, TypeScript, Vite and Tailwind CSS frontend connected to a Spring Boot API with Spring Security, JPA and PostgreSQL. The catalogue covers free-text search, combinable and removable filters, pagination, loading, empty and error states, plus a detailed listing with requirements and the official application link. It includes administration, CSV imports and Playwright E2E tests; collection uses Python and Scrapy in a companion repository.',
       },
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Spring Boot', 'PostgreSQL', 'Playwright', 'Python', 'Scrapy'],
+      technologies: [
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'Spring Boot',
+        'PostgreSQL',
+        'Playwright',
+        'Python',
+        'Scrapy',
+      ],
       repository: 'https://github.com/BenjaAranda/BecasFind',
       image: {
         url: '/projects/becasfind/inicio.webp',
@@ -444,7 +453,15 @@ export const seed: Portfolio = {
         es: 'La versión local compila y muestra siete casos bilingües. El código tiene pruebas de datos y navegación; la publicación en producción y la conexión del CMS siguen pendientes.',
         en: 'The local version builds and displays seven bilingual case studies. It includes data and navigation tests; production deployment and CMS connection are still pending.',
       },
-      technologies: ['Next.js', 'React', 'TypeScript', 'CSS', 'Playwright', 'Sanity', 'GitHub Actions'],
+      technologies: [
+        'Next.js',
+        'React',
+        'TypeScript',
+        'CSS',
+        'Playwright',
+        'Sanity',
+        'GitHub Actions',
+      ],
       repository: 'https://github.com/BenjaAranda/Portafolio-web',
       image: {
         url: '/projects/portafolio-web/inicio.webp',
@@ -463,7 +480,16 @@ export const seed: Portfolio = {
         es: 'Interfaces web, componentes, formularios y navegación.',
         en: 'Web interfaces, components, forms and navigation.',
       },
-      technologies: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'Tailwind CSS', 'React Router'],
+      technologies: [
+        'React',
+        'TypeScript',
+        'JavaScript',
+        'HTML',
+        'CSS',
+        'Bootstrap',
+        'Tailwind CSS',
+        'React Router',
+      ],
     },
     {
       _id: 'backend',
@@ -472,7 +498,15 @@ export const seed: Portfolio = {
         es: 'APIs REST, autenticación y persistencia en proyectos web y móvil.',
         en: 'REST APIs, authentication and persistence across web and mobile projects.',
       },
-      technologies: ['Java', 'Spring Boot', 'Spring Security', 'JPA', 'Python', 'Flask', 'APIs REST'],
+      technologies: [
+        'Java',
+        'Spring Boot',
+        'Spring Security',
+        'JPA',
+        'Python',
+        'Flask',
+        'APIs REST',
+      ],
     },
     {
       _id: 'mobile',
@@ -481,7 +515,14 @@ export const seed: Portfolio = {
         es: 'Interfaces móviles, navegación, persistencia local y consumo de APIs.',
         en: 'Mobile interfaces, navigation, local persistence and API consumption.',
       },
-      technologies: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Navigation Compose', 'Room', 'Retrofit'],
+      technologies: [
+        'Kotlin',
+        'Jetpack Compose',
+        'Material 3',
+        'Navigation Compose',
+        'Room',
+        'Retrofit',
+      ],
     },
     {
       _id: 'automation',
@@ -508,7 +549,15 @@ export const seed: Portfolio = {
         es: 'Pruebas de componentes, flujos web E2E y escenarios BDD con datos Excel.',
         en: 'Component tests, end-to-end web flows and BDD scenarios using Excel data.',
       },
-      technologies: ['Vitest', 'Testing Library', 'Playwright', 'Selenium', 'Cucumber', 'JUnit', 'Apache POI'],
+      technologies: [
+        'Vitest',
+        'Testing Library',
+        'Playwright',
+        'Selenium',
+        'Cucumber',
+        'JUnit',
+        'Apache POI',
+      ],
     },
     {
       _id: 'tools',
@@ -591,6 +640,10 @@ export const seed: Portfolio = {
     {
       _id: 'santander-power-bi',
       title: 'Power BI',
+      description: {
+        es: 'Conexión y limpieza de datos, modelado y creación de reportes y dashboards interactivos en Power BI.',
+        en: 'Connecting and cleaning data, modelling and building interactive reports and dashboards in Power BI.',
+      },
       issuer: 'Santander Open Academy',
       date: '2026-11-28',
       credentialId: 'OA-2026-1128003704910',
@@ -599,6 +652,10 @@ export const seed: Portfolio = {
     {
       _id: 'ibm-data-analyst-career-preparation',
       title: 'Data Analyst: Career Preparation',
+      description: {
+        es: 'Preparación para el rol de analista de datos: el proceso de análisis, sus herramientas y cómo presentar hallazgos.',
+        en: 'Preparation for the data analyst role: the analysis process, its tools and how to present findings.',
+      },
       issuer: 'IBM Skills Network',
       date: '2026-11-12',
       credentialId: 'e20056f3-c3b3-416f-b6be-e798f8a13b8f',
@@ -608,6 +665,10 @@ export const seed: Portfolio = {
     {
       _id: 'ibm-python-data-science',
       title: 'Python 101 for Data Science',
+      description: {
+        es: 'Fundamentos de Python para ciencia de datos: tipos, estructuras, funciones y trabajo con datos en pandas y NumPy.',
+        en: 'Python fundamentals for data science: types, structures, functions and working with data in pandas and NumPy.',
+      },
       issuer: 'IBM Skills Network',
       date: '2026-10-23',
       credentialId: '78e638919e3645a68e24f78d1bc3c684',
@@ -617,6 +678,10 @@ export const seed: Portfolio = {
     {
       _id: 'ibm-sql-relational-databases',
       title: 'SQL and Relational Databases 101',
+      description: {
+        es: 'Bases de datos relacionales y consultas SQL: creación de tablas, filtros, funciones y uniones entre tablas.',
+        en: 'Relational databases and SQL queries: creating tables, filtering, functions and joins.',
+      },
       issuer: 'IBM Skills Network',
       date: '2026-09',
       credentialId: 'f0d0dbf99cbe43dda89d4f9f9f2f9d26',
@@ -626,6 +691,10 @@ export const seed: Portfolio = {
     {
       _id: 'excel-avanzado',
       title: 'Excel – de intermedio a avanzado',
+      description: {
+        es: 'Fórmulas avanzadas, tablas dinámicas, gráficos y herramientas de análisis para trabajar datos en Excel.',
+        en: 'Advanced formulas, pivot tables, charts and analysis tools for working with data in Excel.',
+      },
       issuer: 'Santander Open Academy',
       date: '2026-09',
       credentialId: 'OA-2026-0915003195792',
@@ -634,6 +703,10 @@ export const seed: Portfolio = {
     {
       _id: 'excel',
       title: 'Excel',
+      description: {
+        es: 'Fundamentos de Excel: fórmulas, formato, orden y filtros para organizar información.',
+        en: 'Excel fundamentals: formulas, formatting, sorting and filters to organise information.',
+      },
       issuer: 'Santander Open Academy',
       date: '2026-09',
       credentialId: 'OA-2026-0907003165390',
@@ -641,6 +714,10 @@ export const seed: Portfolio = {
     {
       _id: 'titulo',
       title: 'Analista Programador',
+      description: {
+        es: 'Título profesional en desarrollo de software, bases de datos, arquitectura, calidad y pruebas.',
+        en: 'Professional degree in software development, databases, architecture, quality and testing.',
+      },
       issuer: 'Duoc UC',
       date: '2026-08',
       credentialId: '1838109900',
@@ -649,6 +726,10 @@ export const seed: Portfolio = {
     {
       _id: 'fullstack',
       title: 'Certificación de Módulo en Programación Fullstack',
+      description: {
+        es: 'Módulo de programación Fullstack: frontend, backend y APIs REST integrados en proyectos.',
+        en: 'Full-stack programming module: frontend, backend and REST APIs integrated in projects.',
+      },
       issuer: 'Duoc UC',
       date: '2026-08',
       credentialId: '2008103743',
@@ -657,6 +738,10 @@ export const seed: Portfolio = {
     {
       _id: 'efset',
       title: 'EF SET English Certificate — B2 Upper Intermediate',
+      description: {
+        es: 'Certificación de inglés con nivel B2 Upper Intermediate según el marco común europeo (MCER).',
+        en: 'English certificate at B2 Upper Intermediate level on the Common European Framework (CEFR).',
+      },
       issuer: 'EF SET',
       date: '2026-07',
       url: 'https://cert.efset.org/NEyEWs',
@@ -664,6 +749,10 @@ export const seed: Portfolio = {
     {
       _id: 'mccr',
       title: 'MCCR MasterBase Certified Creator',
+      description: {
+        es: 'Certificación como creador en la plataforma MasterBase para diseñar y configurar soluciones.',
+        en: 'Creator certification for designing and configuring solutions on the MasterBase platform.',
+      },
       issuer: 'MasterBase',
       date: '2026-06',
       expires: '2027-06',
@@ -673,6 +762,10 @@ export const seed: Portfolio = {
     {
       _id: 'masterbase-automatizacion',
       title: 'Descubre Automatización',
+      description: {
+        es: 'Introducción a la automatización de procesos y flujos con las herramientas de MasterBase.',
+        en: 'Introduction to process and workflow automation with MasterBase tools.',
+      },
       issuer: 'MasterBase',
       date: '2026-04',
       image: {
@@ -686,6 +779,10 @@ export const seed: Portfolio = {
     {
       _id: 'masterbase-smartview-inicial',
       title: 'Smartview Inicial',
+      description: {
+        es: 'Nivel inicial de SmartView: configuración de vistas y formularios en la plataforma MasterBase.',
+        en: 'SmartView beginner level: configuring views and forms on the MasterBase platform.',
+      },
       issuer: 'MasterBase',
       date: '2026-04',
       image: {
@@ -699,6 +796,10 @@ export const seed: Portfolio = {
     {
       _id: 'masterbase-smartview-avanzado',
       title: 'Smartview Avanzado',
+      description: {
+        es: 'Nivel avanzado de SmartView: configuración de soluciones más completas en MasterBase.',
+        en: 'SmartView advanced level: configuring more complete solutions on MasterBase.',
+      },
       issuer: 'MasterBase',
       date: '2026-04',
       expires: '2027-04',

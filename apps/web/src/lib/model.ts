@@ -80,6 +80,7 @@ export const portfolioSchema = z.object({
       _id: z.string(),
       title: z.string(),
       issuer: z.string(),
+      description: translated,
       date: text,
       expires: text,
       credentialId: text,

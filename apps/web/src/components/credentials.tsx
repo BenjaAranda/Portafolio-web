@@ -4,7 +4,7 @@ import { isAllowedMedia } from '@/lib/media-url';
 import { formatCredentialDate } from '@/lib/dates';
 import { safeDocumentUrl } from '@/lib/document-url';
 import { BrandMark } from './brand-mark';
-import { Media } from './media';
+import { CertificateViewer } from './certificate-viewer';
 import { MobileCollection } from './mobile-collection';
 
 export function Credentials({
@@ -29,6 +29,9 @@ export function Credentials({
                 <span>{cert.issuer}</span>
               </div>
               <h3>{cert.title}</h3>
+              {local(cert.description, locale) ? (
+                <p className="credential-description">{local(cert.description, locale)}</p>
+              ) : null}
               <dl className="credential-dates">
                 {cert.date ? (
                   <div>
@@ -52,40 +55,37 @@ export function Credentials({
                 </details>
               ) : null}
               {primaryUrl ? (
-                <a className="text-link" href={primaryUrl} target="_blank" rel="noreferrer">
+                <a className="credential-action" href={primaryUrl} target="_blank" rel="noreferrer">
                   {!verificationUrl && certificateUrl
                     ? es
                       ? 'Abrir certificado'
                       : 'Open certificate'
                     : cert.issuer === 'Duoc UC'
-                    ? es
-                      ? 'Validar con el ID'
-                      : 'Validate using the ID'
-                    : es
-                      ? 'Ver credencial'
-                      : 'View credential'}
+                      ? es
+                        ? 'Validar con el ID'
+                        : 'Validate using the ID'
+                      : es
+                        ? 'Ver credencial'
+                        : 'View credential'}
                 </a>
               ) : null}
               {verificationUrl && certificateUrl ? (
-                <a className="text-link" href={certificateUrl} target="_blank" rel="noreferrer">
+                <a
+                  className="credential-action"
+                  href={certificateUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {es ? 'Abrir certificado' : 'Open certificate'}
                 </a>
               ) : null}
               {cert.image && isAllowedMedia(cert.image.url) ? (
-                <details className="certificate-preview">
-                  <summary>{es ? 'Ver certificado' : 'View certificate'}</summary>
-                  <a
-                    href={cert.image.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={
-                      es ? `Abrir certificado: ${cert.title}` : `Open certificate: ${cert.title}`
-                    }
-                  >
-                    <Media image={cert.image} locale={locale} />
-                  </a>
-                  <p>{local(cert.image.alt, locale)}</p>
-                </details>
+                <CertificateViewer
+                  title={cert.title}
+                  issuer={cert.issuer}
+                  image={cert.image}
+                  locale={locale}
+                />
               ) : null}
             </div>
           </article>
