@@ -1,17 +1,32 @@
-# Perfil profesional junior
+# Sistema de diseño
 
-Objetivo confirmado: mostrar capacidades, certificaciones y proyectos. No es una agencia ni una bitácora.
+Estética inspirada en la limpieza de Apple: tipografía del sistema, mucho aire, un solo color de acción y superficies que se separan por luminosidad en vez de por bordes gruesos. Todos los valores viven como variables en `apps/web/src/app/globals.css`; los componentes no usan colores sueltos.
 
-## Dirección visual
+## Temas
 
-- Blanco `#ffffff`: fondo principal.
-- Tinta azul `#243746`: texto y títulos.
-- Gris azulado `#536575`: información secundaria.
-- Verde petróleo `#176d72`: enlaces, acción principal y perfil.
-- Niebla `#f1f5f6`: estados pendientes.
-- Línea `#d6e0e5`: separación entre temas.
+El modo oscuro es el predeterminado. El botón sol/luna del encabezado cambia a modo claro y lo recuerda en `localStorage` (`portfolio-theme`). Un script en `<head>` aplica el tema antes del primer pintado para evitar parpadeos.
 
-Cambria en nombre y títulos aporta el carácter de un expediente personal; Segoe UI mantiene legibilidad en descripciones e información técnica. Títulos 29–82 px; cuerpo 14–17 px; contenido alineado a la izquierda y párrafos de hasta 70 caracteres aproximadamente.
+| Rol              | Oscuro    | Claro     |
+| ---------------- | --------- | --------- |
+| Fondo            | `#000000` | `#ffffff` |
+| Fondo elevado    | `#0a0a0b` | `#f5f5f7` |
+| Superficie       | `#161617` | `#ffffff` |
+| Superficie 2     | `#1d1d1f` | `#f5f5f7` |
+| Texto            | `#f5f5f7` | `#1d1d1f` |
+| Texto secundario | `#a1a1a6` | `#5e5e63` |
+| Texto terciario  | `#8e8e93` | `#6e6e73` |
+| Acento (enlaces) | `#2997ff` | `#0066cc` |
+| Acento (botones) | `#0071e3` | `#0071e3` |
+| Éxito            | `#30d158` | `#1a7f37` |
+
+Todas las combinaciones de texto cumplen WCAG AA (4,5:1), comprobado con axe en ambos modos.
+
+## Tipografía, forma y movimiento
+
+- Fuente del sistema (SF Pro en Apple, Segoe UI en Windows). Titulares con tracking negativo y interlineado ajustado; cuerpo cerca de 0.
+- Radios: 12 / 18 / 24 px y botones en píldora.
+- Encabezado translúcido (`backdrop-filter`) con el contenido desplazándose por debajo.
+- Retroalimentación al presionar (`scale(0.97)`), transiciones cortas sin rebote, respeto a `prefers-reduced-motion`, `prefers-reduced-transparency` y `prefers-contrast`.
 
 ## Composición elegida
 
@@ -29,6 +44,4 @@ Se descartó una ficha duplicada junto a un eslogan: repetía el nombre y priori
 
 ## Criterios
 
-No numerar secciones que no son pasos. No usar mayúsculas decorativas, cifras de experiencia inventadas, barras de nivel ni certificaciones ficticias. Estados vacíos explícitos. Datos reales del CMS cuando exista conexión. Un único acento, sin movimiento automático ni ornamentos abstractos.
-
-Aplicación de frontend-design: revisión del plan antes del código, eliminación de la ficha y adornos repetidos, y reemplazo completo de la hoja de estilos acumulada. Next.js/React: contenido en servidor, sin añadir dependencias o estado cliente para elementos estáticos.
+No numerar secciones que no son pasos. No usar cifras de experiencia inventadas, barras de nivel ni certificaciones ficticias. Estados vacíos explícitos. Datos reales del CMS cuando exista conexión. Un único acento, sin movimiento automático ni ornamentos abstractos.

@@ -99,6 +99,13 @@ const customIcons: Record<string, CustomIcon> = {
   SmartView: 'automation',
 };
 
+const darkLocalIcons = new Set(['GitHub']);
+
+function isDarkHex(hex: string) {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.22;
+}
+
 function SimpleTechnologyIcon({ icon }: { icon: SimpleIcon }) {
   return (
     <svg
@@ -106,7 +113,7 @@ function SimpleTechnologyIcon({ icon }: { icon: SimpleIcon }) {
       viewBox="0 0 24 24"
       role="presentation"
       aria-hidden="true"
-      style={{ color: `#${icon.hex}` }}
+      style={isDarkHex(icon.hex) ? undefined : { color: `#${icon.hex}` }}
     >
       <path d={icon.path} fill="currentColor" />
     </svg>
@@ -126,7 +133,10 @@ function CustomTechnologyIcon({ icon }: { icon: CustomIcon }) {
       <svg {...common}>
         <path fill="#107c41" d="M3 3h12v18H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
         <path fill="#21a366" d="M15 6h8v12h-8z" />
-        <path fill="#fff" d="m5.1 8 1.8 3L8.8 8H11l-2.9 4 3 4H8.8l-2-3.1L4.9 16H2.8l2.8-4-2.7-4h2.2Z" />
+        <path
+          fill="#fff"
+          d="m5.1 8 1.8 3L8.8 8H11l-2.9 4 3 4H8.8l-2-3.1L4.9 16H2.8l2.8-4-2.7-4h2.2Z"
+        />
         <path stroke="#fff" strokeWidth="1.1" d="M15 9h8M15 12h8M15 15h8M19 6v12" />
       </svg>
     );
@@ -137,7 +147,12 @@ function CustomTechnologyIcon({ icon }: { icon: CustomIcon }) {
       <svg {...common}>
         <ellipse cx="12" cy="5" rx="9" ry="3" fill="#36758b" />
         <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5" fill="#36758b" />
-        <path d="M3 10c0 1.7 4 3 9 3s9-1.3 9-3M3 16c0 1.7 4 3 9 3s9-1.3 9-3" fill="none" stroke="#e8f4f6" strokeWidth="1.4" />
+        <path
+          d="M3 10c0 1.7 4 3 9 3s9-1.3 9-3M3 16c0 1.7 4 3 9 3s9-1.3 9-3"
+          fill="none"
+          stroke="#e8f4f6"
+          strokeWidth="1.4"
+        />
       </svg>
     );
   }
@@ -146,7 +161,14 @@ function CustomTechnologyIcon({ icon }: { icon: CustomIcon }) {
     return (
       <svg {...common}>
         <path fill="#183a4b" d="m12 1.8 8.8 5.1v10.2L12 22.2l-8.8-5.1V6.9L12 1.8Z" />
-        <path fill="none" stroke="#b4e8dc" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="m9.2 8.2-3.4 3.8 3.4 3.8m5.6-7.6 3.4 3.8-3.4 3.8" />
+        <path
+          fill="none"
+          stroke="#b4e8dc"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.8"
+          d="m9.2 8.2-3.4 3.8 3.4 3.8m5.6-7.6 3.4 3.8-3.4 3.8"
+        />
       </svg>
     );
   }
@@ -157,7 +179,14 @@ function CustomTechnologyIcon({ icon }: { icon: CustomIcon }) {
         <rect width="20" height="17" x="2" y="3.5" rx="3" fill="#2e7d32" />
         <path stroke="#fff" strokeLinecap="round" strokeWidth="1.4" d="M3 8h18" />
         <circle cx="5" cy="6" r=".8" fill="#fff" />
-        <path fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m8 14 2.3 2.3L16 10.7" />
+        <path
+          fill="none"
+          stroke="#fff"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="2"
+          d="m8 14 2.3 2.3L16 10.7"
+        />
       </svg>
     );
   }
@@ -166,7 +195,14 @@ function CustomTechnologyIcon({ icon }: { icon: CustomIcon }) {
     return (
       <svg {...common}>
         <circle cx="12" cy="12" r="10" fill="#0a66c2" />
-        <path fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" d="M6 9h11m-3-3 3 3-3 3m4 3H7m3 3-3-3 3-3" />
+        <path
+          fill="none"
+          stroke="#fff"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.8"
+          d="M6 9h11m-3-3 3 3-3 3m4 3H7m3 3-3-3 3-3"
+        />
       </svg>
     );
   }
@@ -203,6 +239,7 @@ export function Technology({ name }: { name: string }) {
           width={22}
           height={22}
           unoptimized
+          data-dark-logo={darkLocalIcons.has(name) ? '' : undefined}
         />
       ) : icon ? (
         <SimpleTechnologyIcon icon={icon} />
