@@ -4,7 +4,7 @@ Estética inspirada en la limpieza de Apple: tipografía del sistema, mucho aire
 
 ## Temas
 
-El modo oscuro es el predeterminado. El botón sol/luna del encabezado cambia a modo claro y lo recuerda en `localStorage` (`portfolio-theme`). Un script en `<head>` aplica el tema antes del primer pintado para evitar parpadeos.
+El modo claro es el predeterminado. El botón sol/luna del encabezado cambia a modo oscuro y lo recuerda en `localStorage` (`portfolio-theme`). Un script en `<head>` aplica el tema antes del primer pintado para evitar parpadeos, y el `<html>` no recibe `data-theme` desde React, así que cambiar entre ES y EN conserva el tema elegido.
 
 | Rol              | Oscuro    | Claro     |
 | ---------------- | --------- | --------- |

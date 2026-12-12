@@ -17,8 +17,8 @@ export function generateStaticParams() {
   return [{ locale: 'es' }, { locale: 'en' }];
 }
 export const viewport: Viewport = {
-  themeColor: '#000000',
-  colorScheme: 'dark light',
+  themeColor: '#ffffff',
+  colorScheme: 'light dark',
 };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -41,7 +41,7 @@ export default async function Layout({ children, params }: Props) {
   const cv = safeDocumentUrl(locale === 'es' ? data.settings?.cvEs : data.settings?.cvEn);
   const analytics = siteReady && process.env.CLOUDFLARE_ANALYTICS_TOKEN;
   return (
-    <html lang={locale} data-theme="dark" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

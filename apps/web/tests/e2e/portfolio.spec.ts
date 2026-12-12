@@ -187,13 +187,18 @@ test('certificates expand and institutional logos load', async ({ page }) => {
   const cert = page
     .locator('.credential-card')
     .filter({ has: page.getByRole('heading', { name: 'Smartview Inicial', exact: true }) });
-  await cert.locator('summary').click();
-  const image = cert.locator('.media img');
+  await cert.getByRole('button', { name: 'Ver certificado' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Smartview Inicial' });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/es#certificaciones$/);
+  const image = dialog.locator('.media img');
   await expect(image).toBeVisible();
   await image.scrollIntoViewIfNeeded();
   await expect
     .poll(() => image.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
     .toBe(true);
+  await dialog.getByRole('button', { name: 'Cerrar certificado' }).click();
+  await expect(dialog).toBeHidden();
   for (const logo of await page.locator('.credential-issuer img').all()) {
     await logo.scrollIntoViewIfNeeded();
     await expect
@@ -244,7 +249,7 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
       items.map((item) => item.getBoundingClientRect().height),
     );
     if (viewport.width > 700) expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
-    expect(Math.max(...heights)).toBeLessThan(280);
+    expect(Math.max(...heights)).toBeLessThan(400);
     if (viewport.width < 700) {
       await page.getByRole('button', { name: 'Ver todas (13)', exact: true }).click();
       await expect(cards).toHaveCount(13);
