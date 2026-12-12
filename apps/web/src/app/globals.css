@@ -2,11 +2,10 @@
 
 /* ==========================================================================
    Design tokens
-   Dark is the default theme. Light applies with html[data-theme='light'].
+   Light is the default theme. Dark applies with html[data-theme='dark'].
    Colour roles are semantic: components never use raw hex values.
    ========================================================================== */
 
-:root,
 html[data-theme='dark'] {
   color-scheme: dark;
 
@@ -56,6 +55,7 @@ html[data-theme='dark'] {
   --dark-logo-filter: invert(1);
 }
 
+:root,
 html[data-theme='light'] {
   color-scheme: light;
 
@@ -383,8 +383,7 @@ main [id] {
   height: 18px;
 }
 html[data-theme='dark'] .theme-icon-moon,
-html:not([data-theme]) .theme-icon-moon,
-html[data-theme='light'] .theme-icon-sun {
+html:not([data-theme='dark']) .theme-icon-sun {
   display: none;
 }
 .cv-link {
@@ -1107,15 +1106,16 @@ html[data-theme='light'] .capability-row .technology-tag {
 .credential-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
   gap: var(--space-4);
   margin-top: var(--space-7);
-  align-items: stretch;
+  /* Cards share one minimum height instead of equal-height rows, so opening
+     one card's ID or certificate preview grows only that card. */
+  align-items: start;
 }
 .credential-card {
   display: flex;
   flex-direction: column;
-  height: 100%;
+  min-height: 264px;
   min-width: 0;
   padding: var(--space-5);
   border-radius: var(--radius-md);
@@ -2094,6 +2094,7 @@ html[data-theme='light'] .project-figure .media {
 
   .credential-card {
     height: auto;
+    min-height: 0;
     padding: var(--space-4);
     border-radius: var(--radius-sm);
   }

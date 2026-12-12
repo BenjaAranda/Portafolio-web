@@ -1,24 +1,53 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('dark mode is the default and the toggle persists light mode', async ({ page }) => {
+test('light mode is the default and the toggle persists dark mode', async ({ page }) => {
   await page.goto('/es');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Activar modo oscuro' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Activar modo claro' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.getByRole('button', { name: 'Activar modo oscuro' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.getByRole('button', { name: 'Activar modo claro' })).toBeVisible();
 });
 
-test('light mode has no WCAG A/AA violations', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('portfolio-theme', 'light'));
+test('the chosen theme survives switching between ES and EN', async ({ page }) => {
+  await page.goto('/es');
+  await page.getByRole('button', { name: 'Activar modo oscuro' }).click();
+  await page.getByRole('link', { name: 'Read in English' }).click();
+  await page.waitForURL('**/en');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await page.getByRole('link', { name: 'Leer en español' }).click();
+  await page.waitForURL('**/es');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('dark mode has no WCAG A/AA violations', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('portfolio-theme', 'dark'));
   for (const url of ['/es', '/en/projects', '/es/proyectos/becasfind']) {
     await page.goto(url);
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   }
+});
+
+test('opening one credential does not stretch the other cards', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/es');
+  const cards = page.locator('.credential-card');
+  const heights = () =>
+    cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+  const before = await heights();
+  const opened = page.locator('.credential-card:has(.certificate-preview)').first();
+  const index = await opened.evaluate((el) => [...el.parentElement!.children].indexOf(el));
+  await opened.locator('.certificate-preview summary').click();
+  const after = await heights();
+  after.forEach((h, i) => {
+    if (i === index) expect(h).toBeGreaterThan(before[i]);
+    else expect(Math.round(h)).toBe(Math.round(before[i]));
+  });
 });
