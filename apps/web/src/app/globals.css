@@ -38,9 +38,10 @@ html[data-theme='dark'] {
   /* Status */
   --success: #30d158;
   --success-soft: rgb(48 209 88 / 12%);
-  --credential: #d0a1ff;
-  --credential-soft: rgb(191 90 242 / 18%);
-  --credential-soft-hover: rgb(191 90 242 / 28%);
+  --credential: var(--accent);
+  --credential-soft: rgb(41 151 255 / 16%);
+  --credential-soft-hover: rgb(41 151 255 / 26%);
+  --issuer-glow-strength: 16%;
   --danger: #ff6961;
   --danger-soft: rgb(255 69 58 / 12%);
 
@@ -86,9 +87,10 @@ html[data-theme='light'] {
 
   --success: #1a7f37;
   --success-soft: rgb(26 127 55 / 9%);
-  --credential: #7a2fb8;
-  --credential-soft: rgb(137 68 171 / 10%);
-  --credential-soft-hover: rgb(137 68 171 / 17%);
+  --credential: var(--accent);
+  --credential-soft: rgb(0 113 227 / 9%);
+  --credential-soft-hover: rgb(0 113 227 / 15%);
+  --issuer-glow-strength: 11%;
   --danger: #c4271d;
   --danger-soft: rgb(196 39 29 / 8%);
 
@@ -1130,14 +1132,39 @@ html[data-theme='light'] .capability-row .technology-tag {
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
-/* A soft violet wash behind the issuer mark ties every card together. */
+/* A very soft glow in the issuer's brand colour, spreading from the logo corner. */
 .credential-card::before {
   content: '';
   position: absolute;
-  inset: 0 0 auto;
-  height: 76px;
-  background: linear-gradient(180deg, var(--credential-soft), transparent);
+  inset: 0;
+  background: radial-gradient(
+    circle at 44px 44px,
+    color-mix(in srgb, var(--issuer-a, transparent) var(--issuer-glow-strength), transparent) 0,
+    color-mix(
+        in srgb,
+        var(--issuer-b, var(--issuer-a, transparent)) calc(var(--issuer-glow-strength) * 0.55),
+        transparent
+      )
+      90px,
+    transparent 220px
+  );
   pointer-events: none;
+}
+.credential-card[data-issuer='santander'] {
+  --issuer-a: #ec0000;
+}
+.credential-card[data-issuer='duoc'] {
+  --issuer-a: #ffb800;
+}
+.credential-card[data-issuer='ibm'] {
+  --issuer-a: #0f62fe;
+}
+.credential-card[data-issuer='masterbase'] {
+  --issuer-a: #2f7cf6;
+  --issuer-b: #8e44ec;
+}
+.credential-card[data-issuer='efset'] {
+  --issuer-a: #13c2c2;
 }
 .credential-card-main {
   position: relative;
@@ -1214,7 +1241,7 @@ html[data-theme='light'] .capability-row .technology-tag {
 .credential-card-actions:empty {
   display: none;
 }
-/* Credential actions use their own violet pill so they read apart from page links. */
+/* Credential actions are soft blue pills. */
 .credential-action,
 .credential-details summary {
   display: inline-flex;

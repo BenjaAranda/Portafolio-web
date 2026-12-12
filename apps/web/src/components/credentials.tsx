@@ -7,6 +7,16 @@ import { BrandMark } from './brand-mark';
 import { CertificateViewer } from './certificate-viewer';
 import { MobileCollection } from './mobile-collection';
 
+// Each issuer tints its card corner with its own brand colour.
+const issuerTone: Record<string, string> = {
+  'Santander Open Academy': 'santander',
+  'Duoc UC': 'duoc',
+  'IBM Skills Network': 'ibm',
+  MasterBase: 'masterbase',
+  'MasterBase®': 'masterbase',
+  'EF SET': 'efset',
+};
+
 export function Credentials({
   items,
   locale,
@@ -22,7 +32,7 @@ export function Credentials({
         const certificateUrl = safeDocumentUrl(cert.file);
         const primaryUrl = verificationUrl || certificateUrl;
         return (
-          <article className="credential-card" key={cert._id}>
+          <article className="credential-card" data-issuer={issuerTone[cert.issuer]} key={cert._id}>
             <div className="credential-card-main">
               <div className="credential-issuer">
                 <BrandMark name={cert.issuer} />
