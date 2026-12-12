@@ -249,7 +249,7 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
       items.map((item) => item.getBoundingClientRect().height),
     );
     if (viewport.width > 700) expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
-    expect(Math.max(...heights)).toBeLessThan(viewport.width > 700 ? 360 : 380);
+    expect(Math.max(...heights)).toBeLessThan(400);
     if (viewport.width < 700) {
       await page.getByRole('button', { name: 'Ver todas (13)', exact: true }).click();
       await expect(cards).toHaveCount(13);

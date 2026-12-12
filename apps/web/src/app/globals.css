@@ -1122,7 +1122,7 @@ html[data-theme='light'] .capability-row .technology-tag {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 350px;
+  min-height: var(--credential-min, 350px);
   min-width: 0;
   padding: var(--space-5);
   overflow: hidden;
