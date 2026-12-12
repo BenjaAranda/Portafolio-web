@@ -11,8 +11,8 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   return new ImageResponse(
     <div
       style={{
-        background: '#f0f5fc',
-        color: '#152640',
+        background: '#000000',
+        color: '#f5f5f7',
         width: '100%',
         height: '100%',
         padding: 80,
@@ -28,7 +28,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
         {headline}
       </div>
       <div
-        style={{ display: 'flex', borderTop: '4px solid #175bcc', paddingTop: 24, fontSize: 22 }}
+        style={{ display: 'flex', borderTop: '2px solid #2997ff', paddingTop: 24, fontSize: 22 }}
       >
         React / TypeScript / Java / Spring Boot
       </div>
