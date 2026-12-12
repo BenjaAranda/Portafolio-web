@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { Suspense } from 'react';
@@ -9,12 +9,17 @@ import { copy } from '@/lib/i18n';
 import { Navigation } from '@/components/navigation';
 import { Footer } from '@/components/portfolio';
 import { PortfolioScrollRestorer } from '@/components/portfolio-navigation';
+import { themeScript } from '@/lib/theme';
 import '../globals.css';
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 export function generateStaticParams() {
   return [{ locale: 'es' }, { locale: 'en' }];
 }
+export const viewport: Viewport = {
+  themeColor: '#000000',
+  colorScheme: 'dark light',
+};
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
@@ -36,7 +41,10 @@ export default async function Layout({ children, params }: Props) {
   const cv = safeDocumentUrl(locale === 'es' ? data.settings?.cvEs : data.settings?.cvEn);
   const analytics = siteReady && process.env.CLOUDFLARE_ANALYTICS_TOKEN;
   return (
-    <html lang={locale}>
+    <html lang={locale} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           {copy[locale].skip}

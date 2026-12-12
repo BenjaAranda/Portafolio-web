@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { copy } from '@/lib/i18n';
 import type { Locale } from '@/lib/model';
 import { privacyPath, projectPath } from '@/lib/routing';
+import { ThemeToggle } from './theme-toggle';
 
 const sectionIds = [
   'perfil',
@@ -14,6 +15,15 @@ const sectionIds = [
   'trayectoria',
   'contacto',
 ];
+
+function initials(name?: string | null) {
+  return (name || 'Portfolio')
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 export function Navigation({
   locale,
@@ -97,8 +107,8 @@ export function Navigation({
           onClick={() => setOpen(false)}
           aria-label={`${name || 'Portfolio'} — ${c.home}`}
         >
-          <span className="brand-symbol">
-            &lt;<span>/</span>&gt;
+          <span className="brand-symbol" aria-hidden="true">
+            {initials(name)}
           </span>
           <span>
             {name || 'portfolio'}
@@ -135,6 +145,7 @@ export function Navigation({
             <span className="language-divider">/</span>
             <span className={locale === 'en' ? 'active-language' : ''}>EN</span>
           </Link>
+          <ThemeToggle locale={locale} />
           {cv && (
             <a className="cv-link" href={cv} target="_blank" rel="noreferrer">
               {c.cv}

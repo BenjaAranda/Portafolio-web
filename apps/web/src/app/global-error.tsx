@@ -6,8 +6,8 @@ export default function GlobalError({ reset }: { reset: () => void }) {
         style={{
           fontFamily: 'system-ui',
           padding: '10vw',
-          background: '#f7f6f2',
-          color: '#232522',
+          background: '#000000',
+          color: '#f5f5f7',
         }}
       >
         <h1>Contenido temporalmente no disponible</h1>
