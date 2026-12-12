@@ -45,9 +45,11 @@ test('opening one credential ID does not stretch the other cards', async ({ page
   const opened = page.locator('.credential-card:has(.credential-details)').first();
   const index = await opened.evaluate((el) => [...el.parentElement!.children].indexOf(el));
   await opened.locator('.credential-details summary').click();
+  await expect(opened.locator('.credential-id')).toBeVisible();
   const after = await heights();
   after.forEach((h, i) => {
-    if (i === index) expect(h).toBeGreaterThan(before[i]);
+    // The opened card may absorb the ID in its spare space, but never shrinks.
+    if (i === index) expect(h).toBeGreaterThanOrEqual(before[i]);
     else expect(Math.round(h)).toBe(Math.round(before[i]));
   });
 });
