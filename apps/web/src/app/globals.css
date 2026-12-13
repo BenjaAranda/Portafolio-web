@@ -1395,7 +1395,8 @@ html:has(.certificate-dialog[open]) {
   line-height: 1.5;
 }
 @media (prefers-reduced-motion: reduce) {
-  .certificate-dialog[open] {
+  .certificate-dialog[open],
+  .mobile-collection-credentials[data-expanded='true'] {
     animation: none;
   }
 }
@@ -1403,6 +1404,15 @@ html:has(.certificate-dialog[open]) {
   display: none;
 }
 /* Certifications show six cards and a "Ver más" button, like projects. */
+.credentials-sheet-header {
+  display: none;
+}
+@keyframes credentials-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
 .mobile-collection-credentials {
   display: grid;
 }
@@ -2416,24 +2426,24 @@ html[data-theme='light'] .project-figure .media {
     font-size: 28px;
   }
 
-  /* Hero: one full-width primary action, the rest centred beneath. */
+  /* Hero: compact actions aligned to the left, sized to their labels. */
   .profile-actions {
-    display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: var(--space-2);
+    justify-content: flex-start;
+    gap: var(--space-2) var(--space-4);
   }
   .profile-actions .button {
-    width: 100%;
-    min-height: 48px;
+    min-height: 42px;
+    padding: 0 18px;
   }
   .profile-social {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
   .profile-social .text-link {
-    flex: 1 1 0;
-    justify-content: center;
-    min-height: 44px;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
   }
 
   /* Carousels */
@@ -2467,16 +2477,62 @@ html[data-theme='light'] .project-figure .media {
   .credential-grid {
     align-items: start;
   }
-  /* Every card is in the carousel; nothing is collapsed on phones. */
+  /* Every project is in the carousel; certifications show the six
+     featured ones and "Ver más" opens them all in a sheet. */
   .mobile-collection-projects[data-expanded='false']
     > .project-grid
-    > .project-card:nth-child(n + 3),
-  .mobile-collection-credentials[data-expanded='false']
-    > .credential-grid
-    > .credential-card:nth-child(n + 7) {
+    > .project-card:nth-child(n + 3) {
     display: flex;
   }
   .credentials-toggle {
+    justify-self: start;
+    margin-top: var(--space-3);
+  }
+  html:has(.mobile-collection-credentials[data-expanded='true']) {
+    overflow: hidden;
+  }
+  .mobile-collection-credentials[data-expanded='true'] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: block;
+    padding: 0 16px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    animation: credentials-sheet-in var(--dur-base) var(--ease-out);
+  }
+  .mobile-collection-credentials[data-expanded='true'] .credentials-sheet-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: 0 -16px;
+    padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+    border-bottom: 1px solid var(--separator);
+    background: var(--bg);
+  }
+  .credentials-sheet-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .mobile-collection-credentials[data-expanded='true'] > .credential-grid {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .mobile-collection-credentials[data-expanded='true'] .credential-card {
+    min-height: 0;
+  }
+  .mobile-collection-credentials[data-expanded='true'] > .credentials-toggle {
     display: none;
   }
   .mobile-collection {
