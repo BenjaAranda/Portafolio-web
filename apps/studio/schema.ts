@@ -213,6 +213,7 @@ export const schemaTypes = [
         type: 'string',
         validation: required,
       }),
+      localized('description', 'Descripción corta (ES / EN)', false, true),
       defineField({
         name: 'date',
         title: 'Mes de emisión (AAAA-MM)',

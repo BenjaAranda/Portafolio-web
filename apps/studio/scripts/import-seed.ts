@@ -143,6 +143,7 @@ async function main() {
     await createMissing(`certification-${credential._id}`, 'certification', async () => ({
       title: credential.title,
       issuer: credential.issuer,
+      description: localized(credential.description, 'localizedText'),
       date: credential.date,
       expires: credential.expires,
       credentialId: credential.credentialId,

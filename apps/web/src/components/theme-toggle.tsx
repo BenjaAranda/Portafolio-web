@@ -1,9 +1,8 @@
 'use client';
-import { useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import type { Locale } from '@/lib/model';
-import { themeStorageKey } from '@/lib/theme';
-
-type Theme = 'dark' | 'light';
+import { storedTheme, themeStorageKey, type Theme } from '@/lib/theme';
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -11,11 +10,19 @@ function subscribe(onChange: () => void) {
   return () => observer.disconnect();
 }
 const readTheme = (): Theme =>
-  document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-const serverTheme = (): Theme => 'dark';
+  document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+const serverTheme = (): Theme => 'light';
 
 export function ThemeToggle({ locale }: { locale: Locale }) {
   const theme = useSyncExternalStore(subscribe, readTheme, serverTheme);
+  const pathname = usePathname();
+
+  // Switching ES/EN swaps the root layout; keep the visitor's choice after it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const saved = storedTheme();
+    if (root.dataset.theme !== saved) root.dataset.theme = saved;
+  }, [pathname]);
 
   const next: Theme = theme === 'dark' ? 'light' : 'dark';
   const label =

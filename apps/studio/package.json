@@ -8,6 +8,7 @@
     "deploy": "sanity deploy",
     "import:seed": "sanity exec scripts/import-seed.ts --with-user-token",
     "sync:career": "sanity exec scripts/sync-career-assets.ts --with-user-token",
+    "publish:descriptions": "sanity exec scripts/publish-certification-descriptions.ts --with-user-token",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
