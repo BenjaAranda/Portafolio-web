@@ -41,6 +41,13 @@ test('opening one credential ID does not stretch the other cards', async ({ page
   const cards = page.locator('.credential-card');
   const heights = () =>
     cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
+  // Wait for the client to equalize the card heights (after hydration and fonts).
+  await page.waitForFunction(async () => {
+    await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+    const grid = document.querySelector<HTMLElement>('.credential-grid');
+    return Boolean(grid?.style.getPropertyValue('--credential-min'));
+  });
   const before = await heights();
   const opened = page.locator('.credential-card:has(.credential-details)').first();
   const index = await opened.evaluate((el) => [...el.parentElement!.children].indexOf(el));

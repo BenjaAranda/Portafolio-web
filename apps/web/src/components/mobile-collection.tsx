@@ -36,10 +36,9 @@ export function MobileCollection({
     document.fonts?.ready.then(measure);
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
-  }, [kind]);
-  const initial = kind === 'projects' ? 2 : 4;
+  }, [kind, expanded]);
+  const initial = kind === 'projects' ? 2 : 6;
   const es = locale === 'es';
-  const expandLabel = es ? `Ver todas (${total})` : `View all (${total})`;
 
   return (
     <div className={`mobile-collection mobile-collection-${kind}`} data-expanded={expanded}>
@@ -56,13 +55,13 @@ export function MobileCollection({
         </PortfolioLink>
       ) : total > initial ? (
         <button
-          className="collection-toggle"
+          className="all-projects-button credentials-toggle"
           type="button"
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? (es ? 'Mostrar menos' : 'Show less') : expandLabel}
+          {expanded ? (es ? 'Ver menos' : 'See less') : es ? 'Ver más' : 'See more'}
         </button>
       ) : null}
     </div>

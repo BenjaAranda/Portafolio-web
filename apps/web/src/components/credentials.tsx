@@ -17,6 +17,21 @@ const issuerTone: Record<string, string> = {
   'EF SET': 'efset',
 };
 
+// The six credentials shown before "Ver más", in this order; the rest follow.
+const featuredCredentials = [
+  'santander-power-bi',
+  'ibm-data-analyst-career-preparation',
+  'excel-avanzado',
+  'mccr',
+  'efset',
+  'fullstack',
+];
+
+function featuredRank(id: string) {
+  const rank = featuredCredentials.indexOf(id.replace(/^certification-/, ''));
+  return rank === -1 ? featuredCredentials.length : rank;
+}
+
 export function Credentials({
   items,
   locale,
@@ -25,9 +40,10 @@ export function Credentials({
   locale: Locale;
 }) {
   const es = locale === 'es';
+  const ordered = [...items].sort((a, b) => featuredRank(a._id) - featuredRank(b._id));
   return (
     <MobileCollection kind="credentials" total={items.length} locale={locale}>
-      {items.map((cert) => {
+      {ordered.map((cert) => {
         const verificationUrl = safeUrl(cert.url);
         const certificateUrl = safeDocumentUrl(cert.file);
         const primaryUrl = verificationUrl || certificateUrl;

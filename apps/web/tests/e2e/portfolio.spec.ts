@@ -1,5 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+// Desktop shows six credentials behind "Ver más"; phones show them all in a carousel.
+async function showAllCredentials(page: Page) {
+  const more = page
+    .locator('.mobile-collection-credentials')
+    .getByRole('button', { name: 'Ver más', exact: true });
+  if (await more.isVisible()) await more.click();
+}
 
 test('contact form sends through Formspree and keeps email fallback', async ({ page }) => {
   await page.route('https://formspree.io/f/xvkglanb', async (route) => {
@@ -11,7 +19,9 @@ test('contact form sends through Formspree and keeps email fallback', async ({ p
   await page.goto('/es');
   const contact = page.locator('#contacto');
   const formBox = await contact.locator('.contact-form').boundingBox();
-  const headingBox = await contact.getByRole('heading', { name: 'Contacto profesional' }).boundingBox();
+  const headingBox = await contact
+    .getByRole('heading', { name: 'Contacto profesional' })
+    .boundingBox();
   expect(formBox).not.toBeNull();
   expect(headingBox).not.toBeNull();
   expect(formBox!.y + formBox!.height).toBeLessThan(headingBox!.y);
@@ -28,7 +38,9 @@ test('contact form sends through Formspree and keeps email fallback', async ({ p
   await contact.getByLabel('Asunto').fill('Prueba de contacto');
   await contact.getByLabel('Mensaje').fill('Este es un mensaje de prueba para el formulario.');
   await contact.getByRole('button', { name: 'Enviar mensaje' }).click();
-  await expect(contact.locator('.contact-form-success')).toContainText('Mensaje enviado correctamente');
+  await expect(contact.locator('.contact-form-success')).toContainText(
+    'Mensaje enviado correctamente',
+  );
 });
 
 test('BecasFind has a working detail page and supplied links', async ({ page }) => {
@@ -86,7 +98,9 @@ test('junior profile exposes projects, skills and honest certification state', a
   await expect(portrait).toHaveAttribute('alt', /Benjamín Aranda/);
   await portrait.scrollIntoViewIfNeeded();
   await expect
-    .poll(() => portrait.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), { timeout: 15000 })
+    .poll(() => portrait.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0), {
+      timeout: 15000,
+    })
     .toBe(true);
   await expect(page.locator('#proyectos h2')).toHaveText('Proyectos');
   await expect(page.locator('#perfil')).toContainText('automatización de procesos');
@@ -96,10 +110,17 @@ test('junior profile exposes projects, skills and honest certification state', a
   await expect(page.locator('#capacidades')).toContainText('Codex');
   await expect(page.locator('#capacidades')).toContainText('OpenCode');
   await expect(page.locator('#capacidades')).toContainText('Warp');
+  const ai = page.locator('#capacidades .capability-row').filter({ hasText: 'AI - LLM' });
+  for (const tool of ['Claude Code', 'MCP', 'Codex', 'OpenCode']) {
+    await expect(
+      ai.locator('.technology-tag').filter({ hasText: new RegExp(`^${tool}$`) }),
+    ).toBeVisible();
+  }
   await expect(page.locator('#capacidades .technology-fallback')).toHaveCount(0);
   await expect(page.locator('#certificaciones')).toContainText('Smartview Avanzado');
   await expect(page.locator('.credential-card')).toHaveCount(13);
   await expect(page.locator('#certificaciones')).toContainText('SQL and Relational Databases 101');
+  await showAllCredentials(page);
   const sqlCertificate = page
     .locator('.credential-card')
     .filter({ hasText: 'SQL and Relational Databases 101' });
@@ -114,7 +135,9 @@ test('junior profile exposes projects, skills and honest certification state', a
   await expect(page.locator('#trayectoria')).toContainText('Mar. – jul. 2026');
 });
 
-test('social logos load and selected project cards form an even responsive grid', async ({ page }) => {
+test('social logos load and selected project cards form an even responsive grid', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/es');
   for (const icon of await page
@@ -164,15 +187,22 @@ test('social logos load and selected project cards form an even responsive grid'
         return { x, y, width };
       }),
     );
-    expect(mobile.every(({ x }) => Math.abs(x - mobile[0].x) < 2)).toBe(true);
-    expect(mobile[1].y).toBeGreaterThan(mobile[0].y);
+    // On phones, home projects sit in one row that scrolls sideways.
+    if (route === '/es') {
+      expect(mobile.every(({ y }) => Math.abs(y - mobile[0].y) < 2)).toBe(true);
+      expect(mobile[1].x).toBeGreaterThan(mobile[0].x);
+    } else {
+      expect(mobile.every(({ x }) => Math.abs(x - mobile[0].x) < 2)).toBe(true);
+    }
     if (route === '/es') {
       const endLinkMobile = await page.locator('#proyectos .all-projects-end').boundingBox();
       expect(endLinkMobile).toBeNull();
     }
     expect(
-      await page.locator('.project-grid').evaluate((element) => element.scrollWidth > element.clientWidth),
-    ).toBe(false);
+      await page
+        .locator('.project-grid')
+        .evaluate((element) => element.scrollWidth > element.clientWidth),
+    ).toBe(route === '/es');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -182,8 +212,7 @@ test('social logos load and selected project cards form an even responsive grid'
 
 test('certificates expand and institutional logos load', async ({ page }) => {
   await page.goto('/es#certificaciones');
-  const expand = page.getByRole('button', { name: 'Ver todas (13)', exact: true });
-  if (await expand.isVisible()) await expand.click();
+  await showAllCredentials(page);
   const cert = page
     .locator('.credential-card')
     .filter({ has: page.getByRole('heading', { name: 'Smartview Inicial', exact: true }) });
@@ -209,10 +238,11 @@ test('certificates expand and institutional logos load', async ({ page }) => {
   await expect(page.locator('body')).not.toContainText('Menos tareas repetitivas');
 });
 
-test('Excel and Power BI certificates open their reviewed downloadable PDFs', async ({ page, request }) => {
+test('Excel and Power BI certificates open their reviewed downloadable PDFs', async ({
+  page,
+  request,
+}) => {
   await page.goto('/es#certificaciones');
-  const expand = page.getByRole('button', { name: 'Ver todas (13)', exact: true });
-  if (await expand.isVisible()) await expand.click();
   for (const name of ['Excel – de intermedio a avanzado', 'Power BI']) {
     const card = page.locator('.credential-card').filter({
       has: page.getByRole('heading', { name, exact: true }),
@@ -227,13 +257,16 @@ test('Excel and Power BI certificates open their reviewed downloadable PDFs', as
 
 test('IBM certification displays its issuer mark', async ({ page }) => {
   await page.goto('/es#certificaciones');
+  await showAllCredentials(page);
   const ibm = page
     .locator('.credential-card')
     .filter({ has: page.getByRole('heading', { name: 'SQL and Relational Databases 101' }) });
   const mark = ibm.locator('.credential-issuer img');
   await expect(mark).toHaveAttribute('src', '/brands/ibm.svg');
   await mark.scrollIntoViewIfNeeded();
-  await expect.poll(() => mark.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect
+    .poll(() => mark.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+    .toBe(true);
 });
 
 test('credential cards stay compact and mobile collections expand', async ({ page }) => {
@@ -243,19 +276,33 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/es#certificaciones');
+    const desktop = viewport.width > 700;
     const cards = page.locator('.credential-card:visible');
-    await expect(cards).toHaveCount(viewport.width > 700 ? 13 : 4);
+    // Desktop shows the six featured credentials; phones show all of them in a carousel.
+    await expect(cards).toHaveCount(desktop ? 6 : 13);
+    await expect(cards.locator('h3').first()).toHaveText('Power BI');
+    await expect(cards.locator('h3').nth(5)).toHaveText(
+      'Certificación de Módulo en Programación Fullstack',
+    );
     const heights = await cards.evaluateAll((items) =>
       items.map((item) => item.getBoundingClientRect().height),
     );
-    if (viewport.width > 700) expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
-    expect(Math.max(...heights)).toBeLessThan(400);
-    if (viewport.width < 700) {
-      await page.getByRole('button', { name: 'Ver todas (13)', exact: true }).click();
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
+    expect(Math.max(...heights)).toBeLessThan(desktop ? 400 : 460);
+    const credentials = page.locator('.mobile-collection-credentials');
+    if (desktop) {
+      await credentials.getByRole('button', { name: 'Ver más', exact: true }).click();
       await expect(cards).toHaveCount(13);
-      await page.locator('.mobile-collection-credentials').getByRole('button', { name: 'Mostrar menos' }).click();
-      await expect(cards).toHaveCount(4);
-      await expect(page.locator('.project-card:visible')).toHaveCount(2);
+      await credentials.getByRole('button', { name: 'Ver menos', exact: true }).click();
+      await expect(cards).toHaveCount(6);
+    } else {
+      await expect(credentials.getByRole('button', { name: 'Ver más' })).toBeHidden();
+      const grid = page.locator('.credential-grid');
+      expect(await grid.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+      expect(await grid.evaluate((el) => getComputedStyle(el).scrollSnapType)).toContain('x');
+    }
+    if (!desktop) {
+      await expect(page.locator('.project-card:visible')).toHaveCount(4);
       await page.getByRole('link', { name: 'Mostrar todos los proyectos', exact: true }).click();
       await expect(page).toHaveURL(/\/es\/proyectos$/);
       await expect(page.locator('.project-card:visible')).toHaveCount(7);
@@ -270,9 +317,22 @@ test('stack tools have distinct labels and learning icons', async ({ page }) => 
   const postgres = stack.locator('.technology-tag').filter({ hasText: /^PostgreSQL$/ });
   await expect(sql.locator('svg')).toBeVisible();
   expect(await sql.locator('svg').innerHTML()).not.toBe(await postgres.locator('svg').innerHTML());
-  await expect(stack.locator('.learning-panel .technology-tag').filter({ hasText: /^Python$/ })).toBeVisible();
-  await expect(stack.locator('.learning-panel .technology-tag').filter({ hasText: /^Power BI$/ }).locator('img')).toHaveAttribute('src', '/brands/tech/power-bi.svg');
-  expect(await stack.locator('.capability-row:last-child').evaluate((element) => getComputedStyle(element).borderBottomWidth)).toBe('1px');
+  // Learned tools moved to their groups; only Power BI stays in progress.
+  await expect(stack.locator('.learning-panel .technology-tag')).toHaveCount(1);
+  await expect(
+    stack.locator('.capability-row .technology-tag').filter({ hasText: /^Power BI$/ }),
+  ).toBeVisible();
+  await expect(
+    stack
+      .locator('.learning-panel .technology-tag')
+      .filter({ hasText: /^Power BI$/ })
+      .locator('img'),
+  ).toHaveAttribute('src', '/brands/tech/power-bi.svg');
+  expect(
+    await stack
+      .locator('.capability-row:last-child')
+      .evaluate((element) => getComputedStyle(element).borderBottomWidth),
+  ).toBe('1px');
   expect(await sql.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe('1px');
 });
 
@@ -289,7 +349,15 @@ test('all project previews keep their complete images visible', async ({ page })
 
 test('all documented projects have real images and bilingual detail pages', async ({ page }) => {
   for (const locale of ['es', 'en']) {
-    for (const slug of ['becasfind', 'sivis', 'levelup-react', 'levelup-mobile', 'casos-prueba', 'departamento-t7', 'portafolio-web']) {
+    for (const slug of [
+      'becasfind',
+      'sivis',
+      'levelup-react',
+      'levelup-mobile',
+      'casos-prueba',
+      'departamento-t7',
+      'portafolio-web',
+    ]) {
       await page.goto(`/${locale}/${locale === 'es' ? 'proyectos' : 'projects'}/${slug}`);
       const images = page.locator('.case-page .media img');
       expect(await images.count()).toBeGreaterThan(0);
@@ -371,14 +439,19 @@ test('returning home restores the previous portfolio position', async ({ page })
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(previous - 8);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(previous + 8);
 });
-test('English portfolio exposes a downloadable translated CV and no development banner', async ({ page, request }) => {
+test('English portfolio exposes a downloadable translated CV and no development banner', async ({
+  page,
+  request,
+}) => {
   await page.goto('/en');
   await expect(page.getByText('Development preview', { exact: false })).toHaveCount(0);
   const cvLinks = page.getByRole('link', { name: 'View CV', exact: true });
   expect(await cvLinks.count()).toBeGreaterThan(0);
   for (const link of await cvLinks.all()) {
     const href = await link.getAttribute('href');
-    expect(href).toMatch(/^(\/documents\/cv-benjamin-aranda-2026-en\.pdf|https:\/\/cdn\.sanity\.io\/files\/[^?#]+\.pdf)$/);
+    expect(href).toMatch(
+      /^(\/documents\/cv-benjamin-aranda-2026-en\.pdf|https:\/\/cdn\.sanity\.io\/files\/[^?#]+\.pdf)$/,
+    );
     const response = await request.get(href!);
     expect(response.ok()).toBe(true);
     expect(response.headers()['content-type']).toContain('application/pdf');
@@ -410,14 +483,18 @@ test('mobile stack cards and all-projects action stay compact', async ({ page })
     expect(Math.abs(button!.x + button!.width - heading!.x - heading!.width)).toBeLessThan(2);
     const colors = await page.evaluate(() => {
       const profile = getComputedStyle(document.querySelector('.profile-stage')!);
-      const buttons = [...document.querySelectorAll<HTMLAnchorElement>('#proyectos .all-projects-button')];
-      return { profile: profile.backgroundColor, buttons: buttons.map((item) => getComputedStyle(item).backgroundColor) };
+      const buttons = [
+        ...document.querySelectorAll<HTMLAnchorElement>('#proyectos .all-projects-button'),
+      ];
+      return {
+        profile: profile.backgroundColor,
+        buttons: buttons.map((item) => getComputedStyle(item).backgroundColor),
+      };
     });
     expect(colors.buttons).toEqual([colors.profile, colors.profile]);
   }
-  const stackCards = await page
-    .locator('#capacidades .capability-row')
-    .evaluateAll((items) => items.map((item) => {
+  const stackCards = await page.locator('#capacidades .capability-row').evaluateAll((items) =>
+    items.map((item) => {
       const card = item.getBoundingClientRect();
       const heading = item.firstElementChild!.getBoundingClientRect();
       const tools = item.querySelector('.capability-tools')!.getBoundingClientRect();
@@ -427,8 +504,9 @@ test('mobile stack cards and all-projects action stay compact', async ({ page })
         toolsGap: tools.top - heading.bottom,
         clipped: item.scrollHeight > item.clientHeight,
       };
-    }));
-  expect(stackCards).toHaveLength(7);
+    }),
+  );
+  expect(stackCards).toHaveLength(8);
   expect(stackCards.every(({ width, height }) => width <= 390 && height < width)).toBe(true);
   expect(stackCards.every(({ toolsGap }) => toolsGap < 20)).toBe(true);
   expect(stackCards.every(({ clipped }) => !clipped)).toBe(true);
@@ -438,19 +516,30 @@ test('section navigation scrolls smoothly and indicates the active section', asy
   await page.goto('/es');
   await page.locator('.desktop-nav').getByRole('link', { name: 'Certificaciones' }).click();
   await expect(page).toHaveURL(/#certificaciones$/);
-  await expect(page.locator('.desktop-nav [aria-current="location"]')).toHaveText('Certificaciones');
-  await expect.poll(() => page.locator('#certificaciones').evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(150);
+  await expect(page.locator('.desktop-nav [aria-current="location"]')).toHaveText(
+    'Certificaciones',
+  );
+  await expect
+    .poll(() =>
+      page.locator('#certificaciones').evaluate((element) => element.getBoundingClientRect().top),
+    )
+    .toBeLessThan(150);
   await page.locator('#proyectos').scrollIntoViewIfNeeded();
   await expect(page.locator('.desktop-nav [aria-current="location"]')).toHaveText('Proyectos');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Abrir navegación' }).click();
   await expect(page.locator('#mobile-nav [aria-current="location"]')).toHaveText('Proyectos');
 });
-test('preview is not indexed and offers the verified email with Gmail action', async ({ page, request }) => {
+test('preview is not indexed and offers the verified email with Gmail action', async ({
+  page,
+  request,
+}) => {
   await page.goto('/es');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(
-    page.locator('a[href="https://mail.google.com/mail/?view=cm&fs=1&to=benjamin.aranda.dev%40gmail.com"]'),
+    page.locator(
+      'a[href="https://mail.google.com/mail/?view=cm&fs=1&to=benjamin.aranda.dev%40gmail.com"]',
+    ),
   ).toHaveCount(2);
   const robots = await (await request.get('/robots.txt')).text();
   expect(robots).toContain('User-Agent: LinkedInBot');
