@@ -102,9 +102,7 @@ test('junior profile exposes projects, skills and honest certification state', a
   await expect(page.locator('#capacidades')).toContainText('Codex');
   await expect(page.locator('#capacidades')).toContainText('OpenCode');
   await expect(page.locator('#capacidades')).toContainText('Warp');
-  const ai = page
-    .locator('#capacidades .capability-row')
-    .filter({ hasText: 'AI - LLM' });
+  const ai = page.locator('#capacidades .capability-row').filter({ hasText: 'AI - LLM' });
   for (const tool of ['Claude Code', 'MCP', 'Codex', 'OpenCode']) {
     await expect(
       ai.locator('.technology-tag').filter({ hasText: new RegExp(`^${tool}$`) }),
@@ -184,8 +182,11 @@ test('social logos load and selected project cards form an even responsive grid'
         return { x, y, width };
       }),
     );
-    expect(mobile.every(({ x }) => Math.abs(x - mobile[0].x) < 2)).toBe(true);
-    expect(mobile[1].y).toBeGreaterThan(mobile[0].y);
+    // Phones show the projects two by two.
+    expect(Math.abs(mobile[0].y - mobile[1].y)).toBeLessThan(2);
+    expect(mobile[1].x).toBeGreaterThan(mobile[0].x);
+    expect(mobile[2].y).toBeGreaterThan(mobile[0].y);
+    expect(Math.abs(mobile[2].x - mobile[0].x)).toBeLessThan(2);
     if (route === '/es') {
       const endLinkMobile = await page.locator('#proyectos .all-projects-end').boundingBox();
       expect(endLinkMobile).toBeNull();
@@ -295,7 +296,7 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
     await credentials.getByRole('button', { name: 'Ver menos', exact: true }).click();
     await expect(cards).toHaveCount(6);
     if (viewport.width < 700) {
-      await expect(page.locator('.project-card:visible')).toHaveCount(2);
+      await expect(page.locator('.project-card:visible')).toHaveCount(4);
       await page.getByRole('link', { name: 'Mostrar todos los proyectos', exact: true }).click();
       await expect(page).toHaveURL(/\/es\/proyectos$/);
       await expect(page.locator('.project-card:visible')).toHaveCount(7);
@@ -310,8 +311,10 @@ test('stack tools have distinct labels and learning icons', async ({ page }) => 
   const postgres = stack.locator('.technology-tag').filter({ hasText: /^PostgreSQL$/ });
   await expect(sql.locator('svg')).toBeVisible();
   expect(await sql.locator('svg').innerHTML()).not.toBe(await postgres.locator('svg').innerHTML());
+  // Learned tools moved to their groups; only Power BI stays in progress.
+  await expect(stack.locator('.learning-panel .technology-tag')).toHaveCount(1);
   await expect(
-    stack.locator('.learning-panel .technology-tag').filter({ hasText: /^Python$/ }),
+    stack.locator('.capability-row .technology-tag').filter({ hasText: /^Power BI$/ }),
   ).toBeVisible();
   await expect(
     stack

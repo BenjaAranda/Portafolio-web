@@ -2404,6 +2404,157 @@ html[data-theme='light'] .project-figure .media {
   }
 }
 
+/* Compact phone layout: projects and certifications sit two by two. */
+@media (max-width: 760px) {
+  .profile-section,
+  .contact-section {
+    padding-block: var(--space-6);
+  }
+  .profile-section h2,
+  .contact-heading h2 {
+    font-size: 28px;
+  }
+  .profile-section-description,
+  .section-intro {
+    font-size: 15px;
+  }
+
+  #proyectos .project-grid,
+  .index-page .project-grid,
+  .credential-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: var(--space-4);
+  }
+  #proyectos .project-grid,
+  .index-page .project-grid {
+    align-items: stretch;
+  }
+  .project-card {
+    border-radius: 14px;
+  }
+  .project-card .media {
+    aspect-ratio: 4 / 3;
+  }
+  .project-card-content {
+    padding: 10px 12px 4px;
+  }
+  .project-meta {
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    font-size: 10px;
+    letter-spacing: 0.01em;
+  }
+  .project-card h3 {
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .project-card p {
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .project-card .tags {
+    max-height: 24px;
+    margin-top: 8px;
+  }
+  .project-card .tags .technology-tag {
+    min-height: 22px;
+    padding: 0 6px 0 3px;
+    font-size: 11px;
+  }
+  .project-card-footer {
+    gap: 0 10px;
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .project-card-footer a {
+    min-height: 36px;
+    font-size: 13px;
+  }
+  /* GitHub shows only its icon on phones; the text stays as its accessible name. */
+  .project-card-footer {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .project-card-footer .project-repository {
+    gap: 0;
+    min-width: 36px;
+    justify-content: center;
+    font-size: 0;
+  }
+  .project-card-footer .project-repository svg {
+    width: 20px;
+    height: 20px;
+  }
+  .mobile-collection-projects[data-expanded='false']
+    > .project-grid
+    > .project-card:nth-child(n + 3) {
+    display: flex;
+  }
+  .mobile-collection-projects[data-expanded='false']
+    > .project-grid
+    > .project-card:nth-child(n + 5) {
+    display: none;
+  }
+
+  .credential-card {
+    min-height: var(--credential-min, 0);
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .credential-issuer {
+    gap: 8px;
+    min-height: 32px;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .credential-issuer .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .credential-card h3 {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .credential-description {
+    display: -webkit-box;
+    min-height: calc(1.4em * 3);
+    max-height: calc(1.4em * 3);
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .credential-dates {
+    font-size: 11px;
+  }
+  .credential-card-actions {
+    gap: 6px;
+  }
+  .credential-card-actions .credential-action,
+  .credential-details summary {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .credential-id {
+    font-size: 11px;
+    word-break: break-all;
+  }
+
+  /* The menu is a solid sheet so the page behind it doesn't show through. */
+  .mobile-nav {
+    width: calc(100% - 24px);
+    background: var(--bg-raised);
+    border: 1px solid var(--separator);
+  }
+}
+
 @media (max-width: 600px) {
   .contact-form-grid {
     grid-template-columns: 1fr;

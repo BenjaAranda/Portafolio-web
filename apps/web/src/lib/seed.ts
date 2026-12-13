@@ -528,10 +528,10 @@ export const seed: Portfolio = {
       _id: 'data',
       title: { es: 'Datos', en: 'Data' },
       description: {
-        es: 'Modelamiento relacional, consultas e importación de datos.',
-        en: 'Relational modelling, queries and data imports.',
+        es: 'Modelamiento relacional, consultas, análisis y visualización de datos.',
+        en: 'Relational modelling, queries, data analysis and visualization.',
       },
-      technologies: ['PostgreSQL', 'SQL', 'Excel', 'CSV'],
+      technologies: ['PostgreSQL', 'SQL', 'Excel', 'CSV', 'Power BI', 'Data analysis'],
     },
     {
       _id: 'automation',
@@ -582,10 +582,10 @@ export const seed: Portfolio = {
       _id: 'learning',
       title: { es: 'En aprendizaje', en: 'Currently learning' },
       description: {
-        es: 'Formación autodidacta en Python, análisis de datos y visualización.',
-        en: 'Independent study in Python, data analysis and visualization.',
+        es: 'Profundizando en Power BI para modelos de datos y dashboards.',
+        en: 'Going deeper into Power BI for data models and dashboards.',
       },
-      technologies: ['Python', 'Power BI', 'Data analysis'],
+      technologies: ['Power BI'],
       learning: true,
     },
   ],
