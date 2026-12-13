@@ -562,7 +562,7 @@ export const seed: Portfolio = {
     },
     {
       _id: 'ai',
-      title: { es: 'Inteligencia artificial', en: 'Artificial intelligence' },
+      title: { es: 'AI - LLM', en: 'AI - LLM' },
       description: {
         es: 'Agentes de desarrollo con IA y conexión de herramientas mediante Model Context Protocol.',
         en: 'AI coding agents and tool connections through the Model Context Protocol.',

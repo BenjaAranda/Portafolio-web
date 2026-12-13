@@ -104,7 +104,7 @@ test('junior profile exposes projects, skills and honest certification state', a
   await expect(page.locator('#capacidades')).toContainText('Warp');
   const ai = page
     .locator('#capacidades .capability-row')
-    .filter({ hasText: 'Inteligencia artificial' });
+    .filter({ hasText: 'AI - LLM' });
   for (const tool of ['Claude Code', 'MCP', 'Codex', 'OpenCode']) {
     await expect(
       ai.locator('.technology-tag').filter({ hasText: new RegExp(`^${tool}$`) }),
