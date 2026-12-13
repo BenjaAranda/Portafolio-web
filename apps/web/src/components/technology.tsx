@@ -5,6 +5,7 @@ import {
   siApachemaven,
   siAxios,
   siBlender,
+  siClaude,
   siCucumber,
   siFlask,
   siGithubactions,
@@ -13,6 +14,7 @@ import {
   siJunit5,
   siKotlin,
   siMaterialdesign,
+  siModelcontextprotocol,
   siNextdotjs,
   siOpenapiinitiative,
   siOpencode,
@@ -82,6 +84,8 @@ const simpleIcons: Record<string, SimpleIcon> = {
   OpenCode: siOpencode,
   Scrum: siScrumalliance,
   Warp: siWarp,
+  'Claude Code': siClaude,
+  MCP: siModelcontextprotocol,
 };
 
 type CustomIcon = 'api' | 'automation' | 'codex' | 'csv' | 'database' | 'excel' | 'testing';
