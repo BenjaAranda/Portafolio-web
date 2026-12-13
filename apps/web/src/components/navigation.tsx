@@ -10,9 +10,9 @@ import { ThemeToggle } from './theme-toggle';
 const sectionIds = [
   'perfil',
   'proyectos',
-  'capacidades',
-  'certificaciones',
   'trayectoria',
+  'certificaciones',
+  'capacidades',
   'contacto',
 ];
 
@@ -50,15 +50,15 @@ export function Navigation({
   const links = [
     { href: `/${locale}#perfil`, label: c.about },
     { href: `/${locale}#proyectos`, label: c.projects },
-    { href: `/${locale}#capacidades`, label: locale === 'es' ? 'Stack' : 'Stack' },
-    {
-      href: `/${locale}#certificaciones`,
-      label: locale === 'es' ? 'Certificaciones' : 'Certifications',
-    },
     {
       href: `/${locale}#trayectoria`,
       label: locale === 'es' ? 'Formación' : 'Education',
     },
+    {
+      href: `/${locale}#certificaciones`,
+      label: locale === 'es' ? 'Certificaciones' : 'Certifications',
+    },
+    { href: `/${locale}#capacidades`, label: locale === 'es' ? 'Stack' : 'Stack' },
     { href: `/${locale}#contacto`, label: c.contact },
   ];
   useEffect(() => {

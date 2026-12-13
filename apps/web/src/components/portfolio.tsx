@@ -258,6 +258,40 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
           <EmptyProjects locale={locale} />
         )}
       </section>
+      <section id="trayectoria" className="profile-section shell">
+        <h2>{es ? 'Formación y trayectoria' : 'Education and experience'}</h2>
+        <p className="profile-section-description">
+          {es
+            ? 'Educación y experiencia presentadas por separado, con cada período junto a su cargo o formación.'
+            : 'Education and experience are shown separately, with each period next to its role or qualification.'}
+        </p>
+        <div className="journey-groups">
+          <JourneyGroup
+            label={c.education}
+            items={data.education}
+            locale={locale}
+            kind="education"
+          />
+          <JourneyGroup
+            label={c.experience}
+            items={data.experience}
+            locale={locale}
+            kind="experience"
+          />
+        </div>
+      </section>
+      <section id="certificaciones" className="profile-section shell">
+        <h2>{es ? 'Certificaciones' : 'Certifications'}</h2>
+        {data.certifications.length ? (
+          <Credentials items={data.certifications} locale={locale} />
+        ) : (
+          <p className="profile-empty">
+            {es
+              ? 'Certificaciones pendientes de incorporar. Cada una incluirá su institución y un enlace de verificación cuando esté disponible.'
+              : 'Certifications have not been added yet. Each will include its issuer and a verification link when available.'}
+          </p>
+        )}
+      </section>
       <section id="capacidades" className="profile-section shell">
         <h2>{es ? 'Stack tecnológico' : 'Technology stack'}</h2>
         <p className="profile-section-description">
@@ -308,40 +342,6 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
             </div>
           </aside>
         ) : null}
-      </section>
-      <section id="certificaciones" className="profile-section shell">
-        <h2>{es ? 'Certificaciones' : 'Certifications'}</h2>
-        {data.certifications.length ? (
-          <Credentials items={data.certifications} locale={locale} />
-        ) : (
-          <p className="profile-empty">
-            {es
-              ? 'Certificaciones pendientes de incorporar. Cada una incluirá su institución y un enlace de verificación cuando esté disponible.'
-              : 'Certifications have not been added yet. Each will include its issuer and a verification link when available.'}
-          </p>
-        )}
-      </section>
-      <section id="trayectoria" className="profile-section shell">
-        <h2>{es ? 'Formación y trayectoria' : 'Education and experience'}</h2>
-        <p className="profile-section-description">
-          {es
-            ? 'Educación y experiencia presentadas por separado, con cada período junto a su cargo o formación.'
-            : 'Education and experience are shown separately, with each period next to its role or qualification.'}
-        </p>
-        <div className="journey-groups">
-          <JourneyGroup
-            label={c.education}
-            items={data.education}
-            locale={locale}
-            kind="education"
-          />
-          <JourneyGroup
-            label={c.experience}
-            items={data.experience}
-            locale={locale}
-            kind="experience"
-          />
-        </div>
       </section>
       <Contact data={data} locale={locale} />
     </div>
