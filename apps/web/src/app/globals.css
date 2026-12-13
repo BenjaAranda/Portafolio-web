@@ -2404,7 +2404,8 @@ html[data-theme='light'] .project-figure .media {
   }
 }
 
-/* Compact phone layout: projects and certifications sit two by two. */
+/* Phone layout: projects and certifications scroll sideways as carousels,
+   and actions are centred and full width. */
 @media (max-width: 760px) {
   .profile-section,
   .contact-section {
@@ -2414,137 +2415,146 @@ html[data-theme='light'] .project-figure .media {
   .contact-heading h2 {
     font-size: 28px;
   }
-  .profile-section-description,
-  .section-intro {
-    font-size: 15px;
+
+  /* Hero: one full-width primary action, the rest centred beneath. */
+  .profile-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: var(--space-2);
+  }
+  .profile-actions .button {
+    width: 100%;
+    min-height: 48px;
+  }
+  .profile-social {
+    justify-content: center;
+  }
+  .profile-social .text-link {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 44px;
   }
 
+  /* Carousels */
   #proyectos .project-grid,
-  .index-page .project-grid,
   .credential-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-top: var(--space-4);
-  }
-  #proyectos .project-grid,
-  .index-page .project-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
     align-items: stretch;
+    gap: 12px;
+    margin: var(--space-4) -16px 0;
+    padding: 4px 16px 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .project-card {
-    border-radius: 14px;
+  #proyectos .project-grid::-webkit-scrollbar,
+  .credential-grid::-webkit-scrollbar {
+    display: none;
   }
-  .project-card .media {
-    aspect-ratio: 4 / 3;
+  #proyectos .project-grid > .project-card,
+  .credential-grid > .credential-card {
+    scroll-snap-align: start;
   }
-  .project-card-content {
-    padding: 10px 12px 4px;
+  /* Credential cards share the tallest closed height, so opening one ID
+     grows only that card. */
+  .credential-grid {
+    align-items: start;
   }
-  .project-meta {
-    flex-wrap: wrap;
-    gap: 2px 6px;
-    font-size: 10px;
-    letter-spacing: 0.01em;
-  }
-  .project-card h3 {
-    margin-top: 4px;
-    font-size: 16px;
-    line-height: 1.2;
-  }
-  .project-card p {
-    margin-top: 4px;
-    font-size: 12.5px;
-    line-height: 1.4;
-  }
-  .project-card .tags {
-    max-height: 24px;
-    margin-top: 8px;
-  }
-  .project-card .tags .technology-tag {
-    min-height: 22px;
-    padding: 0 6px 0 3px;
-    font-size: 11px;
-  }
-  .project-card-footer {
-    gap: 0 10px;
-    margin-top: 6px;
-    font-size: 13px;
-  }
-  .project-card-footer a {
-    min-height: 36px;
-    font-size: 13px;
-  }
-  /* GitHub shows only its icon on phones; the text stays as its accessible name. */
-  .project-card-footer {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-  }
-  .project-card-footer .project-repository {
-    gap: 0;
-    min-width: 36px;
-    justify-content: center;
-    font-size: 0;
-  }
-  .project-card-footer .project-repository svg {
-    width: 20px;
-    height: 20px;
-  }
+  /* Every card is in the carousel; nothing is collapsed on phones. */
   .mobile-collection-projects[data-expanded='false']
     > .project-grid
-    > .project-card:nth-child(n + 3) {
+    > .project-card:nth-child(n + 3),
+  .mobile-collection-credentials[data-expanded='false']
+    > .credential-grid
+    > .credential-card:nth-child(n + 7) {
     display: flex;
   }
-  .mobile-collection-projects[data-expanded='false']
-    > .project-grid
-    > .project-card:nth-child(n + 5) {
+  .credentials-toggle {
     display: none;
+  }
+  .mobile-collection {
+    display: grid;
+  }
+  .collection-toggle {
+    justify-self: center;
+  }
+
+  .project-card {
+    border-radius: var(--radius-md);
+  }
+  .project-card .media {
+    aspect-ratio: 16 / 10;
+  }
+  .project-card-content {
+    padding: var(--space-4);
+  }
+  .project-card h3 {
+    font-size: 21px;
+  }
+  .project-card-footer {
+    justify-content: space-between;
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
   }
 
   .credential-card {
+    display: flex;
+    flex-direction: column;
     min-height: var(--credential-min, 0);
-    padding: 12px;
-    border-radius: 14px;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
   }
-  .credential-issuer {
-    gap: 8px;
-    min-height: 32px;
-    font-size: 11px;
-    line-height: 1.25;
+  .credential-card-main {
+    flex: 1;
   }
   .credential-issuer .brand-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
   }
   .credential-card h3 {
-    margin-top: 8px;
-    font-size: 14px;
-    line-height: 1.25;
+    font-size: 17px;
   }
-  .credential-description {
-    display: -webkit-box;
-    min-height: calc(1.4em * 3);
-    max-height: calc(1.4em * 3);
-    overflow: hidden;
-    font-size: 12px;
-    line-height: 1.4;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-  .credential-dates {
-    font-size: 11px;
-  }
+  /* Card actions share the row evenly and centre their labels. */
   .credential-card-actions {
-    gap: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .credential-card-actions > .credential-action,
+  .credential-card-actions > .certificate-viewer {
+    flex: 1 1 calc(50% - 4px);
+  }
+  .credential-card-actions > .credential-details {
+    flex: 1 1 100%;
   }
   .credential-card-actions .credential-action,
   .credential-details summary {
-    min-height: 34px;
-    padding: 0 10px;
-    font-size: 12px;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
   }
-  .credential-id {
-    font-size: 11px;
-    word-break: break-all;
+
+  /* Contact actions stack and centre. */
+  .contact-section .contact-heading,
+  .contact-section > .shell > p {
+    text-align: center;
+  }
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .email-actions,
+  .social-links {
+    justify-content: center;
   }
 
   /* The menu is a solid sheet so the page behind it doesn't show through. */
