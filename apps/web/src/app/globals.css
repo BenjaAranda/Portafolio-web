@@ -28,20 +28,22 @@ html[data-theme='dark'] {
   --separator: rgb(255 255 255 / 14%);
   --hairline: rgb(255 255 255 / 9%);
 
-  /* Accent: a muted yellow in dark mode, used for action and focus only */
-  --accent: #d9b95c;
-  --accent-fill: #c9a54a;
-  --accent-fill-hover: #d6b35a;
-  --accent-soft: rgb(217 185 92 / 14%);
-  --focus: #d9b95c;
+  /* Accent: a strong golden yellow in dark mode, used for action and focus only */
+  --accent: #f5c518;
+  --accent-fill: #f5c518;
+  --accent-fill-hover: #ffd23f;
+  --accent-soft: rgb(245 197 24 / 14%);
+  --focus: #f5c518;
 
   /* Status */
   --success: #30d158;
   --success-soft: rgb(48 209 88 / 12%);
   --credential: var(--accent);
-  --credential-soft: rgb(217 185 92 / 15%);
-  --credential-soft-hover: rgb(217 185 92 / 24%);
-  --issuer-glow-strength: 18%;
+  /* Credential pills are a very dark grey in dark mode */
+  --credential-soft: #0d0d0e;
+  --credential-soft-hover: #252527;
+  --credential-ring: inset 0 0 0 1px rgb(255 255 255 / 10%);
+  --issuer-glow-strength: 11%;
   --danger: #ff6961;
   --danger-soft: rgb(255 69 58 / 12%);
 
@@ -51,8 +53,8 @@ html[data-theme='dark'] {
   --shadow-menu: 0 0 0 1px var(--separator), 0 18px 40px rgb(0 0 0 / 55%);
   --hero-glow: radial-gradient(
     60% 55% at 50% 0%,
-    rgb(217 185 92 / 12%) 0%,
-    rgb(217 185 92 / 0%) 70%
+    rgb(245 197 24 / 10%) 0%,
+    rgb(245 197 24 / 0%) 70%
   );
 
   /* Logos that are drawn in black need a light treatment on dark surfaces */
@@ -1142,11 +1144,11 @@ html[data-theme='light'] .capability-row .technology-tag {
     color-mix(in srgb, var(--issuer-a, transparent) var(--issuer-glow-strength), transparent) 0%,
     color-mix(
         in srgb,
-        var(--issuer-b, var(--issuer-a, transparent)) calc(var(--issuer-glow-strength) * 0.45),
+        var(--issuer-b, var(--issuer-a, transparent)) calc(var(--issuer-glow-strength) * 0.4),
         transparent
       )
-      38%,
-    transparent 78%
+      14%,
+    transparent 32%
   );
   pointer-events: none;
 }
@@ -1241,7 +1243,7 @@ html[data-theme='light'] .capability-row .technology-tag {
 .credential-card-actions:empty {
   display: none;
 }
-/* Credential actions are soft blue pills. */
+/* Credential actions: soft blue pills in light mode, very dark grey in dark mode. */
 .credential-action,
 .credential-details summary {
   display: inline-flex;
@@ -1252,6 +1254,7 @@ html[data-theme='light'] .capability-row .technology-tag {
   border: 0;
   border-radius: 999px;
   background: var(--credential-soft);
+  box-shadow: var(--credential-ring, none);
   color: var(--credential);
   font: inherit;
   font-size: 13px;
