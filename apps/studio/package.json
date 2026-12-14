@@ -10,6 +10,7 @@
     "sync:career": "sanity exec scripts/sync-career-assets.ts --with-user-token",
     "publish:descriptions": "sanity exec scripts/publish-certification-descriptions.ts --with-user-token",
     "publish:stack": "sanity exec scripts/publish-stack.ts --with-user-token",
+    "publish:portfolio": "sanity exec scripts/publish-portfolio-project.ts --with-user-token",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

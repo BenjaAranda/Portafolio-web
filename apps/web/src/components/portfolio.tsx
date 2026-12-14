@@ -11,7 +11,7 @@ import {
   type Portfolio,
   type Project,
 } from '@/lib/model';
-import { SocialIcon } from './icons';
+import { ExternalIcon, SocialIcon } from './icons';
 import { NetworkBackdrop } from './network-backdrop';
 import { CopyEmail } from './copy-email';
 import { ContactForm } from './contact-form';
@@ -35,12 +35,12 @@ export function External({
   href?: string | null;
   children: React.ReactNode;
   className?: string;
-  icon?: 'github' | 'linkedin';
+  icon?: 'github' | 'linkedin' | 'external';
 }) {
   const url = safeUrl(href);
   return url ? (
     <a href={url} target="_blank" rel="noreferrer" className={className}>
-      {icon ? <SocialIcon network={icon} /> : null}
+      {icon === 'external' ? <ExternalIcon /> : icon ? <SocialIcon network={icon} /> : null}
       {children}
     </a>
   ) : null;
@@ -116,7 +116,10 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
             {c.case}
           </PortfolioLink>
           <External href={project.repository} className="project-repository" icon="github">
-            GitHub
+            {c.repository}
+          </External>
+          <External href={project.demo} className="project-repository" icon="external">
+            {c.demo}
           </External>
         </div>
       </div>

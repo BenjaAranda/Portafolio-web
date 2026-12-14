@@ -9,6 +9,7 @@ import {
   siCucumber,
   siFlask,
   siGithubactions,
+  siGsap,
   siHibernate,
   siJetpackcompose,
   siJunit5,
@@ -32,6 +33,7 @@ import {
   siTestinglibrary,
   siThreedotjs,
   siUnrealengine,
+  siVercel,
   siWarp,
 } from 'simple-icons';
 
@@ -86,6 +88,8 @@ const simpleIcons: Record<string, SimpleIcon> = {
   Warp: siWarp,
   'Claude Code': siClaude,
   MCP: siModelcontextprotocol,
+  GSAP: siGsap,
+  Vercel: siVercel,
 };
 
 type CustomIcon = 'api' | 'automation' | 'codex' | 'csv' | 'database' | 'excel' | 'testing';

@@ -39,28 +39,11 @@ test('dark mode has no WCAG A/AA violations', async ({ page }) => {
   }
 });
 
-test('opening one credential ID does not stretch the other cards', async ({ page }) => {
+test('credential IDs show next to the dates, without a toggle', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/es');
-  const cards = page.locator('.credential-card');
-  const heights = () =>
-    cards.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-  // Wait for the client to equalize the card heights (after hydration and fonts).
-  await page.waitForFunction(async () => {
-    await document.fonts.ready;
-    await new Promise((resolve) => requestAnimationFrame(resolve));
-    const grid = document.querySelector<HTMLElement>('.credential-grid');
-    return Boolean(grid?.style.getPropertyValue('--credential-min'));
-  });
-  const before = await heights();
-  const opened = page.locator('.credential-card:has(.credential-details)').first();
-  const index = await opened.evaluate((el) => [...el.parentElement!.children].indexOf(el));
-  await opened.locator('.credential-details summary').click();
-  await expect(opened.locator('.credential-id')).toBeVisible();
-  const after = await heights();
-  after.forEach((h, i) => {
-    // The opened card may absorb the ID in its spare space, but never shrinks.
-    if (i === index) expect(h).toBeGreaterThanOrEqual(before[i]);
-    else expect(Math.round(h)).toBe(Math.round(before[i]));
-  });
+  const card = page.locator('.credential-card:has(.credential-id)').first();
+  await expect(card.locator('.credential-dates .credential-id')).toBeVisible();
+  await expect(card.locator('.credential-dates dt').last()).toHaveText('ID de la credencial');
+  await expect(page.locator('.credential-details')).toHaveCount(0);
 });

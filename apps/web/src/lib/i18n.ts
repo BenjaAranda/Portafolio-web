@@ -60,8 +60,8 @@ export const copy = {
     solution: 'La solución',
     results: 'Resultados',
     lessons: 'Aprendizajes',
-    repository: 'Ver código',
-    demo: 'Ver aplicación',
+    repository: 'Ver en GitHub',
+    demo: 'Ver sitio en vivo',
     privacyTitle: 'Privacidad',
     privacyBody:
       'Este portafolio no tiene cuentas de visitantes. Si usas el formulario, tu nombre, correo, asunto y mensaje se envían a Formspree para gestionar tu consulta. Los enlaces externos te llevan a servicios con sus propias políticas.',
@@ -135,8 +135,8 @@ export const copy = {
     solution: 'The solution',
     results: 'Results',
     lessons: 'Lessons learned',
-    repository: 'View code',
-    demo: 'View application',
+    repository: 'View on GitHub',
+    demo: 'View live site',
     privacyTitle: 'Privacy',
     privacyBody:
       'This portfolio has no visitor accounts. If you use the form, your name, email, subject and message are sent to Formspree to handle your inquiry. External links take you to services with their own policies.',

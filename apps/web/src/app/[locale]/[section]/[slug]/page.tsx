@@ -68,8 +68,12 @@ export default async function Page({ params }: Props) {
         ))}
       </div>
       <div className="case-links">
-        <External href={project.repository}>{c.repository}</External>
-        <External href={project.demo}>{c.demo}</External>
+        <External href={project.repository} className="case-link" icon="github">
+          {c.repository}
+        </External>
+        <External href={project.demo} className="case-link" icon="external">
+          {c.demo}
+        </External>
       </div>
       {project.image && (
         <figure className="project-figure">

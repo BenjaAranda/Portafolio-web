@@ -55,7 +55,7 @@ test('BecasFind has a working detail page and supplied links', async ({ page }) 
     .click();
   await expect(page).toHaveURL(/\/es\/proyectos\/becasfind$/);
   await expect(page.locator('h1')).toHaveText('BecasFind');
-  await expect(page.getByRole('link', { name: 'Ver código' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Ver en GitHub' })).toHaveAttribute(
     'href',
     'https://github.com/BenjaAranda/BecasFind',
   );

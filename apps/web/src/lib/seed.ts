@@ -438,38 +438,100 @@ export const seed: Portfolio = {
       title: { es: 'Portafolio Web', en: 'Web Portfolio' },
       category: { es: 'Proyecto personal', en: 'Personal project' },
       summary: {
-        es: 'Sitio bilingüe para presentar perfil, proyectos y certificaciones con fichas basadas en evidencia.',
-        en: 'Bilingual site presenting my profile, projects and certifications through evidence-based case studies.',
+        es: 'Este mismo sitio: portafolio bilingüe con Next.js y Sanity, modo claro y oscuro, fichas de proyectos, certificaciones verificables, pruebas automáticas y despliegue continuo en Vercel.',
+        en: 'This very site: a bilingual Next.js and Sanity portfolio with light and dark modes, project case studies, verifiable certifications, automated tests and continuous deployment on Vercel.',
       },
       problem: {
-        es: 'Reunir proyectos de web, Android, automatización y 3D en un lugar claro, accesible y fácil de actualizar.',
-        en: 'Bringing web, Android, automation and 3D projects into one clear, accessible and maintainable place.',
+        es: 'Tenía proyectos de web, Android, automatización, pruebas y 3D repartidos entre repositorios, carpetas y certificados en PDF. Un reclutador no tenía un lugar único donde ver qué construí, con qué tecnologías y cómo comprobarlo.\n\nNecesitaba un sitio rápido, en español e inglés, que se viera bien en teléfono y escritorio, que fuera accesible y que yo pudiera actualizar sin tocar código cada vez que termino un curso o un proyecto.',
+        en: 'My web, Android, automation, testing and 3D projects were scattered across repositories, folders and PDF certificates. A recruiter had no single place to see what I built, with which technologies and how to verify it.\n\nI needed a fast site in Spanish and English that works well on phones and desktops, is accessible, and that I can update without touching code every time I finish a course or a project.',
+      },
+      role: {
+        es: 'Proyecto personal de principio a fin: definí el contenido y la estructura, diseñé la interfaz y el logo «b.», programé el frontend y el modelo de datos, configuré Sanity, Vercel y GitHub Actions, y escribí las pruebas.\n\nTrabajé con asistentes de IA (Claude Code) como apoyo de programación, revisando y aprobando cada cambio en pull requests antes de publicarlo.',
+        en: 'A personal project end to end: I defined the content and structure, designed the interface and the "b." logo, built the frontend and the data model, set up Sanity, Vercel and GitHub Actions, and wrote the tests.\n\nI used AI assistants (Claude Code) as programming support, reviewing and approving every change through pull requests before publishing it.',
       },
       solution: {
-        es: 'Next.js App Router, React y TypeScript con rutas en español e inglés. El contenido inicial está tipado y preparado para Sanity; incluye diseño responsivo, metadata, controles de enlaces y pruebas de navegación y accesibilidad con Playwright.',
-        en: 'Next.js App Router, React and TypeScript with Spanish and English routes. Initial content is typed and ready for Sanity; the site includes responsive layouts, metadata, link validation and Playwright navigation and accessibility tests.',
+        es: 'Arquitectura. Monorepo con dos aplicaciones: apps/web (Next.js App Router, React 19 y TypeScript) y apps/studio (Sanity Studio). La web usa Server Components para casi todo y solo hidrata en el cliente lo interactivo: menú, cambio de tema, transiciones, carruseles móviles, visor de certificados y formulario de contacto.\n\nContenido. Perfil, proyectos, formación, certificaciones y stack viven en Sanity. Una única consulta GROQ trae todo, se cachea una hora y un webhook firmado invalida la caché al publicar, así que un cambio en el CMS aparece sin volver a desplegar. Los datos se validan con un esquema tipado; si el CMS falla, el sitio muestra el error en vez de mezclar contenido de ejemplo. Los scripts del Studio importan contenido y suben imágenes y PDF.\n\nIdiomas. Rutas /es y /en con secciones traducidas (/es/proyectos, /en/projects), metadata, sitemap y enlaces alternos por idioma. Al cambiar de idioma hay un fundido suave que conserva el tema elegido.\n\nDiseño. Sistema propio de tokens CSS con modo claro (acento azul) y oscuro (acento amarillo), guardado en el navegador y aplicado antes de pintar para evitar destellos. Tipografías autoalojadas (Bricolage Grotesque, DM Sans e Instrument Serif), fondo de red de nodos dibujado en canvas entre Proyectos y Stack, fotografías en escala de grises, transiciones de página con GSAP y respeto por «reducir movimiento».\n\nSecciones. Perfil con CV descargable; proyectos con fichas de caso, galería y enlaces a GitHub y a la demo; formación y experiencia con logos; certificaciones con emisor, fechas, ID de la credencial, enlace de verificación y visor del certificado; stack por grupos con iconos de cada tecnología; contacto con formulario (Formspree) y correo copiable. En teléfono, proyectos y certificaciones son carruseles deslizables.\n\nCalidad y seguridad. Cabeceras de seguridad y Content Security Policy, sin tokens de escritura en el frontend, imágenes solo desde orígenes permitidos. GitHub Actions ejecuta en cada push auditoría de dependencias, typecheck, ESLint, pruebas unitarias, build de producción y pruebas end-to-end con Playwright y axe (accesibilidad WCAG 2.1 AA). Vercel publica una vista previa por cada pull request y despliega producción al fusionar.',
+        en: 'Architecture. A monorepo with two apps: apps/web (Next.js App Router, React 19 and TypeScript) and apps/studio (Sanity Studio). The site renders almost everything as Server Components and hydrates only what is interactive: menu, theme switch, transitions, mobile carousels, certificate viewer and contact form.\n\nContent. Profile, projects, education, certifications and stack live in Sanity. A single GROQ query loads everything, is cached for an hour, and a signed webhook invalidates the cache on publish, so CMS changes go live without redeploying. Data is validated against a typed schema; if the CMS fails, the site shows the error instead of mixing in sample content. Studio scripts import content and upload images and PDFs.\n\nLanguages. /es and /en routes with translated sections (/es/proyectos, /en/projects), metadata, sitemap and alternate links per language. Switching language plays a soft cross-fade and keeps the chosen theme.\n\nDesign. A custom CSS token system with a light mode (blue accent) and a dark mode (yellow accent), stored in the browser and applied before paint to avoid flashes. Self-hosted fonts (Bricolage Grotesque, DM Sans and Instrument Serif), a node-network background drawn on canvas behind Projects to Stack, grayscale photos, GSAP page transitions and support for reduced motion.\n\nSections. Profile with a downloadable CV; projects with case studies, galleries and links to GitHub and the live demo; education and experience with logos; certifications with issuer, dates, credential ID, verification link and certificate viewer; stack grouped with an icon for each technology; contact with a form (Formspree) and a copyable email. On phones, projects and certifications become swipeable carousels.\n\nQuality and security. Security headers and a Content Security Policy, no write tokens in the frontend, images only from allowed origins. On every push GitHub Actions runs a dependency audit, typecheck, ESLint, unit tests, a production build and end-to-end tests with Playwright and axe (WCAG 2.1 AA accessibility). Vercel publishes a preview for every pull request and deploys production on merge.',
       },
       results: {
-        es: 'La versión local compila y muestra siete casos bilingües. El código tiene pruebas de datos y navegación; la publicación en producción y la conexión del CMS siguen pendientes.',
-        en: 'The local version builds and displays seven bilingual case studies. It includes data and navigation tests; production deployment and CMS connection are still pending.',
+        es: 'El sitio está publicado en benjamin-aranda.vercel.app con siete casos de estudio, trece certificaciones y el stack completo en ambos idiomas, todo editable desde Sanity.\n\nCada cambio pasa por un pull request con vista previa en Vercel y una batería de pruebas automáticas (pruebas unitarias del modelo y del webhook, y pruebas end-to-end de navegación, diseño responsivo, tema y accesibilidad) antes de llegar a producción.',
+        en: 'The site is live at benjamin-aranda.vercel.app with seven case studies, thirteen certifications and the full stack in both languages, all editable from Sanity.\n\nEvery change goes through a pull request with a Vercel preview and an automated test suite (unit tests for the data model and webhook, and end-to-end tests for navigation, responsive layout, theme and accessibility) before it reaches production.',
+      },
+      lessons: {
+        es: 'Separar contenido y código con un CMS hace que mantener el portafolio sea cuestión de minutos. Probar la interfaz real con Playwright y axe atrapó regresiones de diseño y accesibilidad que no habría visto a mano, y detalles como aplicar el tema antes del primer pintado o conservarlo al cambiar de idioma son los que hacen que un sitio se sienta cuidado.',
+        en: 'Separating content from code with a CMS turns portfolio maintenance into minutes. Testing the real interface with Playwright and axe caught design and accessibility regressions I would have missed by hand, and details such as applying the theme before the first paint or keeping it across language switches are what make a site feel polished.',
       },
       technologies: [
         'Next.js',
         'React',
         'TypeScript',
         'CSS',
-        'Playwright',
         'Sanity',
+        'GSAP',
+        'Playwright',
         'GitHub Actions',
+        'Vercel',
       ],
       repository: 'https://github.com/BenjaAranda/Portafolio-web',
+      demo: 'https://benjamin-aranda.vercel.app',
       image: {
-        url: '/projects/portafolio-web/inicio.webp',
+        url: '/projects/portafolio-web/inicio-claro.webp',
         alt: {
-          es: 'Portada del portafolio local: presentación de Benjamín Aranda, fotografía y navegación principal.',
-          en: 'Local portfolio home page showing Benjamín Aranda’s introduction, portrait and main navigation.',
+          es: 'Inicio del portafolio en modo claro: presentación, especialidad «Analista Programador», accesos a proyectos y CV, y tarjeta «Sobre mí».',
+          en: 'Portfolio home in light mode: introduction, "Programmer analyst" specialty, links to projects and CV, and the "About me" card.',
         },
       },
+      gallery: [
+        {
+          url: '/projects/portafolio-web/inicio-oscuro.webp',
+          alt: {
+            es: 'El mismo inicio en modo oscuro, con acento amarillo y la fotografía de código en escala de grises de fondo.',
+            en: 'The same home page in dark mode, with the yellow accent and the grayscale code photo in the background.',
+          },
+        },
+        {
+          url: '/projects/portafolio-web/proyectos-oscuro.webp',
+          alt: {
+            es: 'Sección de proyectos en modo oscuro sobre la red de nodos dibujada en canvas, con tarjetas, tecnologías y enlaces «Ver en GitHub».',
+            en: 'Projects section in dark mode over the canvas node network, with cards, technologies and "View on GitHub" links.',
+          },
+        },
+        {
+          url: '/projects/portafolio-web/certificaciones-claro.webp',
+          alt: {
+            es: 'Certificaciones destacadas con logo del emisor, descripción, fechas, ID de la credencial y botones para verificar o abrir el certificado.',
+            en: 'Featured certifications with issuer logo, description, dates, credential ID and buttons to verify or open the certificate.',
+          },
+        },
+        {
+          url: '/projects/portafolio-web/capacidades-oscuro.webp',
+          alt: {
+            es: 'Stack técnico agrupado por área, con el icono de cada tecnología, en modo oscuro.',
+            en: 'Technical stack grouped by area, with an icon for each technology, in dark mode.',
+          },
+        },
+        {
+          url: '/projects/portafolio-web/caso-claro.webp',
+          alt: {
+            es: 'Ficha de un caso de estudio: categoría, tecnologías, enlaces a GitHub y captura principal del proyecto.',
+            en: 'A case study page: category, technologies, GitHub link and the project’s main screenshot.',
+          },
+        },
+        {
+          url: '/projects/portafolio-web/movil.webp',
+          alt: {
+            es: 'Tres vistas en teléfono: inicio en modo claro, carrusel de proyectos en modo oscuro y carrusel de certificaciones.',
+            en: 'Three phone views: home in light mode, projects carousel in dark mode and certifications carousel.',
+          },
+        },
+        {
+          url: '/projects/portafolio-web/contacto-claro.webp',
+          alt: {
+            es: 'Sección de contacto con formulario, correo copiable y enlaces a LinkedIn y GitHub.',
+            en: 'Contact section with a form, a copyable email and links to LinkedIn and GitHub.',
+          },
+        },
+      ],
     },
   ],
   skills: [
