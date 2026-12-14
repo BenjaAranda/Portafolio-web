@@ -1396,6 +1396,7 @@ html:has(.certificate-dialog[open]) {
 }
 @media (prefers-reduced-motion: reduce) {
   .certificate-dialog[open],
+  .case-page,
   .mobile-collection-credentials[data-expanded='true'] {
     animation: none;
   }
@@ -1406,6 +1407,16 @@ html:has(.certificate-dialog[open]) {
 /* Certifications show six cards and a "Ver más" button, like projects. */
 .credentials-sheet-header {
   display: none;
+}
+/* A project page appears in place at the top with a soft fade. */
+.case-page {
+  animation: page-in var(--dur-base) var(--ease-out) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 @keyframes credentials-sheet-in {
   from {
@@ -2105,7 +2116,7 @@ html[data-theme='light'] .project-figure .media {
   }
   .profile-intro {
     gap: var(--space-6);
-    padding-block: var(--space-7) var(--space-6);
+    padding-block: var(--space-4) var(--space-6);
   }
   .profile-role {
     font-size: 15px;
@@ -2598,19 +2609,29 @@ html[data-theme='light'] .project-figure .media {
     min-height: 40px;
   }
 
-  /* Contact actions stack and centre. */
-  .contact-section .contact-heading,
-  .contact-section > .shell > p {
-    text-align: center;
-  }
+  /* Contact stays aligned to the left and compact, like on desktop. */
   .contact-actions {
     flex-direction: column;
-    align-items: stretch;
-    text-align: center;
+    align-items: flex-start;
+    gap: var(--space-4);
   }
   .email-actions,
   .social-links {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  .email-actions {
+    gap: var(--space-2) var(--space-4);
+  }
+  .gmail-button {
+    padding: 0 16px;
+  }
+  .social-links {
+    gap: var(--space-2);
+  }
+  .social-links .text-link {
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
   }
 
   /* The menu is a solid sheet so the page behind it doesn't show through. */

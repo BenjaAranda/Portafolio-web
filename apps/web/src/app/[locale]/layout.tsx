@@ -41,7 +41,7 @@ export default async function Layout({ children, params }: Props) {
   const cv = safeDocumentUrl(locale === 'es' ? data.settings?.cvEs : data.settings?.cvEn);
   const analytics = siteReady && process.env.CLOUDFLARE_ANALYTICS_TOKEN;
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
