@@ -6,12 +6,13 @@ import gsap from 'gsap';
 
 type Kind = 'page' | 'language';
 const pendingKey = 'portfolio-transition';
+const labelKey = 'portfolio-transition-label';
 const classes: Record<Kind, string> = {
   page: 'is-leaving-page',
   language: 'is-switching-language',
 };
 // How long the old page takes to fade before the link navigates.
-const exitMs: Record<Kind, number> = { page: 180, language: 220 };
+const exitMs: Record<Kind, number> = { page: 180, language: 460 };
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -45,6 +46,7 @@ export function PageTransition() {
       const kind: Kind = anchor.hasAttribute('hreflang') ? 'language' : 'page';
       const root = document.documentElement;
       root.dataset.switchLabel = anchor.hreflang === 'en' ? 'English' : 'Español';
+      sessionStorage.setItem(labelKey, root.dataset.switchLabel);
       root.classList.add(classes[kind]);
       sessionStorage.setItem(pendingKey, kind);
       window.setTimeout(() => {
@@ -80,24 +82,37 @@ export function PageTransition() {
       return;
     }
     const language = pending === 'language';
+    const root = document.documentElement;
+    // Lets the rest of the page fade back in as slowly as it faded out.
+    if (language) {
+      root.classList.add('is-language-in');
+      // The new layout may drop the attribute: put the name back so it can
+      // fade out instead of vanishing at once.
+      root.dataset.switchLabel = sessionStorage.getItem(labelKey) ?? '';
+    }
+    const settle = window.setTimeout(() => root.classList.remove('is-language-in'), 1000);
     const ctx = gsap.context(() => {
       gsap.set(parts, { autoAlpha: 0 });
       finish();
+      // Language: a gentle fade that starts while the label fades away.
       gsap.fromTo(
         parts,
-        { autoAlpha: 0, y: language ? 0 : 16, filter: language ? 'blur(6px)' : 'blur(0px)' },
+        { autoAlpha: 0, y: language ? 8 : 16 },
         {
           autoAlpha: 1,
           y: 0,
-          filter: 'blur(0px)',
-          duration: language ? 0.4 : 0.35,
-          stagger: 0.025,
-          ease: 'power2.out',
+          delay: language ? 0.18 : 0,
+          duration: language ? 0.7 : 0.35,
+          stagger: language ? 0.05 : 0.025,
+          ease: language ? 'sine.out' : 'power2.out',
           clearProps: 'all',
         },
       );
     });
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(settle);
+      ctx.revert();
+    };
   }, [pathname]);
 
   return null;
