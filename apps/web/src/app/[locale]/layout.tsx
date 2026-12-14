@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = data.settings?.name || 'Portfolio';
   return {
     metadataBase: new URL(siteOrigin),
-    title: { default: `${name} — Full Stack`, template: `%s | ${name}` },
+    title: { default: `${name} | Portfolio`, template: `%s | ${name}` },
     description: local(data.profile?.introduction, locale),
     robots: { index: siteReady, follow: siteReady },
     openGraph: { type: 'website', siteName: name, locale: locale === 'es' ? 'es_CL' : 'en_US' },
