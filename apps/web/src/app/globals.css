@@ -1509,6 +1509,11 @@ html.is-switching-language .footer {
   opacity: 0;
   transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1);
 }
+html.is-language-hidden main,
+html.is-language-hidden .footer,
+html.is-switching-language.is-language-hidden::after {
+  transition: none;
+}
 html.is-language-in main,
 html.is-language-in .footer {
   transition: opacity 620ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
