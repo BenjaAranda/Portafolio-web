@@ -182,7 +182,7 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
           <div className="profile-identity">
             <p className="profile-role">{es ? 'Desarrollador junior' : 'Junior developer'}</p>
             <h1>{data.settings?.name || 'Tu nombre'}</h1>
-            <p className="profile-specialty">{local(data.profile?.role, locale)}</p>
+            <p className="profile-specialty">{es ? 'Analista Programador' : 'Programmer analyst'}</p>
             <p className="profile-summary">{local(data.profile?.introduction, locale)}</p>
             {local(data.profile?.location, locale) ? (
               <p className="profile-location">{local(data.profile?.location, locale)}</p>
