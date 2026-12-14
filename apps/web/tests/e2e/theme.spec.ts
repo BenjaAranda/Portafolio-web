@@ -28,6 +28,10 @@ test('dark mode has no WCAG A/AA violations', async ({ page }) => {
   for (const url of ['/es', '/en/projects', '/es/proyectos/becasfind']) {
     await page.goto(url);
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    // Pages rise in with a short entrance animation; check the settled page.
+    await page.waitForFunction(() =>
+      document.getAnimations().every((animation) => animation.playState !== 'running'),
+    );
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();

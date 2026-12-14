@@ -12,6 +12,7 @@ import {
   type Project,
 } from '@/lib/model';
 import { SocialIcon } from './icons';
+import { NetworkBackdrop } from './network-backdrop';
 import { CopyEmail } from './copy-email';
 import { ContactForm } from './contact-form';
 import { Media } from './media';
@@ -224,6 +225,8 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
           </aside>
         </section>
       </div>
+      <div className="network-stage">
+        <NetworkBackdrop />
       <section id="proyectos" className="profile-section shell">
         <div className="profile-section-heading">
           <h2>{c.projects}</h2>
@@ -343,6 +346,7 @@ export function Home({ data, locale }: { data: Portfolio; locale: Locale }) {
           </aside>
         ) : null}
       </section>
+      </div>
       <Contact data={data} locale={locale} />
     </div>
   );

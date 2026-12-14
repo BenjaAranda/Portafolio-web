@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-// Desktop shows six credentials behind "Ver más"; phones show them all in a carousel.
+// Six credentials show first; "Ver más" expands them (desktop) or opens a sheet (phones).
 async function showAllCredentials(page: Page) {
   const more = page
     .locator('.mobile-collection-credentials')
@@ -278,8 +278,8 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
     await page.goto('/es#certificaciones');
     const desktop = viewport.width > 700;
     const cards = page.locator('.credential-card:visible');
-    // Desktop shows the six featured credentials; phones show all of them in a carousel.
-    await expect(cards).toHaveCount(desktop ? 6 : 13);
+    // Both show the six featured credentials first; phones in a carousel.
+    await expect(cards).toHaveCount(6);
     await expect(cards.locator('h3').first()).toHaveText('Power BI');
     await expect(cards.locator('h3').nth(5)).toHaveText(
       'Certificación de Módulo en Programación Fullstack',
@@ -296,10 +296,18 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
       await credentials.getByRole('button', { name: 'Ver menos', exact: true }).click();
       await expect(cards).toHaveCount(6);
     } else {
-      await expect(credentials.getByRole('button', { name: 'Ver más' })).toBeHidden();
       const grid = page.locator('.credential-grid');
       expect(await grid.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
       expect(await grid.evaluate((el) => getComputedStyle(el).scrollSnapType)).toContain('x');
+      // "Ver más" opens every certification in a sheet over the page.
+      await credentials.getByRole('button', { name: 'Ver más', exact: true }).click();
+      const sheet = page.getByRole('dialog', { name: 'Todas las certificaciones' });
+      await expect(sheet).toBeVisible();
+      await expect(sheet.locator('.credential-card:visible')).toHaveCount(13);
+      expect(await sheet.evaluate((el) => getComputedStyle(el).position)).toBe('fixed');
+      await sheet.getByRole('button', { name: 'Cerrar certificaciones' }).click();
+      await expect(sheet).toBeHidden();
+      await expect(cards).toHaveCount(6);
     }
     if (!desktop) {
       await expect(page.locator('.project-card:visible')).toHaveCount(4);
@@ -552,6 +560,10 @@ test('preview is not indexed and offers the verified email with Gmail action', a
 test('public pages have no WCAG A/AA violations', async ({ page }) => {
   for (const url of ['/es', '/en', '/es/proyectos', '/en/privacy']) {
     await page.goto(url);
+    // Pages rise in with a short entrance animation; check the settled page.
+    await page.waitForFunction(() =>
+      document.getAnimations().every((animation) => animation.playState !== 'running'),
+    );
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();

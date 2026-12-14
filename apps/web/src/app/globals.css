@@ -59,6 +59,14 @@ html[data-theme='dark'] {
 
   /* Logos that are drawn in black need a light treatment on dark surfaces */
   --dark-logo-filter: invert(1);
+  --section-photo-opacity: 0.07;
+  --contact-photo-opacity: 0.2;
+  --hero-photo-opacity: 0.22;
+  --sketch-filter: invert(1);
+  --network-opacity: 0.28;
+  --network-line: 245 197 24;
+  --network-dot: 255 214 90;
+  --network-glow: 245 180 20;
 }
 
 :root,
@@ -102,15 +110,22 @@ html[data-theme='light'] {
   --hero-glow: radial-gradient(60% 55% at 50% 0%, rgb(0 113 227 / 9%) 0%, rgb(0 113 227 / 0%) 70%);
 
   --dark-logo-filter: none;
+  --section-photo-opacity: 0.05;
+  --contact-photo-opacity: 0.16;
+  --hero-photo-opacity: 0.17;
+  --sketch-filter: none;
+  --network-opacity: 0.22;
+  --network-line: 30 100 215;
+  --network-dot: 30 100 225;
+  --network-glow: 70 140 245;
 }
 
 :root {
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI Variable Text',
-    'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'DM Sans Variable', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-display:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI',
-    system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    'Bricolage Grotesque Variable', 'DM Sans Variable', 'Segoe UI', system-ui, -apple-system, Arial,
+    sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   /* Radii */
   --radius-xs: 8px;
@@ -540,6 +555,73 @@ html:not([data-theme='dark']) .theme-icon-sun {
   isolation: isolate;
   background: transparent;
 }
+/* Photos behind each section: faint, only to give the page some life. Dark
+   photos are inverted in light mode so they read as light line art. */
+.profile-portfolio {
+  overflow-x: clip;
+}
+.profile-stage::after,
+.contact-section::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: var(--section-photo-opacity);
+  pointer-events: none;
+}
+.profile-stage::after {
+  inset: 0 0 0 auto;
+  width: min(62%, 900px);
+  background-image: url('/backgrounds/teclado-codigo.webp');
+  opacity: var(--hero-photo-opacity);
+  filter: grayscale(1);
+  -webkit-mask-image:
+    linear-gradient(to left, #000 30%, transparent), linear-gradient(#000 60%, transparent);
+  mask-image:
+    linear-gradient(to left, #000 30%, transparent), linear-gradient(#000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.contact-section {
+  position: relative;
+  isolation: isolate;
+}
+/* Proyectos → Stack share one continuous network drawn in code
+   (network-backdrop.tsx): it only fades in at the start and out at the end. */
+.network-stage {
+  position: relative;
+  isolation: isolate;
+}
+.network-backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  pointer-events: none;
+  opacity: var(--network-opacity);
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 220px,
+    #000 calc(100% - 260px),
+    transparent
+  );
+  mask-image: linear-gradient(transparent, #000 220px, #000 calc(100% - 260px), transparent);
+}
+.network-backdrop canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+}
+.contact-section::before {
+  inset: 0 0 0 auto;
+  width: min(48%, 640px);
+  background-image: url('/backgrounds/boceto.webp');
+  opacity: var(--contact-photo-opacity);
+  background-size: contain;
+  background-position: right bottom;
+  filter: var(--sketch-filter);
+}
 .profile-stage::before {
   content: '';
   position: absolute;
@@ -574,12 +656,13 @@ html:not([data-theme='dark']) .theme-icon-sun {
 }
 .profile-specialty {
   margin-top: 18px;
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(21px, 2.1vw, 26px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 .profile-summary {
   max-width: 34em;
@@ -1411,6 +1494,59 @@ html:has(.certificate-dialog[open]) {
   display: none;
 }
 /* Certifications show six cards and a "Ver más" button, like projects. */
+.credentials-sheet-header {
+  display: none;
+}
+/* Page transitions (page-transition.tsx). Leaving fades the content out;
+   switching language also shows the language's name in the middle. */
+main,
+.footer {
+  transition:
+    opacity 180ms var(--ease-standard),
+    transform 180ms var(--ease-standard),
+    filter 220ms var(--ease-standard);
+}
+html.is-leaving-page main,
+html.is-leaving-page .footer {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+/* Language: a slow, soft cross-fade (no blur or movement, which felt abrupt). */
+html.is-switching-language main,
+html.is-switching-language .footer {
+  opacity: 0;
+  transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.is-language-hidden main,
+html.is-language-hidden .footer,
+html.is-switching-language.is-language-hidden::after {
+  transition: none;
+}
+html.is-language-in main,
+html.is-language-in .footer {
+  transition: opacity 620ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
+html::after {
+  content: attr(data-switch-label);
+  position: fixed;
+  inset: 50% 0 auto;
+  z-index: 90;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 84px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-50%);
+  pointer-events: none;
+  /* Fades out slowly as the new page comes in. */
+  transition: opacity 520ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.is-switching-language::after {
+  opacity: 1;
+  transition: opacity 380ms cubic-bezier(0.4, 0, 0.2, 1) 120ms;
+}
 .mobile-collection-credentials {
   display: grid;
 }
@@ -2103,7 +2239,7 @@ html[data-theme='light'] .project-figure .media {
   }
   .profile-intro {
     gap: var(--space-6);
-    padding-block: var(--space-7) var(--space-6);
+    padding-block: var(--space-4) var(--space-6);
   }
   .profile-role {
     font-size: 15px;
@@ -2114,7 +2250,7 @@ html[data-theme='light'] .project-figure .media {
   }
   .profile-specialty {
     margin-top: 12px;
-    font-size: 19px;
+    font-size: 25px;
   }
   .profile-summary {
     margin-top: 12px;
@@ -2424,24 +2560,24 @@ html[data-theme='light'] .project-figure .media {
     font-size: 28px;
   }
 
-  /* Hero: one full-width primary action, the rest centred beneath. */
+  /* Hero: compact actions aligned to the left, sized to their labels. */
   .profile-actions {
-    display: grid;
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: var(--space-2);
+    justify-content: flex-start;
+    gap: var(--space-2) var(--space-4);
   }
   .profile-actions .button {
-    width: 100%;
-    min-height: 48px;
+    min-height: 42px;
+    padding: 0 18px;
   }
   .profile-social {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
   .profile-social .text-link {
-    flex: 1 1 0;
-    justify-content: center;
-    min-height: 44px;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
   }
 
   /* Carousels */
@@ -2475,16 +2611,66 @@ html[data-theme='light'] .project-figure .media {
   .credential-grid {
     align-items: start;
   }
-  /* Every card is in the carousel; nothing is collapsed on phones. */
+  /* Every project is in the carousel; certifications show the six
+     featured ones and "Ver más" opens them all in a sheet. */
   .mobile-collection-projects[data-expanded='false']
     > .project-grid
-    > .project-card:nth-child(n + 3),
-  .mobile-collection-credentials[data-expanded='false']
-    > .credential-grid
-    > .credential-card:nth-child(n + 7) {
+    > .project-card:nth-child(n + 3) {
     display: flex;
   }
   .credentials-toggle {
+    justify-self: start;
+    margin-top: var(--space-3);
+  }
+  html:has(.mobile-collection-credentials[data-expanded='true']) {
+    overflow: hidden;
+  }
+  /* The section is its own layer (for its photo), so lift it over the header. */
+  .network-stage:has(.mobile-collection-credentials[data-expanded='true']),
+  #certificaciones:has(.mobile-collection-credentials[data-expanded='true']) {
+    z-index: 60;
+  }
+  .mobile-collection-credentials[data-expanded='true'] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: block;
+    padding: 0 16px max(24px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+  }
+  .mobile-collection-credentials[data-expanded='true'] .credentials-sheet-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin: 0 -16px;
+    padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+    border-bottom: 1px solid var(--separator);
+    background: var(--bg);
+  }
+  .credentials-sheet-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .mobile-collection-credentials[data-expanded='true'] > .credential-grid {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: 1fr;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .mobile-collection-credentials[data-expanded='true'] .credential-card {
+    min-height: 0;
+  }
+  .mobile-collection-credentials[data-expanded='true'] > .credentials-toggle {
     display: none;
   }
   .mobile-collection {
@@ -2550,19 +2736,29 @@ html[data-theme='light'] .project-figure .media {
     min-height: 40px;
   }
 
-  /* Contact actions stack and centre. */
-  .contact-section .contact-heading,
-  .contact-section > .shell > p {
-    text-align: center;
-  }
+  /* Contact stays aligned to the left and compact, like on desktop. */
   .contact-actions {
     flex-direction: column;
-    align-items: stretch;
-    text-align: center;
+    align-items: flex-start;
+    gap: var(--space-4);
   }
   .email-actions,
   .social-links {
-    justify-content: center;
+    justify-content: flex-start;
+  }
+  .email-actions {
+    gap: var(--space-2) var(--space-4);
+  }
+  .gmail-button {
+    padding: 0 16px;
+  }
+  .social-links {
+    gap: var(--space-2);
+  }
+  .social-links .text-link {
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
   }
 
   /* The menu is a solid sheet so the page behind it doesn't show through. */

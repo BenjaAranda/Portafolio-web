@@ -62,7 +62,6 @@ export default async function Page({ params }: Props) {
       >
         {c.home}
       </ReturnHomeLink>
-      <Eyebrow number="01">{c.selected}</Eyebrow>
       <h1>{c.projectTitle}</h1>
       <p className="section-intro">{c.projectIntro}</p>
       {projects.length ? (

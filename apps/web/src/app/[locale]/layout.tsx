@@ -9,7 +9,11 @@ import { copy } from '@/lib/i18n';
 import { Navigation } from '@/components/navigation';
 import { Footer } from '@/components/portfolio';
 import { PortfolioScrollRestorer } from '@/components/portfolio-navigation';
+import { PageTransition } from '@/components/page-transition';
 import { themeScript } from '@/lib/theme';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../globals.css';
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
@@ -41,7 +45,7 @@ export default async function Layout({ children, params }: Props) {
   const cv = safeDocumentUrl(locale === 'es' ? data.settings?.cvEs : data.settings?.cvEn);
   const analytics = siteReady && process.env.CLOUDFLARE_ANALYTICS_TOKEN;
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -52,6 +56,7 @@ export default async function Layout({ children, params }: Props) {
         <Navigation locale={locale} name={data.settings?.name} cv={cv} />
         <main id="main">{children}</main>
         <Footer locale={locale} name={data.settings?.name} />
+        <PageTransition />
         <Suspense fallback={null}>
           <PortfolioScrollRestorer locale={locale} />
         </Suspense>
