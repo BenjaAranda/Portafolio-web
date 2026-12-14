@@ -11,8 +11,8 @@ export const seed: Portfolio = {
   },
   profile: {
     role: {
-      es: 'Analista Programador · Desarrollo Full Stack',
-      en: 'Software Developer · Full-Stack Development',
+      es: 'Analista Programador',
+      en: 'Programmer analyst',
     },
     headline: {
       es: 'Desarrollo Full Stack, automatización y análisis de datos.',

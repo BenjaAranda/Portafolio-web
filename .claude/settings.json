@@ -10,5 +10,10 @@
         "repo": "anthropics/skills"
       }
     }
+  },
+  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
   }
 }
