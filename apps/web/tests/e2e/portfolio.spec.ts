@@ -560,6 +560,10 @@ test('preview is not indexed and offers the verified email with Gmail action', a
 test('public pages have no WCAG A/AA violations', async ({ page }) => {
   for (const url of ['/es', '/en', '/es/proyectos', '/en/privacy']) {
     await page.goto(url);
+    // Pages rise in with a short entrance animation; check the settled page.
+    await page.waitForFunction(() =>
+      document.getAnimations().every((animation) => animation.playState !== 'running'),
+    );
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
       .analyze();
