@@ -2981,3 +2981,44 @@ main [id] {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
+/* The wordmark gives way first so the bigger header never overflows. */
+.wordmark {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.wordmark > span:last-child,
+.wordmark-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.desktop-nav,
+.nav-actions,
+.brand-symbol {
+  flex-shrink: 0;
+}
+@media (min-width: 1181px) and (max-width: 1500px) {
+  .desktop-nav a {
+    padding: 0 12px;
+  }
+}
+@media (max-width: 1180px) {
+  .desktop-nav a {
+    padding: 0 9px;
+  }
+}
+@media (max-width: 1050px) {
+  .desktop-nav a {
+    padding: 0 7px;
+  }
+}
+@media (min-width: 961px) and (max-width: 1050px) {
+  .desktop-nav a {
+    padding: 0 6px;
+  }
+}
+@media (max-width: 420px) {
+  .wordmark {
+    font-size: 15px;
+  }
+}
