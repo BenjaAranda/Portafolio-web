@@ -71,15 +71,15 @@ export function Credentials({
                     <dd>{formatCredentialDate(cert.expires, locale)}</dd>
                   </div>
                 ) : null}
+                {cert.credentialId ? (
+                  <div className="credential-id-row">
+                    <dt>{es ? 'ID de la credencial' : 'Credential ID'}</dt>
+                    <dd className="credential-id">{cert.credentialId}</dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
             <div className="credential-card-actions">
-              {cert.credentialId ? (
-                <details className="credential-details">
-                  <summary>{es ? 'ID de la credencial' : 'Credential ID'}</summary>
-                  <p className="credential-id">{cert.credentialId}</p>
-                </details>
-              ) : null}
               {primaryUrl ? (
                 <a className="credential-action" href={primaryUrl} target="_blank" rel="noreferrer">
                   {!verificationUrl && certificateUrl

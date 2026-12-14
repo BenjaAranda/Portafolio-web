@@ -1327,8 +1327,7 @@ html[data-theme='light'] .capability-row .technology-tag {
   display: none;
 }
 /* Credential actions: soft blue pills in light mode, very dark grey in dark mode. */
-.credential-action,
-.credential-details summary {
+.credential-action {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1348,51 +1347,22 @@ html[data-theme='light'] .capability-row .technology-tag {
     background-color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
-.credential-action:hover,
-.credential-details summary:hover {
+.credential-action:hover {
   background: var(--credential-soft-hover);
 }
-.credential-action:active,
-.credential-details summary:active {
+.credential-action:active {
   transform: scale(0.97);
 }
-.credential-action:focus-visible,
-.credential-details summary:focus-visible {
+.credential-action:focus-visible {
   outline: 2px solid var(--credential);
   outline-offset: 2px;
 }
-.credential-details {
-  width: 100%;
-  color: var(--text-3);
-  font-size: 12px;
+.credential-dates > div {
+  align-items: baseline;
 }
-.credential-details summary {
-  width: fit-content;
-  list-style: none;
-}
-.credential-details summary::-webkit-details-marker {
-  display: none;
-}
-.credential-details summary::after {
-  content: '›' / '';
-  font-size: 1.25em;
-  line-height: 1;
-  transform: rotate(90deg);
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-.credential-details[open] summary::after {
-  transform: rotate(-90deg);
-}
-.credential-id {
-  flex-basis: 100%;
-  margin: 0;
-  color: var(--text-2);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+.credential-dates dd.credential-id {
+  max-width: 100%;
   overflow-wrap: anywhere;
-}
-.credential-details[open] .credential-id {
-  margin: 6px 0 2px;
 }
 
 /* Certificate image dialog */
@@ -2003,8 +1973,38 @@ html[data-theme='light'] .contact-field textarea {
 .case-links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-5);
-  margin-block: var(--space-3) var(--space-2);
+  gap: var(--space-3);
+  margin-block: var(--space-4) var(--space-2);
+}
+/* GitHub and live-site links of a case study: outlined pills with their icon. */
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.case-link:hover {
+  background: var(--surface-2);
+}
+.case-link:active {
+  transform: scale(0.97);
+}
+.case-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.external-mark {
+  flex: none;
 }
 .media {
   position: relative;
@@ -2436,8 +2436,7 @@ html[data-theme='light'] .project-figure .media {
   .credential-card-actions {
     margin-top: 8px;
   }
-  .credential-card-actions .credential-action,
-  .credential-details summary {
+  .credential-card-actions .credential-action {
     min-height: 44px;
   }
 
@@ -2726,11 +2725,7 @@ html[data-theme='light'] .project-figure .media {
   .credential-card-actions > .certificate-viewer {
     flex: 1 1 calc(50% - 4px);
   }
-  .credential-card-actions > .credential-details {
-    flex: 1 1 100%;
-  }
-  .credential-card-actions .credential-action,
-  .credential-details summary {
+  .credential-card-actions .credential-action {
     justify-content: center;
     width: 100%;
     min-height: 40px;
