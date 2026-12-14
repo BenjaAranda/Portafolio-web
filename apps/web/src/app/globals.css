@@ -299,19 +299,19 @@ main [id] {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--text);
-  color: var(--bg);
+  /* Accent tile so the symbol stands out on both backgrounds:
+     blue with a white "b." in light mode, yellow with a dark "b." in dark mode. */
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
 }
 .brand-symbol svg {
   display: block;
   width: 100%;
   height: 100%;
 }
-.brand-symbol-letter {
-  fill: var(--bg);
-}
+.brand-symbol-letter,
 .brand-symbol-dot {
-  fill: var(--accent);
+  fill: currentColor;
 }
 .wordmark-sub {
   display: block;
