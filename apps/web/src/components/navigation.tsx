@@ -6,6 +6,7 @@ import { copy } from '@/lib/i18n';
 import type { Locale } from '@/lib/model';
 import { privacyPath, projectPath } from '@/lib/routing';
 import { ThemeToggle } from './theme-toggle';
+import { BrandSymbol } from './brand-symbol';
 
 const sectionIds = [
   'perfil',
@@ -15,15 +16,6 @@ const sectionIds = [
   'capacidades',
   'contacto',
 ];
-
-function initials(name?: string | null) {
-  return (name || 'Portfolio')
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
-}
 
 export function Navigation({
   locale,
@@ -107,9 +99,7 @@ export function Navigation({
           onClick={() => setOpen(false)}
           aria-label={`${name || 'Portfolio'} — ${c.home}`}
         >
-          <span className="brand-symbol" aria-hidden="true">
-            {initials(name)}
-          </span>
+          <BrandSymbol />
           <span>
             {name || 'portfolio'}
             <span className="wordmark-sub">
