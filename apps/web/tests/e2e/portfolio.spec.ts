@@ -1,5 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+// Desktop shows six credentials behind "Ver más"; phones show them all in a carousel.
+async function showAllCredentials(page: Page) {
+  const more = page
+    .locator('.mobile-collection-credentials')
+    .getByRole('button', { name: 'Ver más', exact: true });
+  if (await more.isVisible()) await more.click();
+}
 
 test('contact form sends through Formspree and keeps email fallback', async ({ page }) => {
   await page.route('https://formspree.io/f/xvkglanb', async (route) => {
@@ -112,10 +120,7 @@ test('junior profile exposes projects, skills and honest certification state', a
   await expect(page.locator('#certificaciones')).toContainText('Smartview Avanzado');
   await expect(page.locator('.credential-card')).toHaveCount(13);
   await expect(page.locator('#certificaciones')).toContainText('SQL and Relational Databases 101');
-  await page
-    .locator('.mobile-collection-credentials')
-    .getByRole('button', { name: 'Ver más', exact: true })
-    .click();
+  await showAllCredentials(page);
   const sqlCertificate = page
     .locator('.credential-card')
     .filter({ hasText: 'SQL and Relational Databases 101' });
@@ -182,11 +187,13 @@ test('social logos load and selected project cards form an even responsive grid'
         return { x, y, width };
       }),
     );
-    // Phones show the projects two by two.
-    expect(Math.abs(mobile[0].y - mobile[1].y)).toBeLessThan(2);
-    expect(mobile[1].x).toBeGreaterThan(mobile[0].x);
-    expect(mobile[2].y).toBeGreaterThan(mobile[0].y);
-    expect(Math.abs(mobile[2].x - mobile[0].x)).toBeLessThan(2);
+    // On phones, home projects sit in one row that scrolls sideways.
+    if (route === '/es') {
+      expect(mobile.every(({ y }) => Math.abs(y - mobile[0].y) < 2)).toBe(true);
+      expect(mobile[1].x).toBeGreaterThan(mobile[0].x);
+    } else {
+      expect(mobile.every(({ x }) => Math.abs(x - mobile[0].x) < 2)).toBe(true);
+    }
     if (route === '/es') {
       const endLinkMobile = await page.locator('#proyectos .all-projects-end').boundingBox();
       expect(endLinkMobile).toBeNull();
@@ -195,7 +202,7 @@ test('social logos load and selected project cards form an even responsive grid'
       await page
         .locator('.project-grid')
         .evaluate((element) => element.scrollWidth > element.clientWidth),
-    ).toBe(false);
+    ).toBe(route === '/es');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -205,10 +212,7 @@ test('social logos load and selected project cards form an even responsive grid'
 
 test('certificates expand and institutional logos load', async ({ page }) => {
   await page.goto('/es#certificaciones');
-  await page
-    .locator('.mobile-collection-credentials')
-    .getByRole('button', { name: 'Ver más', exact: true })
-    .click();
+  await showAllCredentials(page);
   const cert = page
     .locator('.credential-card')
     .filter({ has: page.getByRole('heading', { name: 'Smartview Inicial', exact: true }) });
@@ -253,10 +257,7 @@ test('Excel and Power BI certificates open their reviewed downloadable PDFs', as
 
 test('IBM certification displays its issuer mark', async ({ page }) => {
   await page.goto('/es#certificaciones');
-  await page
-    .locator('.mobile-collection-credentials')
-    .getByRole('button', { name: 'Ver más', exact: true })
-    .click();
+  await showAllCredentials(page);
   const ibm = page
     .locator('.credential-card')
     .filter({ has: page.getByRole('heading', { name: 'SQL and Relational Databases 101' }) });
@@ -275,27 +276,32 @@ test('credential cards stay compact and mobile collections expand', async ({ pag
   ]) {
     await page.setViewportSize(viewport);
     await page.goto('/es#certificaciones');
+    const desktop = viewport.width > 700;
     const cards = page.locator('.credential-card:visible');
-    await expect(cards).toHaveCount(6);
-    await expect(cards.locator('h3')).toHaveText([
-      'Power BI',
-      'Data Analyst: Career Preparation',
-      'Excel – de intermedio a avanzado',
-      'MCCR MasterBase Certified Creator',
-      'EF SET English Certificate — B2 Upper Intermediate',
+    // Desktop shows the six featured credentials; phones show all of them in a carousel.
+    await expect(cards).toHaveCount(desktop ? 6 : 13);
+    await expect(cards.locator('h3').first()).toHaveText('Power BI');
+    await expect(cards.locator('h3').nth(5)).toHaveText(
       'Certificación de Módulo en Programación Fullstack',
-    ]);
+    );
     const heights = await cards.evaluateAll((items) =>
       items.map((item) => item.getBoundingClientRect().height),
     );
-    if (viewport.width > 700) expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
-    expect(Math.max(...heights)).toBeLessThan(400);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(2);
+    expect(Math.max(...heights)).toBeLessThan(desktop ? 400 : 460);
     const credentials = page.locator('.mobile-collection-credentials');
-    await credentials.getByRole('button', { name: 'Ver más', exact: true }).click();
-    await expect(cards).toHaveCount(13);
-    await credentials.getByRole('button', { name: 'Ver menos', exact: true }).click();
-    await expect(cards).toHaveCount(6);
-    if (viewport.width < 700) {
+    if (desktop) {
+      await credentials.getByRole('button', { name: 'Ver más', exact: true }).click();
+      await expect(cards).toHaveCount(13);
+      await credentials.getByRole('button', { name: 'Ver menos', exact: true }).click();
+      await expect(cards).toHaveCount(6);
+    } else {
+      await expect(credentials.getByRole('button', { name: 'Ver más' })).toBeHidden();
+      const grid = page.locator('.credential-grid');
+      expect(await grid.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+      expect(await grid.evaluate((el) => getComputedStyle(el).scrollSnapType)).toContain('x');
+    }
+    if (!desktop) {
       await expect(page.locator('.project-card:visible')).toHaveCount(4);
       await page.getByRole('link', { name: 'Mostrar todos los proyectos', exact: true }).click();
       await expect(page).toHaveURL(/\/es\/proyectos$/);
