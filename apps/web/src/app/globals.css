@@ -59,11 +59,14 @@ html[data-theme='dark'] {
 
   /* Logos that are drawn in black need a light treatment on dark surfaces */
   --dark-logo-filter: invert(1);
-  --section-photo-opacity: 0.2;
+  --section-photo-opacity: 0.07;
+  --contact-photo-opacity: 0.2;
   --hero-photo-opacity: 0.22;
   --sketch-filter: invert(1);
-  --dark-photo-filter: grayscale(1);
-  --light-photo-filter: grayscale(1) invert(1);
+  --network-opacity: 0.62;
+  --network-line: 70 155 255;
+  --network-dot: 205 232 255;
+  --network-glow: 40 125 255;
 }
 
 :root,
@@ -107,11 +110,14 @@ html[data-theme='light'] {
   --hero-glow: radial-gradient(60% 55% at 50% 0%, rgb(0 113 227 / 9%) 0%, rgb(0 113 227 / 0%) 70%);
 
   --dark-logo-filter: none;
-  --section-photo-opacity: 0.16;
+  --section-photo-opacity: 0.05;
+  --contact-photo-opacity: 0.16;
   --hero-photo-opacity: 0.17;
   --sketch-filter: none;
-  --dark-photo-filter: grayscale(1) invert(1);
-  --light-photo-filter: grayscale(1);
+  --network-opacity: 0.38;
+  --network-line: 30 100 215;
+  --network-dot: 30 100 225;
+  --network-glow: 70 140 245;
 }
 
 :root {
@@ -547,10 +553,6 @@ html:not([data-theme='dark']) .theme-icon-sun {
   overflow-x: clip;
 }
 .profile-stage::after,
-#proyectos::before,
-#trayectoria::before,
-#certificaciones::before,
-#capacidades::before,
 .contact-section::before {
   content: '';
   position: absolute;
@@ -573,44 +575,40 @@ html:not([data-theme='dark']) .theme-icon-sun {
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
-#proyectos,
-#trayectoria,
-#certificaciones,
-#capacidades,
 .contact-section {
   position: relative;
   isolation: isolate;
 }
-#proyectos::before,
-#trayectoria::before,
-#certificaciones::before,
-#capacidades::before {
+/* Proyectos → Stack share one continuous network drawn in code
+   (network-backdrop.tsx): it only fades in at the start and out at the end. */
+.network-stage {
+  position: relative;
+  isolation: isolate;
+}
+.network-backdrop {
+  position: absolute;
+  z-index: -1;
   inset: 0 calc(50% - 50vw);
-  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
-  mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+  pointer-events: none;
+  opacity: var(--network-opacity);
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 220px,
+    #000 calc(100% - 260px),
+    transparent
+  );
+  mask-image: linear-gradient(transparent, #000 220px, #000 calc(100% - 260px), transparent);
 }
-#proyectos::before {
-  background-image: url('/backgrounds/geometrico.webp');
-  /* A pale photo: it needs more strength to show at all. */
-  opacity: calc(var(--section-photo-opacity) * 2.4);
-  filter: var(--light-photo-filter);
-}
-#trayectoria::before {
-  background-image: url('/backgrounds/plano.webp');
-  filter: var(--dark-photo-filter);
-}
-#certificaciones::before {
-  background-image: url('/backgrounds/red.webp');
-  filter: var(--dark-photo-filter);
-}
-#capacidades::before {
-  background-image: url('/backgrounds/constelacion-bn.webp');
-  filter: var(--dark-photo-filter);
+.network-backdrop canvas {
+  position: sticky;
+  top: 0;
+  display: block;
 }
 .contact-section::before {
   inset: 0 0 0 auto;
   width: min(48%, 640px);
   background-image: url('/backgrounds/boceto.webp');
+  opacity: var(--contact-photo-opacity);
   background-size: contain;
   background-position: right bottom;
   filter: var(--sketch-filter);
@@ -1490,42 +1488,46 @@ html:has(.certificate-dialog[open]) {
 .credentials-sheet-header {
   display: none;
 }
-/* Page transition overlay, driven by GSAP (page-transition.tsx): an accent
-   cover for pages, a plain one naming the language for ES/EN. */
-.page-transition {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  visibility: hidden;
+/* Page transitions (page-transition.tsx). Leaving fades the content out;
+   switching language also shows the language's name in the middle. */
+main,
+.footer {
+  transition:
+    opacity 180ms var(--ease-standard),
+    transform 180ms var(--ease-standard),
+    filter 220ms var(--ease-standard);
+}
+html.is-leaving-page main,
+html.is-leaving-page .footer {
   opacity: 0;
-  pointer-events: none;
+  transform: translateY(-10px);
 }
-.page-transition-panel {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
+html.is-switching-language main,
+html.is-switching-language .footer {
+  opacity: 0;
+  filter: blur(6px);
 }
-.page-transition-panel--back {
-  background: var(--accent-fill);
-}
-.page-transition-panel--front {
-  background: var(--bg-raised);
-}
-.page-transition-label {
-  position: relative;
+html::after {
+  content: attr(data-switch-label);
+  position: fixed;
+  inset: 50% 0 auto;
+  z-index: 90;
   color: var(--text);
   font-family: var(--font-display);
   font-size: clamp(40px, 8vw, 84px);
   font-weight: 700;
   letter-spacing: -0.03em;
-  visibility: hidden;
+  text-align: center;
   opacity: 0;
+  transform: translateY(-50%) scale(0.96);
+  pointer-events: none;
+  transition:
+    opacity 200ms var(--ease-standard),
+    transform 260ms var(--ease-out);
 }
-.page-transition-label:empty {
-  display: none;
+html.is-switching-language::after {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
 }
 .mobile-collection-credentials {
   display: grid;
@@ -2606,6 +2608,7 @@ html[data-theme='light'] .project-figure .media {
     overflow: hidden;
   }
   /* The section is its own layer (for its photo), so lift it over the header. */
+  .network-stage:has(.mobile-collection-credentials[data-expanded='true']),
   #certificaciones:has(.mobile-collection-credentials[data-expanded='true']) {
     z-index: 60;
   }
