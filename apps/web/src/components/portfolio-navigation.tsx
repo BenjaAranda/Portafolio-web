@@ -12,13 +12,7 @@ const scrollKey = (locale: Locale) => `portfolio-scroll:${locale}`;
 const restoreKey = (locale: Locale) => `portfolio-restore:${locale}`;
 
 function isPlainNavigation(event: React.MouseEvent<HTMLAnchorElement>) {
-  return (
-    event.button === 0 &&
-    !event.metaKey &&
-    !event.ctrlKey &&
-    !event.shiftKey &&
-    !event.altKey
-  );
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
 export function PortfolioLink({ locale, onClick, ...props }: PortfolioLinkProps) {
@@ -26,7 +20,9 @@ export function PortfolioLink({ locale, onClick, ...props }: PortfolioLinkProps)
 
   const handleClick: NonNullable<LinkComponentProps['onClick']> = (event) => {
     if (isPlainNavigation(event) && pathname === `/${locale}`) {
-      sessionStorage.setItem(scrollKey(locale), String(window.scrollY));
+      // On the paged home, remember the page; otherwise the scroll position.
+      const page = document.querySelector<HTMLElement>('.deck')?.dataset.current ?? '';
+      sessionStorage.setItem(scrollKey(locale), page ? `deck:${page}` : String(window.scrollY));
     }
     onClick?.(event);
   };
@@ -60,6 +56,7 @@ export function PortfolioScrollRestorer({ locale }: { locale: Locale }) {
     const saved = sessionStorage.getItem(restoreKey(locale));
     if (!saved) return;
 
+    if (saved.startsWith('deck:')) return; // the deck restores its own page
     sessionStorage.removeItem(restoreKey(locale));
     const target = Number(saved);
     if (!Number.isFinite(target)) return;

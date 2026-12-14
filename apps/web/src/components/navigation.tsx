@@ -6,6 +6,7 @@ import { copy } from '@/lib/i18n';
 import type { Locale } from '@/lib/model';
 import { privacyPath, projectPath } from '@/lib/routing';
 import { ThemeToggle } from './theme-toggle';
+import { DECK_CHANGE, DECK_GOTO } from './horizontal-deck';
 
 const sectionIds = [
   'perfil',
@@ -61,8 +62,27 @@ export function Navigation({
     { href: `/${locale}#capacidades`, label: locale === 'es' ? 'Stack' : 'Stack' },
     { href: `/${locale}#contacto`, label: c.contact },
   ];
+  const onHome = pathname === `/${locale}`;
+  const tabs = useRef<HTMLElement>(null);
+  // Home is a row of pages: the deck reports which one is showing.
   useEffect(() => {
-    if (pathname !== `/${locale}`) return;
+    if (!onHome) return;
+    const onChange = (event: Event) => setActiveSection((event as CustomEvent<string>).detail);
+    window.addEventListener(DECK_CHANGE, onChange);
+    return () => window.removeEventListener(DECK_CHANGE, onChange);
+  }, [onHome]);
+  // Keep the active tab visible in the phone tab row.
+  useEffect(() => {
+    const active = tabs.current?.querySelector<HTMLElement>('[aria-current="location"]');
+    const row = tabs.current;
+    if (!active || !row) return;
+    row.scrollTo({
+      left: active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2,
+      behavior: 'smooth',
+    });
+  }, [activeSection]);
+  useEffect(() => {
+    if (pathname !== `/${locale}` || document.querySelector('.deck')) return;
     let frame = 0;
     const updateActive = () => {
       const current = sectionIds
@@ -86,9 +106,14 @@ export function Navigation({
       window.removeEventListener('hashchange', onScroll);
     };
   }, [pathname, locale]);
-  const navigateToSection = (href: string) => {
-    setActiveSection(href.split('#')[1]);
+  const navigateToSection = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const id = href.split('#')[1];
+    setActiveSection(id);
     setOpen(false);
+    if (onHome && document.querySelector('.deck') && !event.metaKey && !event.ctrlKey) {
+      event.preventDefault();
+      window.dispatchEvent(new CustomEvent(DECK_GOTO, { detail: id }));
+    }
   };
   return (
     <header
@@ -127,7 +152,7 @@ export function Navigation({
                   ? 'location'
                   : undefined
               }
-              onClick={() => navigateToSection(link.href)}
+              onClick={(event) => navigateToSection(event, link.href)}
             >
               {link.label}
             </Link>
@@ -164,6 +189,24 @@ export function Navigation({
           </button>
         </div>
       </div>
+      {onHome && (
+        <nav
+          ref={tabs}
+          className="section-tabs"
+          aria-label={locale === 'es' ? 'Secciones' : 'Sections'}
+        >
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={activeSection === link.href.split('#')[1] ? 'location' : undefined}
+              onClick={(event) => navigateToSection(event, link.href)}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
       {open && (
         <nav
           id="mobile-nav"
@@ -179,7 +222,7 @@ export function Navigation({
                   ? 'location'
                   : undefined
               }
-              onClick={() => navigateToSection(link.href)}
+              onClick={(event) => navigateToSection(event, link.href)}
             >
               {link.label}
             </Link>

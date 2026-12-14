@@ -2625,3 +2625,359 @@ html[data-theme='light'] .project-figure .media {
     text-underline-offset: 3px;
   }
 }
+
+/* ==========================================================================
+   Horizontal pages (prueba): the home is a row of full-screen pages that
+   are reached sideways; each page scrolls on its own.
+   ========================================================================== */
+
+:root {
+  --header-height: 72px;
+}
+.wordmark {
+  gap: 12px;
+  font-size: 17px;
+}
+.brand-symbol {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+.wordmark-sub {
+  font-size: 12px;
+}
+.desktop-nav {
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.desktop-nav a {
+  min-height: 42px;
+  padding: 0 15px;
+}
+.language {
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+}
+.theme-icon {
+  width: 20px;
+  height: 20px;
+}
+.cv-link {
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+body:has(.deck) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+body:has(.deck) > main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+/* The footer lives on the last page instead. */
+body:has(.deck) > .footer {
+  display: none;
+}
+.deck {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.deck::-webkit-scrollbar {
+  display: none;
+}
+.deck > .deck-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding-bottom: 96px;
+}
+.deck > .deck-panel > .shell,
+.deck > .profile-stage > .profile-intro {
+  margin-block: auto;
+}
+.deck > .profile-section {
+  padding-block: var(--space-8) 112px;
+}
+.deck .profile-intro {
+  padding-block: var(--space-8);
+}
+.deck > .deck-panel-contact {
+  padding-bottom: 0;
+  background: var(--bg-raised);
+}
+.deck-panel-contact > .contact-section {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  border-top: 0;
+}
+.deck-panel-contact > .footer {
+  width: 100%;
+  padding-inline: max(40px, calc((100% - var(--shell-max)) / 2));
+  padding-bottom: 96px;
+}
+main [id] {
+  scroll-margin-top: 0;
+}
+
+/* Page controls */
+.deck-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong, var(--glass));
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    0 8px 24px rgb(0 0 0 / 0.12);
+  transform: translateX(-50%);
+}
+.deck-arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard),
+    transform var(--dur-press) var(--ease-out);
+}
+.deck-arrow span {
+  margin-top: -3px;
+}
+.deck-arrow:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+}
+.deck-arrow:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.deck-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.deck-dot {
+  position: relative;
+  width: 22px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.deck-dot::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--text-3);
+  opacity: 0.5;
+  transform: translate(-50%, -50%);
+  transition:
+    width var(--dur-base) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-standard),
+    opacity var(--dur-fast) var(--ease-standard);
+}
+.deck-dot[aria-current='step']::after {
+  width: 20px;
+  background: var(--accent);
+  opacity: 1;
+}
+.deck-count {
+  min-width: 4.5em;
+  padding-inline: 4px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.deck-count-label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Section tabs: phones and tablets get a large tab row under the header. */
+.section-tabs {
+  display: none;
+}
+@media (max-width: 960px) {
+  :root {
+    --header-height: 64px;
+  }
+  .section-tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px 20px 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: 20px;
+  }
+  .section-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .section-tabs a {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .section-tabs a[aria-current='location'] {
+    background: var(--accent-fill);
+    color: var(--text-on-accent);
+  }
+  .menu-button {
+    width: 48px;
+    height: 48px;
+  }
+  .menu-button span {
+    left: 14px;
+    width: 20px;
+    height: 2px;
+  }
+  .menu-button span:first-child {
+    top: 19px;
+  }
+  .menu-button span:last-child {
+    top: 27px;
+  }
+  .menu-button[aria-expanded='true'] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-button[aria-expanded='true'] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+}
+@media (max-width: 760px) {
+  .section-tabs {
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+  }
+  .deck > .profile-section {
+    padding-block: var(--space-6) 96px;
+  }
+  .deck > .deck-panel > .shell,
+  .deck > .profile-stage > .profile-intro {
+    margin-block: 0 auto;
+  }
+  .deck-panel-contact > .footer {
+    padding-inline: 16px;
+  }
+  .deck-controls {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 6px;
+    padding: 4px;
+  }
+  .deck-arrow {
+    width: 44px;
+    height: 44px;
+  }
+  .deck-count-label {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-dot::after {
+    transition: none;
+  }
+}
+.deck > .profile-section {
+  border-top: 0;
+}
+@media (max-width: 1180px) {
+  .desktop-nav {
+    gap: 2px;
+  }
+  .desktop-nav a {
+    padding: 0 11px;
+  }
+}
+@media (max-width: 1050px) {
+  .desktop-nav {
+    font-size: 14px;
+  }
+  .desktop-nav a {
+    padding: 0 8px;
+  }
+  .wordmark-sub {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .nav-shell {
+    gap: var(--space-2);
+  }
+  .wordmark {
+    gap: 10px;
+    font-size: 16px;
+  }
+  .language {
+    padding: 0 6px;
+  }
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+}
+.deck > .deck-panel:focus {
+  outline: none;
+}
+.deck > .deck-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

@@ -83,11 +83,20 @@ test('header remains visible and layouts fit narrow phones and tablets', async (
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    // Home is a row of pages: the chosen page slides fully into view below the header.
     await expect
       .poll(async () =>
-        page.locator('#capacidades').evaluate((element) => element.getBoundingClientRect().top),
+        page
+          .locator('#capacidades')
+          .evaluate((element) => Math.abs(Math.round(element.getBoundingClientRect().left))),
       )
-      .toBeGreaterThanOrEqual(76);
+      .toBeLessThanOrEqual(1);
+    const headerBottom = await page
+      .locator('header.header')
+      .evaluate((element) => element.getBoundingClientRect().bottom);
+    expect(
+      await page.locator('#capacidades').evaluate((element) => element.getBoundingClientRect().top),
+    ).toBeGreaterThanOrEqual(headerBottom - 1);
   }
 });
 
@@ -422,22 +431,25 @@ test('project images open at full size without a separate gallery button', async
     await expect(link.locator('img')).toHaveCount(1);
   }
 });
-test('returning home restores the previous portfolio position', async ({ page }) => {
+test('returning home restores the previous portfolio page', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 760 });
   await page.goto('/es');
+  await page.locator('.desktop-nav').getByRole('link', { name: 'Proyectos', exact: true }).click();
+  await expect(page).toHaveURL(/#proyectos$/);
+  const pageLeft = () =>
+    page
+      .locator('#proyectos')
+      .evaluate((element) => Math.round(element.getBoundingClientRect().left));
+  await expect.poll(pageLeft).toBe(0);
   const card = page
     .locator('#proyectos .project-card')
     .filter({ has: page.getByRole('heading', { name: 'BecasFind', exact: true }) });
-  await card.scrollIntoViewIfNeeded();
-  await page.evaluate(() => window.scrollBy(0, 120));
-  const previous = await page.evaluate(() => window.scrollY);
-  expect(previous).toBeGreaterThan(300);
   await card.getByRole('link', { name: 'Explorar caso', exact: true }).click();
   await expect(page).toHaveURL(/\/es\/proyectos\/becasfind$/);
   await page.getByRole('link', { name: 'Volver al inicio', exact: true }).click();
-  await expect(page).toHaveURL(/\/es$/);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(previous - 8);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(previous + 8);
+  await expect(page).toHaveURL(/\/es(#proyectos)?$/);
+  await expect.poll(pageLeft).toBe(0);
+  await expect(page.locator('.desktop-nav [aria-current="location"]')).toHaveText('Proyectos');
 });
 test('English portfolio exposes a downloadable translated CV and no development banner', async ({
   page,
