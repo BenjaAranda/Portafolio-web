@@ -3,10 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
-import { SplitText } from 'gsap/SplitText';
-import type { Locale } from '@/lib/model';
-
-gsap.registerPlugin(SplitText);
 
 type Kind = 'page' | 'language';
 const coverKey = 'portfolio-transition';
@@ -14,12 +10,12 @@ const coverKey = 'portfolio-transition';
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Page changes play in two halves on one overlay: panels close over the old
- * page before the link navigates (exit), then open on the new one while its
- * parts rise in (entrance). Changing language uses its own sideways variant
- * that names the language being opened.
+ * Page changes play in two halves on one overlay: a cover closes over the old
+ * page before the link navigates (exit), then opens on the new one while its
+ * parts rise in (entrance). Changing language uses a quicker fade that names
+ * the language being opened.
  */
-export function PageTransition({ locale }: { locale: Locale }) {
+export function PageTransition() {
   const pathname = usePathname();
   const overlay = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLParagraphElement>(null);
@@ -45,7 +41,8 @@ export function PageTransition({ locale }: { locale: Locale }) {
       const kind: Kind = anchor.hasAttribute('hreflang') ? 'language' : 'page';
       // Kept across a layout remount, so the next page knows what to open.
       sessionStorage.setItem(coverKey, kind);
-      playCover(overlay.current, label.current, kind, anchor).then(() => {
+      const origin = { x: event.clientX, y: event.clientY };
+      playCover(overlay.current, label.current, kind, anchor, origin).then(() => {
         releasing = anchor;
         anchor.click();
         releasing = null;
@@ -77,46 +74,63 @@ export function PageTransition({ locale }: { locale: Locale }) {
     <div ref={overlay} className="page-transition" aria-hidden="true">
       <span className="page-transition-panel page-transition-panel--back" />
       <span className="page-transition-panel page-transition-panel--front" />
-      <p ref={label} className="page-transition-label">
-        {locale === 'es' ? 'English' : 'Español'}
-      </p>
+      <p ref={label} className="page-transition-label" />
     </div>
   );
 }
 
-function panels(el: HTMLElement) {
-  return el.querySelectorAll<HTMLElement>('.page-transition-panel');
+function panel(el: HTMLElement, kind: Kind) {
+  return el.querySelector<HTMLElement>(
+    kind === 'language' ? '.page-transition-panel--front' : '.page-transition-panel--back',
+  );
 }
 
+/** Exit. Pages: an accent circle grows from where the link was tapped.
+ *  Language: a quick fade to a plain screen naming the language. */
 function playCover(
   el: HTMLElement,
   labelEl: HTMLElement | null,
   kind: Kind,
   anchor: HTMLAnchorElement,
+  origin: { x: number; y: number },
 ): Promise<void> {
-  // The label names the language being opened, read from the link itself.
   if (labelEl) labelEl.textContent = kind === 'language' ? languageName(anchor) : '';
-  const sideways = kind === 'language';
+  const cover = panel(el, kind);
   return new Promise((resolve) => {
-    gsap
-      .timeline({ defaults: { ease: 'power4.inOut' }, onComplete: resolve })
+    const tl = gsap
+      .timeline({ onComplete: resolve })
       .set(el, { autoAlpha: 1, pointerEvents: 'auto' })
-      .fromTo(
-        panels(el),
-        sideways ? { xPercent: -101, yPercent: 0 } : { yPercent: 101, xPercent: 0 },
-        { xPercent: 0, yPercent: 0, duration: 0.55, stagger: 0.09 },
-      )
-      .fromTo(
-        labelEl,
-        { autoAlpha: 0, y: 24 },
-        { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out' },
-        '-=0.2',
+      .set(el.querySelectorAll('.page-transition-panel'), { autoAlpha: 0 });
+    if (kind === 'language') {
+      tl.set(cover, { autoAlpha: 0, clipPath: 'none' })
+        .to(cover, { autoAlpha: 1, duration: 0.18, ease: 'power1.out' })
+        .fromTo(
+          labelEl,
+          { autoAlpha: 0, scale: 0.94 },
+          { autoAlpha: 1, scale: 1, duration: 0.2, ease: 'power2.out' },
+          '<0.05',
+        );
+    } else {
+      // A radius that reaches the farthest corner from the tap point.
+      const radius = Math.hypot(
+        Math.max(origin.x, innerWidth - origin.x),
+        Math.max(origin.y, innerHeight - origin.y),
       );
+      const at = `at ${origin.x}px ${origin.y}px`;
+      tl.set(cover, { autoAlpha: 1 }).fromTo(
+        cover,
+        { clipPath: `circle(0px ${at})` },
+        { clipPath: `circle(${radius}px ${at})`, duration: 0.42, ease: 'power2.in' },
+      );
+    }
   });
 }
 
+/** Entrance. Pages: the cover wipes up and the page rises in quickly.
+ *  Language: the plain screen fades away. */
 function playReveal(el: HTMLElement, labelEl: HTMLElement | null, kind: Kind) {
-  const sideways = kind === 'language';
+  const language = kind === 'language';
+  const cover = panel(el, kind);
   const main = document.querySelector('main');
   const parts = main
     ? gsap.utils.toArray<HTMLElement>(
@@ -125,47 +139,39 @@ function playReveal(el: HTMLElement, labelEl: HTMLElement | null, kind: Kind) {
         ),
       )
     : [];
-  const heading = main?.querySelector<HTMLElement>('.case-page h1, .index-page h1');
-  const split = heading ? SplitText.create(heading, { type: 'words', mask: 'words' }) : null;
-  const rest = parts.filter((part) => part !== heading);
 
-  // If the panels were not closed (e.g. browser back), start from covered.
+  // If the cover was not shown (e.g. browser back), start from covered.
   gsap.set(el, { autoAlpha: 1, pointerEvents: 'none' });
-  gsap.set(panels(el), { xPercent: 0, yPercent: 0 });
+  gsap.set(el.querySelectorAll('.page-transition-panel'), { autoAlpha: 0 });
+  gsap.set(cover, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0%)' });
+  if (language && labelEl) {
+    // The label is set here, not by React, so a re-render can't change it.
+    labelEl.textContent = document.documentElement.lang === 'en' ? 'English' : 'Español';
+    gsap.set(labelEl, { autoAlpha: 1, scale: 1 });
+  }
 
-  return gsap
-    .timeline({
-      defaults: { ease: 'power4.inOut' },
-      onComplete: () => {
-        gsap.set(el, { autoAlpha: 0 });
-        split?.revert();
-      },
-    })
-    .to(labelEl, { autoAlpha: 0, y: -16, duration: 0.25, ease: 'power2.in' })
-    .to(
-      [...panels(el)].reverse(),
-      sideways
-        ? { xPercent: 101, duration: 0.6, stagger: 0.08 }
-        : { yPercent: -101, duration: 0.6, stagger: 0.08 },
-      sideways ? '<' : '<0.05',
-    )
-    .from(
-      rest,
-      {
-        autoAlpha: 0,
-        y: sideways ? 0 : 36,
-        x: sideways ? 28 : 0,
-        duration: 0.7,
-        stagger: 0.05,
-        ease: 'power3.out',
-      },
-      '-=0.35',
-    )
-    .from(
-      split?.words ?? [],
-      { yPercent: 110, duration: 0.8, stagger: 0.06, ease: 'power4.out' },
+  const tl = gsap.timeline({ onComplete: () => void gsap.set(el, { autoAlpha: 0 }) });
+  if (language) {
+    tl.to(labelEl, { autoAlpha: 0, duration: 0.15, ease: 'power1.in' }).to(
+      cover,
+      { autoAlpha: 0, duration: 0.25, ease: 'power1.out' },
       '<0.05',
     );
+  } else {
+    tl.to(cover, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.45, ease: 'power3.inOut' });
+  }
+  return tl.from(
+    parts,
+    {
+      autoAlpha: 0,
+      y: language ? 0 : 18,
+      duration: 0.45,
+      stagger: 0.03,
+      ease: 'power2.out',
+      clearProps: 'transform,opacity,visibility',
+    },
+    language ? '<' : '-=0.3',
+  );
 }
 
 function languageName(anchor: HTMLAnchorElement) {

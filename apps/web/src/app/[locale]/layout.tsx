@@ -56,7 +56,7 @@ export default async function Layout({ children, params }: Props) {
         <Navigation locale={locale} name={data.settings?.name} cv={cv} />
         <main id="main">{children}</main>
         <Footer locale={locale} name={data.settings?.name} />
-        <PageTransition locale={locale} />
+        <PageTransition />
         <Suspense fallback={null}>
           <PortfolioScrollRestorer locale={locale} />
         </Suspense>

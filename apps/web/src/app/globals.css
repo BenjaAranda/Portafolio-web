@@ -59,11 +59,11 @@ html[data-theme='dark'] {
 
   /* Logos that are drawn in black need a light treatment on dark surfaces */
   --dark-logo-filter: invert(1);
-  --section-photo-opacity: 0.12;
+  --section-photo-opacity: 0.2;
   --hero-photo-opacity: 0.22;
   --sketch-filter: invert(1);
-  --dark-photo-filter: none;
-  --projects-photo: url('/backgrounds/codigo.webp');
+  --dark-photo-filter: grayscale(1);
+  --light-photo-filter: grayscale(1) invert(1);
 }
 
 :root,
@@ -107,11 +107,11 @@ html[data-theme='light'] {
   --hero-glow: radial-gradient(60% 55% at 50% 0%, rgb(0 113 227 / 9%) 0%, rgb(0 113 227 / 0%) 70%);
 
   --dark-logo-filter: none;
-  --section-photo-opacity: 0.07;
+  --section-photo-opacity: 0.16;
   --hero-photo-opacity: 0.17;
   --sketch-filter: none;
-  --dark-photo-filter: invert(1) hue-rotate(180deg);
-  --projects-photo: url('/backgrounds/geometrico.webp');
+  --dark-photo-filter: grayscale(1) invert(1);
+  --light-photo-filter: grayscale(1);
 }
 
 :root {
@@ -589,9 +589,11 @@ html:not([data-theme='dark']) .theme-icon-sun {
   -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
   mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
 }
-/* Projects: the code photo in dark mode, the white geometry in light mode. */
 #proyectos::before {
-  background-image: var(--projects-photo);
+  background-image: url('/backgrounds/geometrico.webp');
+  /* A pale photo: it needs more strength to show at all. */
+  opacity: calc(var(--section-photo-opacity) * 2.4);
+  filter: var(--light-photo-filter);
 }
 #trayectoria::before {
   background-image: url('/backgrounds/plano.webp');
@@ -1488,8 +1490,8 @@ html:has(.certificate-dialog[open]) {
 .credentials-sheet-header {
   display: none;
 }
-/* Page transition overlay, driven by GSAP (page-transition.tsx): two panels
-   close over the old page and open on the new one. */
+/* Page transition overlay, driven by GSAP (page-transition.tsx): an accent
+   cover for pages, a plain one naming the language for ES/EN. */
 .page-transition {
   position: fixed;
   inset: 0;
@@ -1511,15 +1513,14 @@ html:has(.certificate-dialog[open]) {
 }
 .page-transition-panel--front {
   background: var(--bg-raised);
-  border-top: 1px solid var(--hairline);
 }
 .page-transition-label {
   position: relative;
   color: var(--text);
-  font-family: var(--font-serif);
-  font-size: clamp(44px, 9vw, 96px);
-  font-style: italic;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 84px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   visibility: hidden;
   opacity: 0;
 }
