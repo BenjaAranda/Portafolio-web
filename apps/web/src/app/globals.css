@@ -59,6 +59,8 @@ html[data-theme='dark'] {
 
   /* Logos that are drawn in black need a light treatment on dark surfaces */
   --dark-logo-filter: invert(1);
+  --section-photo-opacity: 0.12;
+  --sketch-filter: invert(1);
 }
 
 :root,
@@ -102,15 +104,16 @@ html[data-theme='light'] {
   --hero-glow: radial-gradient(60% 55% at 50% 0%, rgb(0 113 227 / 9%) 0%, rgb(0 113 227 / 0%) 70%);
 
   --dark-logo-filter: none;
+  --section-photo-opacity: 0.07;
+  --sketch-filter: none;
 }
 
 :root {
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Segoe UI Variable Text',
-    'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'DM Sans Variable', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-display:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI Variable Display', 'Segoe UI',
-    system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    'Bricolage Grotesque Variable', 'DM Sans Variable', 'Segoe UI', system-ui, -apple-system, Arial,
+    sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 
   /* Radii */
   --radius-xs: 8px;
@@ -532,6 +535,60 @@ html:not([data-theme='dark']) .theme-icon-sun {
   isolation: isolate;
   background: transparent;
 }
+/* Photos behind some sections: very faint, only to give the page some life. */
+.profile-portfolio {
+  overflow-x: clip;
+}
+.profile-stage::after,
+#proyectos::before,
+#certificaciones::before,
+.contact-section::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: var(--section-photo-opacity);
+  pointer-events: none;
+}
+.profile-stage::after {
+  inset: 0 0 0 auto;
+  width: min(62%, 900px);
+  background-image: url('/backgrounds/escritorio.webp');
+  -webkit-mask-image:
+    linear-gradient(to left, #000 30%, transparent), linear-gradient(#000 60%, transparent);
+  mask-image:
+    linear-gradient(to left, #000 30%, transparent), linear-gradient(#000 60%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+#proyectos,
+#certificaciones,
+.contact-section {
+  position: relative;
+  isolation: isolate;
+}
+#proyectos::before,
+#certificaciones::before {
+  inset: 0 calc(50% - 50vw);
+  -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+  mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent);
+}
+#proyectos::before {
+  background-image: url('/backgrounds/codigo.webp');
+}
+#certificaciones::before {
+  background-image: url('/backgrounds/constelacion.webp');
+}
+.contact-section::before {
+  inset: 0 0 0 auto;
+  width: min(48%, 640px);
+  background-image: url('/backgrounds/boceto.webp');
+  background-size: contain;
+  background-position: right bottom;
+  filter: var(--sketch-filter);
+}
 .profile-stage::before {
   content: '';
   position: absolute;
@@ -566,12 +623,13 @@ html:not([data-theme='dark']) .theme-icon-sun {
 }
 .profile-specialty {
   margin-top: 18px;
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(21px, 2.1vw, 26px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 .profile-summary {
   max-width: 34em;
@@ -1396,7 +1454,9 @@ html:has(.certificate-dialog[open]) {
 }
 @media (prefers-reduced-motion: reduce) {
   .certificate-dialog[open],
-  .case-page,
+  .page-curtain,
+  .case-page > *,
+  .index-page > *,
   .mobile-collection-credentials[data-expanded='true'] {
     animation: none;
   }
@@ -1408,14 +1468,59 @@ html:has(.certificate-dialog[open]) {
 .credentials-sheet-header {
   display: none;
 }
-/* A project page appears in place at the top with a soft fade. */
-.case-page {
-  animation: page-in var(--dur-base) var(--ease-out) both;
+/* Opening a project page: a curtain in the accent colour sweeps up and the
+   page's parts rise in one after another, so the change of section reads. */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  background: var(--accent-fill);
+  pointer-events: none;
+  transform-origin: top;
+  animation: curtain-up 720ms cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+.page-curtain::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--text-on-accent);
+  opacity: 0.25;
+}
+@keyframes curtain-up {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+    visibility: hidden;
+  }
+}
+.case-page > *,
+.index-page > * {
+  animation: page-in 560ms var(--ease-out) both;
+  animation-delay: 380ms;
+}
+.case-page > :nth-child(2),
+.index-page > :nth-child(2) {
+  animation-delay: 440ms;
+}
+.case-page > :nth-child(3),
+.index-page > :nth-child(3) {
+  animation-delay: 500ms;
+}
+.case-page > :nth-child(4),
+.index-page > :nth-child(4) {
+  animation-delay: 560ms;
+}
+.case-page > :nth-child(n + 5),
+.index-page > :nth-child(n + 5) {
+  animation-delay: 620ms;
 }
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(28px);
   }
 }
 @keyframes credentials-sheet-in {
@@ -2127,7 +2232,7 @@ html[data-theme='light'] .project-figure .media {
   }
   .profile-specialty {
     margin-top: 12px;
-    font-size: 19px;
+    font-size: 25px;
   }
   .profile-summary {
     margin-top: 12px;
@@ -2501,6 +2606,10 @@ html[data-theme='light'] .project-figure .media {
   }
   html:has(.mobile-collection-credentials[data-expanded='true']) {
     overflow: hidden;
+  }
+  /* The section is its own layer (for its photo), so lift it over the header. */
+  #certificaciones:has(.mobile-collection-credentials[data-expanded='true']) {
+    z-index: 60;
   }
   .mobile-collection-credentials[data-expanded='true'] {
     position: fixed;

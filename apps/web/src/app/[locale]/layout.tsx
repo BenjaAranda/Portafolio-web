@@ -10,6 +10,9 @@ import { Navigation } from '@/components/navigation';
 import { Footer } from '@/components/portfolio';
 import { PortfolioScrollRestorer } from '@/components/portfolio-navigation';
 import { themeScript } from '@/lib/theme';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import '../globals.css';
 
 type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
