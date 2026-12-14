@@ -54,29 +54,26 @@ export default async function Page({ params }: Props) {
     );
   const projects = visibleProjects(await getPortfolio(), locale);
   return (
-    <>
-      <div className="page-curtain" aria-hidden="true" />
-      <section className="shell index-page">
-        <ReturnHomeLink
-          className="button button-outline page-home-button"
-          locale={locale}
-          href={`/${locale}`}
-        >
-          {c.home}
-        </ReturnHomeLink>
-        <Eyebrow number="01">{c.selected}</Eyebrow>
-        <h1>{c.projectTitle}</h1>
-        <p className="section-intro">{c.projectIntro}</p>
-        {projects.length ? (
-          <div className="project-grid">
-            {projects.map((p) => (
-              <ProjectCard key={p._id} project={p} locale={locale} />
-            ))}
-          </div>
-        ) : (
-          <EmptyProjects locale={locale} />
-        )}
-      </section>
-    </>
+    <section className="shell index-page">
+      <ReturnHomeLink
+        className="button button-outline page-home-button"
+        locale={locale}
+        href={`/${locale}`}
+      >
+        {c.home}
+      </ReturnHomeLink>
+      <Eyebrow number="01">{c.selected}</Eyebrow>
+      <h1>{c.projectTitle}</h1>
+      <p className="section-intro">{c.projectIntro}</p>
+      {projects.length ? (
+        <div className="project-grid">
+          {projects.map((p) => (
+            <ProjectCard key={p._id} project={p} locale={locale} />
+          ))}
+        </div>
+      ) : (
+        <EmptyProjects locale={locale} />
+      )}
+    </section>
   );
 }

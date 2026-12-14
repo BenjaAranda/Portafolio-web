@@ -9,6 +9,7 @@ import { copy } from '@/lib/i18n';
 import { Navigation } from '@/components/navigation';
 import { Footer } from '@/components/portfolio';
 import { PortfolioScrollRestorer } from '@/components/portfolio-navigation';
+import { PageTransition } from '@/components/page-transition';
 import { themeScript } from '@/lib/theme';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/dm-sans';
@@ -55,6 +56,7 @@ export default async function Layout({ children, params }: Props) {
         <Navigation locale={locale} name={data.settings?.name} cv={cv} />
         <main id="main">{children}</main>
         <Footer locale={locale} name={data.settings?.name} />
+        <PageTransition locale={locale} />
         <Suspense fallback={null}>
           <PortfolioScrollRestorer locale={locale} />
         </Suspense>
