@@ -1,6 +1,6 @@
 /**
- * Publishes the rewritten "Portafolio Web" case study (seed.projects) to Sanity:
- * texts in both languages, technologies, GitHub and live-site links,
+ * Publishes one case study from seed.projects to Sanity. Pass its slug after "--"
+ * (defaults to "portafolio-web"). It uploads texts in both languages, technologies, GitHub and live-site links,
  * and the new screenshots (uploaded as image assets).
  */
 import { createReadStream, existsSync } from 'node:fs';
@@ -11,7 +11,7 @@ import type { Localized, Project } from '../../web/src/lib/model';
 
 const client = getCliClient({ apiVersion: '2026-03-01' });
 const mediaRoot = resolve(process.cwd(), '../web/public');
-const slug = 'portafolio-web';
+const slug = process.argv.at(-1)?.match(/^[a-z0-9-]+$/)?.[0] ?? 'portafolio-web';
 type Image = NonNullable<Project['image']>;
 
 function localized(value: Localized | null | undefined, type: 'localizedString' | 'localizedText') {

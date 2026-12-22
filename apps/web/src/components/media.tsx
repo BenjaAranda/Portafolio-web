@@ -19,10 +19,17 @@ export function Media({
 }) {
   if (!isAllowedMedia(image.url)) return null;
   const localRatios: Record<string, string> = {
-    '/projects/becasfind/inicio.webp': '1288 / 795',
-    '/projects/becasfind/catalogo.webp': '1294 / 946',
-    '/projects/becasfind/detalle.webp': '917 / 668',
-    '/projects/becasfind/admin-beca.webp': '659 / 710',
+    '/projects/becasfind/inicio.webp': '1440 / 900',
+    '/projects/becasfind/catalogo.webp': '1440 / 900',
+    '/projects/becasfind/busqueda.webp': '1440 / 900',
+    '/projects/becasfind/abiertas.webp': '1440 / 900',
+    '/projects/becasfind/detalle.webp': '1440 / 900',
+    '/projects/becasfind/movil.webp': '1440 / 900',
+    '/projects/becasfind/recomendadas.webp': '1440 / 900',
+    '/projects/becasfind/perfil.webp': '1440 / 900',
+    '/projects/becasfind/favoritos.webp': '1440 / 900',
+    '/projects/becasfind/admin-catalogo.webp': '1440 / 900',
+    '/projects/becasfind/admin-beca.webp': '1440 / 900',
     '/projects/levelup-react/inicio.webp': '1900 / 1073',
     '/projects/levelup-react/catalogo.webp': '1900 / 1048',
     '/projects/levelup-react/administracion.webp': '1694 / 523',
