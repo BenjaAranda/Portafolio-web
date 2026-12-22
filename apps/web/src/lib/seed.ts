@@ -170,78 +170,92 @@ export const seed: Portfolio = {
       title: { es: 'SIVIS', en: 'SIVIS' },
       category: { es: 'Práctica profesional', en: 'Professional internship' },
       summary: {
-        es: 'MVP no-code para digitalizar el control de visitas residenciales: pre-registro, pases QR, validación en portería, estados y notificaciones.',
-        en: 'A no-code MVP for digitising residential visitor access: pre-registration, QR passes, reception validation, status tracking and notifications.',
+        es: 'Sistema de control de visitas para condominios: el residente agenda, la visita recibe un pase QR por correo y portería registra el ingreso. MVP que diseñé y configuré en mi práctica profesional en MasterBase.',
+        en: 'A visitor control system for residential buildings: residents book a visit, the visitor gets a QR pass by email and reception records the arrival. An MVP I designed and configured during my internship at MasterBase.',
       },
       problem: {
-        es: 'El proceso tradicional dependía de libros físicos o planillas aisladas, llamadas por citófono y validaciones visuales. Esto generaba demoras, poca trazabilidad para auditorías, riesgo de suplantación y una comunicación fragmentada entre residentes y portería.',
-        en: 'The traditional process relied on paper logbooks or isolated spreadsheets, intercom calls and visual checks. This caused delays, poor audit traceability, impersonation risks and fragmented communication between residents and reception staff.',
+        es: 'En muchos edificios y condominios, el ingreso de visitas todavía depende de un libro en papel, una llamada por citófono y lo que el guardia alcance a verificar a simple vista.\n\nEso produce esperas en la entrada, registros difíciles de consultar después y riesgo de que alguien ingrese con datos de otra persona. Además, el residente no siempre se entera de quién llegó, y las visitas inesperadas y los paquetes se manejan aparte.',
+        en: 'In many residential buildings, visitor access still depends on a paper logbook, an intercom call and whatever the guard can check at a glance.\n\nThat means queues at the entrance, records that are hard to look up later and the risk of someone entering with another person’s details. Residents do not always find out who arrived, and unexpected visitors and parcels are handled separately.',
       },
       role: {
-        es: 'Durante mi práctica profesional en MasterBase analicé el problema, diseñé y configuré el MVP. Construí Access Points para Administración, Residente y Recepción; modelé bases relacionales en SmartData; preparé SmartViews, formularios y procesos automáticos; y documenté la arquitectura y el flujo operativo.',
-        en: 'During my professional internship at MasterBase, I analysed the problem and designed and configured the MVP. I built Access Points for Administration, Residents and Reception, modelled relational data in SmartData, prepared SmartViews, forms and automated processes, and documented the architecture and operating flow.',
+        es: 'Fue mi proyecto final en MasterBase, dentro de una práctica remota de 360 horas entre el 30 de marzo y el 3 de junio de 2026. Me encargué del proyecto de principio a fin: identifiqué el problema, dibujé el diagrama de procesos, definí las bases de datos, configuré los portales, los formularios y las automatizaciones, y probé el flujo completo con datos de prueba.',
+        en: 'This was my final project at MasterBase, part of a 360-hour remote internship between 30 March and 3 June 2026. I handled it from start to finish: I identified the problem, drew the process diagram, defined the databases, configured the portals, forms and automations, and tested the full flow with test data.',
       },
       solution: {
-        es: 'La solución separa las tareas por rol mediante portales para residentes, recepción y administración. También contempla visitas frecuentes, listas negras, salidas, historial de accesos y recepción de paquetes.\n\nEn el flujo principal, el residente completa el pre-registro; un proceso guarda la visita en la base maestra, confirma el agendamiento y envía por correo un pase QR. En portería se verifica el pase, se registra el ingreso, se actualiza el estado y se notifica al residente. La arquitectura se configuró dentro del ecosistema SaaS de MasterBase, sin servidores dedicados para este MVP.',
-        en: 'The solution separates tasks by role through portals for residents, reception staff and administrators. It also covers recurring visitors, blocklists, departures, access history and parcel reception.\n\nIn the main flow, the resident completes pre-registration; a process stores the visit in the master database, confirms the booking and emails a QR pass. Reception staff verify the pass, record arrival, update its status and notify the resident. The architecture was configured within the MasterBase SaaS ecosystem, without dedicated servers for this MVP.',
+        es: 'Tres portales. Cada persona ve solo lo que necesita. El residente agenda visitas, revisa su listado y autoriza visitas frecuentes. Portería marca llegadas y salidas, registra visitas sorpresa y recibe o entrega paquetes. Administración consulta el historial y gestiona la lista negra.\n\nFlujo principal. El residente completa el formulario; un proceso guarda la visita como pendiente y envía el pase QR por correo. Al llegar, la visita muestra el código, el guardia revisa los datos y permite o deniega el acceso. El sistema actualiza el estado y avisa al residente que su visita ya ingresó.\n\nOtros casos. Las visitas frecuentes reciben un pase ilimitado. Si llega alguien sin registro, el sistema pide autorización al residente. Los paquetes también generan un aviso, y el proceso de ingreso consulta la lista negra.\n\nCómo está construido. Las pantallas se hicieron en SmartView y los datos se guardan en SmartData. Los procesos se definen en JSON, paso a paso: qué base consultar, qué registro crear o actualizar y qué correo enviar con una plantilla HTML.',
+        en: 'Three portals. Each person sees only what they need. Residents book visits, check their list and authorise frequent visitors. Reception records arrivals and departures, registers unexpected visitors and receives or hands over parcels. Administration checks the history and manages the blocklist.\n\nMain flow. The resident fills in the form; a process stores the visit as pending and emails the QR pass. On arrival the visitor shows the code, and the guard reviews the details and allows or denies access. The system updates the status and tells the resident that their visitor has entered.\n\nOther cases. Frequent visitors receive an unlimited pass. If someone arrives without a booking, the system asks the resident for authorisation. Parcels also trigger a notice, and the arrival process checks the blocklist.\n\nHow it is built. The screens were made in SmartView and the data is stored in SmartData. Processes are defined in JSON, step by step: which database to query, which record to create or update, and which email to send using an HTML template.',
       },
       results: {
-        es: 'El informe de práctica documenta una primera versión funcional estimada en 4 a 5 semanas de configuración y pruebas QA, con 12 figuras que recorren los portales, el pre-registro, las automatizaciones y las confirmaciones. La evidencia pública se limita a interfaces vacías o anonimizadas: se excluyen correos, códigos QR, identificadores internos y datos de visitantes.',
-        en: 'The internship report documents a first functional version estimated at four to five weeks of configuration and QA, with 12 figures covering the portals, pre-registration, automations and confirmations. Public evidence is limited to empty or anonymised interfaces: emails, QR codes, internal identifiers and visitor data are excluded.',
+        es: 'El resultado es un MVP funcional con 3 portales, 16 vistas y formularios, y 9 procesos automáticos activos sobre una base maestra de visitas, una de residentes y una lista negra.\n\nProbé el recorrido completo: agendar, recibir el pase QR, registrar el ingreso y notificar al residente. Es una versión de práctica, no un sistema en uso en un condominio real. Las capturas usan datos de prueba, con el código QR, el RUT y el teléfono ocultos.',
+        en: 'The result is a working MVP with 3 portals, 16 views and forms, and 9 active automated processes, built on a master visits database, a residents database and a blocklist.\n\nI tested the whole journey: booking, receiving the QR pass, recording the arrival and notifying the resident. It is an internship version, not a system in use at a real building. The screenshots use test data, with the QR code, ID number and phone number hidden.',
       },
       lessons: {
-        es: 'Aprendí a traducir una operación real a estados, permisos, datos relacionales y notificaciones coordinadas. El proyecto reforzó mi capacidad para combinar análisis funcional, diseño de procesos, seguridad de la información y automatización no-code/low-code.',
-        en: 'I learned to translate a real operation into coordinated states, permissions, relational data and notifications. The project strengthened my ability to combine functional analysis, process design, information security and no-code/low-code automation.',
+        es: 'Venía de programar todo a mano y pensaba que una plataforma no-code me iba a limitar. Aprendí que lo difícil sigue siendo lo mismo: entender la operación, ordenar los datos y decidir qué pasa en cada caso.\n\nTambién aprendí a pensar un sistema desde quienes lo usan. El residente, el guardia y el administrador participan en la misma visita, pero cada uno necesita ver y hacer cosas distintas.',
+        en: 'I was used to coding everything by hand and thought a no-code platform would limit me. I learned that the hard part stays the same: understanding the operation, organising the data and deciding what happens in each case.\n\nI also learned to think about a system from the point of view of its users. The resident, the guard and the administrator all take part in the same visit, but each needs to see and do different things.',
       },
       technologies: ['MasterBase', 'SmartView', 'SmartData', 'No-Code/Low-Code', 'HTML', 'QR'],
       image: {
-        url: '/projects/sivis/residente.webp',
+        url: '/projects/sivis/portada.webp',
         alt: {
-          es: 'Portal del residente de SIVIS: agenda de visitas, listado y visitas frecuentes.',
-          en: 'SIVIS resident portal: scheduling, visitor list and recurring visitors.',
+          es: 'SIVIS, control de visitas: portal del residente para agendar visitas, ver el listado y registrar visitas frecuentes.',
+          en: 'SIVIS, visitor control: resident portal to book visits, see the list and register frequent visitors.',
         },
       },
       gallery: [
         {
-          url: '/projects/sivis/recepcion.webp',
+          url: '/projects/sivis/portales.webp',
           alt: {
-            es: 'Portal de recepción: ingresos, salidas y gestión de paquetes.',
-            en: 'Reception portal: arrivals, departures and parcel management.',
-          },
-        },
-        {
-          url: '/projects/sivis/administracion.webp',
-          alt: {
-            es: 'Portal de administración: historial y gestión de bloqueos.',
-            en: 'Administration portal: history and access blocking.',
+            es: 'Los tres portales: residente, administración y recepción, cada uno con sus propias acciones.',
+            en: 'The three portals: resident, administration and reception, each with its own actions.',
           },
         },
         {
           url: '/projects/sivis/pre-registro.webp',
           alt: {
-            es: 'Formulario vacío de pre-registro SIVIS para datos del invitado, fecha de llegada y datos del residente.',
-            en: 'Empty SIVIS pre-registration form for visitor details, arrival date and resident details.',
+            es: 'Paso 1. El residente registra a su invitado y recibe la confirmación de la visita agendada.',
+            en: 'Step 1. The resident registers a guest and gets confirmation that the visit is booked.',
           },
         },
         {
-          url: '/projects/sivis/visita-agendada.webp',
+          url: '/projects/sivis/automatizacion.webp',
           alt: {
-            es: 'Confirmación de SIVIS tras agendar una visita y generar el pase de acceso; la barra de cuenta fue retirada por privacidad.',
-            en: 'SIVIS confirmation after scheduling a visitor and generating the access pass; the account toolbar was removed for privacy.',
+            es: 'Paso 2. Fragmentos de dos procesos en JSON: guardar la visita como pendiente y consultar la lista negra al ingresar.',
+            en: 'Step 2. Fragments of two JSON processes: storing the visit as pending and checking the blocklist on arrival.',
           },
         },
         {
-          url: '/projects/sivis/ingreso-completado.webp',
+          url: '/projects/sivis/pase-qr.webp',
           alt: {
-            es: 'Confirmación de ingreso completado con los registros de acceso y las notificaciones activadas.',
-            en: 'Completed arrival confirmation with access records and notifications activated.',
+            es: 'Paso 3. La visita recibe por correo su pase de acceso con un código QR, oculto en esta captura.',
+            en: 'Step 3. The visitor receives an access pass by email with a QR code, hidden in this screenshot.',
+          },
+        },
+        {
+          url: '/projects/sivis/ingreso.webp',
+          alt: {
+            es: 'Paso 4. El guardia revisa los datos, permite o deniega el acceso y el ingreso queda registrado.',
+            en: 'Step 4. The guard reviews the details, allows or denies access, and the arrival is recorded.',
+          },
+        },
+        {
+          url: '/projects/sivis/notificacion.webp',
+          alt: {
+            es: 'Paso 5. El residente recibe un correo cuando su visita ingresa, con las observaciones del guardia.',
+            en: 'Step 5. The resident gets an email when the visitor enters, including the guard’s notes.',
+          },
+        },
+        {
+          url: '/projects/sivis/datos.webp',
+          alt: {
+            es: 'Procesos automáticos activos y bases de datos del proyecto en MasterBase.',
+            en: 'The project’s active automated processes and databases in MasterBase.',
           },
         },
         {
           url: '/projects/sivis/diagrama.webp',
           alt: {
-            es: 'Diagrama de procesos SIVIS v3.0: responsabilidades y automatizaciones por tipo de usuario.',
-            en: 'SIVIS v3.0 process diagram: responsibilities and automation by user role.',
+            es: 'Diagrama de procesos con el recorrido completo del residente, el guardia y el administrador.',
+            en: 'Process diagram with the full journey of the resident, the guard and the administrator.',
           },
         },
       ],

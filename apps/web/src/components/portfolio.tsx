@@ -58,11 +58,10 @@ export function EmptyProjects({ locale }: { locale: Locale }) {
   );
 }
 
-// Card covers fill the frame. SIVIS and CasosPrueba lose text when cropped, so they
-// stay whole over their own background colour; DepartamentoT7 shifts to show the whole flat.
+// Card covers fill the frame. CasosPrueba loses text when cropped, so it
+// stays whole over its own background colour; DepartamentoT7 shifts to show the whole flat.
 const cardMediaClass: Record<string, string> = {
   'departamento-t7': 'media-card-lower',
-  sivis: 'media-card-whole',
   'casos-prueba': 'media-card-whole media-card-whole--top',
 };
 

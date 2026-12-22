@@ -12,6 +12,7 @@
     "publish:stack": "sanity exec scripts/publish-stack.ts --with-user-token",
     "publish:portfolio": "sanity exec scripts/publish-portfolio-project.ts --with-user-token",
     "publish:becasfind": "sanity exec scripts/publish-portfolio-project.ts --with-user-token -- becasfind",
+    "publish:sivis": "sanity exec scripts/publish-portfolio-project.ts --with-user-token -- sivis",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
