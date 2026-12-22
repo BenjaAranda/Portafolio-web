@@ -6,6 +6,7 @@
 - Cifras: 512 becas, 320 instituciones y 16 regiones, contadas en la API pública de https://becasfind.vercel.app; 568 candidatas según `avance/resumen.json`; 204 métodos `@Test` en el backend y 131 pruebas de Playwright en dos navegadores (`playwright test --list`). El flujo Quality de `main` figuraba aprobado ese día; las suites no se volvieron a ejecutar aquí.
 - Capturas de inicio, catálogo, búsqueda, abiertas, detalle y móvil: sitio en producción. Recomendadas, perfil, favoritos y administración: la misma aplicación ejecutada localmente con el catálogo público y cuentas de demostración; no aparecen usuarios reales.
 - La autoría sigue el README: José Naour, infraestructura, CI/CD y Docker durante el proyecto de título. Los commits posteriores a agosto de 2026 son de Benjamín.
+- Portada de la card de LevelUP Móvil (`levelup-mobile/portada.webp`): composición con las capturas reales de inicio y filtros sobre el banner desenfocado de LevelUP. Solo se usa en la card, definida en `portfolio.tsx`; la ficha conserva las capturas originales.
 - Publicación en Sanity: `npm run publish:becasfind` desde `apps/studio`.
 
 ## Evidencias de proyectos y CV bilingüe · 23 de septiembre de 2026

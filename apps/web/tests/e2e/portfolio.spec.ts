@@ -348,13 +348,17 @@ test('stack tools have distinct labels and learning icons', async ({ page }) => 
   expect(await sql.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe('1px');
 });
 
-test('all project previews keep their complete images visible', async ({ page }) => {
+test('project previews fill their cards unless cropping would lose text', async ({ page }) => {
   for (const route of ['/es', '/es/proyectos']) {
     await page.goto(route);
-    const previews = page.locator('.project-card .media img');
-    expect(await previews.count()).toBe(route === '/es' ? 4 : 7);
-    for (const preview of await previews.all()) {
-      await expect(preview).toHaveCSS('object-fit', 'contain');
+    const cards = page.locator('.project-card');
+    await expect(cards).toHaveCount(route === '/es' ? 4 : 7);
+    for (const card of await cards.all()) {
+      const title = (await card.locator('h3').textContent())?.trim() ?? '';
+      await expect(card.locator('.media img')).toHaveCSS(
+        'object-fit',
+        ['SIVIS', 'CasosPrueba'].includes(title) ? 'contain' : 'cover',
+      );
     }
   }
 });

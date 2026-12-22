@@ -85,8 +85,8 @@ export const seed: Portfolio = {
         {
           url: '/projects/becasfind/catalogo.webp',
           alt: {
-            es: 'Explorador filtrado por la Región de Valparaíso, con 42 becas. El filtro de categoría ofrece solo las opciones que tienen resultados.',
-            en: 'Explorer filtered by the Valparaíso region, showing 42 scholarships. The category filter only offers options that return results.',
+            es: 'Catálogo completo con 512 becas y el filtro de categoría abierto: centros de formación técnica, institutos, municipalidades, organismos del Estado y universidades.',
+            en: 'Full catalogue of 512 scholarships with the category filter open: technical training centres, institutes, municipalities, government bodies and universities.',
           },
         },
         {
