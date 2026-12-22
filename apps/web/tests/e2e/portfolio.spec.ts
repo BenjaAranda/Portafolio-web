@@ -357,7 +357,7 @@ test('project previews fill their cards unless cropping would lose text', async 
       const title = (await card.locator('h3').textContent())?.trim() ?? '';
       await expect(card.locator('.media img')).toHaveCSS(
         'object-fit',
-        ['SIVIS', 'CasosPrueba'].includes(title) ? 'contain' : 'cover',
+        title === 'CasosPrueba' ? 'contain' : 'cover',
       );
     }
   }
@@ -378,9 +378,9 @@ test('all documented projects have real images and bilingual detail pages', asyn
       const images = page.locator('.case-page .media img');
       expect(await images.count()).toBeGreaterThan(0);
       if (slug === 'sivis') {
-        await expect(images).toHaveCount(7);
+        await expect(images).toHaveCount(9);
         await expect(page.locator('.case-page')).toContainText(
-          locale === 'es' ? '4 a 5 semanas' : 'four to five weeks',
+          locale === 'es' ? '9 procesos automáticos' : '9 active automated processes',
         );
       }
       for (const image of await images.all()) {

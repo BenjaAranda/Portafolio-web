@@ -1,5 +1,13 @@
 # Contenido incorporado el 19 de septiembre de 2026
 
+## SIVIS renovado · 22 de diciembre de 2026
+
+- Textos y capturas rehechos a partir del informe de práctica v1.0 y sus figuras, el diagrama de procesos y la portada, entregados por el propietario. Sustituyen las seis imágenes anteriores; se conserva `diagrama.webp`, que es la figura del Anexo 6 (posterior al PDF v3.0).
+- Cifras contadas en las figuras del informe: 3 portales y 16 vistas y formularios (sin contar la vista «Prueba»), 9 procesos activos visibles y 3 bases propias. Horas y fechas: secciones 2.2 y portada. Se retiró «4 a 5 semanas» porque el informe entregado no lo respalda.
+- Las imágenes son composiciones a 1440×900 con recortes de capturas reales. Los datos son de prueba; se ocultaron QR, RUT y teléfono y se recortaron cuentas, correos e identificadores.
+- No publicar las figuras completas de los procesos: incluyen credenciales de la plataforma. Tampoco el informe (datos de la supervisora, organigrama y enlaces privados) ni el video (teléfonos y códigos QR visibles).
+- Publicación en Sanity: `npm run publish:sivis` desde `apps/studio`.
+
 ## BecasFind en producción · 21 de diciembre de 2026
 
 - La ficha se reescribió con el estado del repositorio en el commit `ab67418`: README, código de backend y frontend, `quality.yml`, `infra/` y `documentacion/`. Sustituye las limitaciones anteriores sobre su despliegue y sus pruebas.
