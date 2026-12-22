@@ -44,69 +44,122 @@ export const seed: Portfolio = {
       category: { es: 'Proyecto de título', en: 'Capstone project' },
       year: '2026',
       summary: {
-        es: 'Plataforma para centralizar becas chilenas y encontrar beneficios mediante búsqueda, filtros por perfil y fichas detalladas.',
-        en: 'A platform that centralizes Chilean scholarships and finds relevant funding through search, profile filters and detailed listings.',
+        es: 'Buscador público de becas para estudiar en Chile: reúne 512 becas estatales, municipales y de instituciones, con filtros, fichas con requisitos y plazos, y recomendaciones según el perfil del estudiante.',
+        en: 'A public search engine for scholarships in Chile: 512 national, municipal and institutional scholarships with filters, listings with requirements and deadlines, and recommendations based on each student’s profile.',
       },
       problem: {
-        es: 'La información de becas estatales, municipales e institucionales está repartida entre múltiples portales. Comparar requisitos como NEM, PAES, tramo del Registro Social de Hogares y ubicación obliga al estudiante a revisar fuentes por separado, con riesgo de perder oportunidades o postular a beneficios incompatibles.',
-        en: 'Information about national, municipal and institutional scholarships is spread across multiple portals. Comparing requirements such as grades, PAES scores, household income band and location forces students to check sources separately, increasing the risk of missing opportunities or applying for incompatible funding.',
+        es: 'Las becas para estudiar en Chile están repartidas entre el Mineduc, JUNAEB, cientos de municipalidades y cada universidad, instituto o centro de formación técnica. Cada fuente publica a su manera: algunas en una página, otras en un PDF o en una ordenanza, y muchas sin decir con claridad si la postulación sigue abierta.\n\nPara saber a qué puede postular, un estudiante tiene que revisar esos sitios uno por uno y comparar por su cuenta el tramo del Registro Social de Hogares, el promedio NEM, el puntaje PAES, la región y los plazos. El resultado es que se pierden oportunidades o se postula a beneficios que no corresponden.',
+        en: 'Scholarships in Chile are scattered across the Ministry of Education, JUNAEB, hundreds of municipalities and every university, professional institute or technical training centre. Each source publishes in its own way: some on a web page, others in a PDF or a local ordinance, and many without stating clearly whether applications are still open.\n\nTo find out what they can apply for, students have to check those sites one by one and compare household income band (RSH), school grades (NEM), PAES score, region and deadlines on their own. Opportunities are missed, or people apply for funding that does not suit them.',
       },
       role: {
-        es: 'Desarrollé funcionalidades de frontend y backend, y trabajé en la preparación, recopilación e importación de datos de becas. Proyecto de título realizado en equipo entre marzo y julio de 2026.',
-        en: 'I developed frontend and backend features and worked on scholarship data preparation, collection and import. A team capstone project developed between March and July 2026.',
+        es: 'BecasFind nació como proyecto de título en Duoc UC, en equipo con José Naour. Yo me encargué del backend, el frontend, la base de datos, la recopilación de becas y la importación masiva; José, de infraestructura, CI/CD y Docker.\n\nDespués de titularme seguí desarrollándolo: rediseñé la interfaz, reforcé la seguridad, amplié las pruebas automáticas, revisé el catálogo contra fuentes oficiales y llevé la plataforma a producción.',
+        en: 'BecasFind started as a capstone project at Duoc UC, in a team with José Naour. I was responsible for the backend, frontend, database, scholarship collection and bulk import; José handled infrastructure, CI/CD and Docker.\n\nAfter graduating I kept developing it: I redesigned the interface, strengthened security, expanded the automated tests, reviewed the catalogue against official sources and took the platform to production.',
       },
       solution: {
-        es: 'Frontend React, TypeScript, Vite y Tailwind CSS conectado a una API Spring Boot con Spring Security, JPA y PostgreSQL. El catálogo contempla búsqueda libre, combinación y limpieza de filtros, paginación, estados de carga, resultados vacíos, manejo de errores y una ficha con requisitos y enlace oficial. Incluye administración, importación CSV y pruebas E2E con Playwright; la recopilación usa Python y Scrapy en un repositorio complementario.',
-        en: 'React, TypeScript, Vite and Tailwind CSS frontend connected to a Spring Boot API with Spring Security, JPA and PostgreSQL. The catalogue covers free-text search, combinable and removable filters, pagination, loading, empty and error states, plus a detailed listing with requirements and the official application link. It includes administration, CSV imports and Playwright E2E tests; collection uses Python and Scrapy in a companion repository.',
+        es: 'Búsqueda. El explorador es público y no pide cuenta. Entiende tildes, mayúsculas, plurales y siglas: «uc» encuentra la Universidad Católica, «usach» la Universidad de Santiago. Se filtra por región, categoría, institución y tipo de beca, y cada filtro ofrece solo las opciones que tienen resultados con los demás filtros elegidos. Hay vistas directas para postulaciones abiertas y para beneficios estatales y de JUNAEB, orden por relevancia, plazo o monto, y todo queda en la URL para compartir o volver a la misma búsqueda.\n\nFicha de cada beca. Muestra beneficio, monto, fechas, requisitos, documentos y un botón a la convocatoria oficial. El estado se calcula con la fecha de Chile: abierta, próxima, disponible todos los años, cerrada, con fechas por confirmar o en revisión. Si la fuente oficial no publica un dato, la ficha lo dice en vez de suponerlo.\n\nPerfil, recomendaciones y favoritos. Con una cuenta, el estudiante guarda su tramo RSH, NEM, región e institución. Las recomendaciones ponen primero las becas de su propia casa de estudios, después las estatales y las de su región, y dejan fuera las cerradas y las internas de otras instituciones. Un requisito que la beca no publica no la descarta.\n\nAdministración. Un panel con acceso por rol permite crear, editar y eliminar becas, gestionar usuarios e importar archivos CSV. La importación valida el archivo completo, detecta textos con codificación dañada y, si una fila falla, no guarda nada. Si dos personas editan la misma beca, la segunda recibe un aviso en lugar de sobrescribir el cambio.\n\nDatos. La recopilación inicial usa Python y Scrapy. De ahí salieron 568 becas candidatas, que se contrastaron con fuentes oficiales antes de decidir cuáles entraban al catálogo. Las correcciones se aplican por lotes documentados, con respaldo previo de la base.\n\nArquitectura. El frontend es una aplicación React 19 con TypeScript, Vite y Tailwind CSS, publicada en Vercel. Consume una API REST en Java 17 y Spring Boot, con Spring Data JPA y PostgreSQL 17, que corre en contenedores Docker sobre Oracle Cloud, detrás de Nginx con HTTPS.\n\nSeguridad. Las sesiones usan JWT y dejan de servir al cambiar la contraseña, que se guarda con BCrypt. El acceso y la recuperación por correo tienen límite de intentos, los enlaces de recuperación vencen a los 15 minutos y las becas se identifican con UUID públicos. CORS acepta solo orígenes exactos y los secretos viven fuera del repositorio.\n\nDiseño. La interfaz es azul y blanca, sobria y pensada para leer. En el teléfono, la búsqueda queda fija arriba y los filtros se abren en un panel al alcance del pulgar, como en una tienda. Se cuida el contraste AA, el uso con teclado y la preferencia de reducir movimiento.',
+        en: 'Search. The explorer is public and needs no account. It handles accents, capitals, plurals and abbreviations: "uc" finds Universidad Católica and "usach" finds Universidad de Santiago. Results can be filtered by region, category, institution and scholarship type, and each filter only offers options that return results with the others already chosen. There are direct views for open applications and for national and JUNAEB benefits, sorting by relevance, deadline or amount, and everything lives in the URL so a search can be shared or resumed.\n\nScholarship pages. Each one shows the benefit, amount, dates, requirements, documents and a button to the official call. Status is worked out from the current date in Chile: open, upcoming, available every year, closed, dates to be confirmed or under review. When the official source does not publish a detail, the page says so instead of guessing.\n\nProfile, recommendations and favourites. With an account, students save their household income band, grades, region and institution. Recommendations put scholarships from their own institution first, then national and regional ones, and leave out closed scholarships and those internal to other institutions. A requirement the scholarship does not publish never rules it out.\n\nAdministration. A role-restricted panel lets administrators create, edit and delete scholarships, manage users and import CSV files. Imports validate the whole file, detect text with broken encoding and save nothing if any row fails. If two people edit the same scholarship, the second one gets a warning instead of overwriting the change.\n\nData. Initial collection uses Python and Scrapy. It produced 568 candidate scholarships, which were checked against official sources before deciding which ones entered the catalogue. Corrections are applied in documented batches, with a database backup taken first.\n\nArchitecture. The frontend is a React 19 application with TypeScript, Vite and Tailwind CSS, published on Vercel. It consumes a REST API built with Java 17 and Spring Boot, using Spring Data JPA and PostgreSQL 17, which runs in Docker containers on Oracle Cloud behind Nginx with HTTPS.\n\nSecurity. Sessions use JWT and stop working when the password changes; passwords are stored with BCrypt. Login and email recovery have attempt limits, recovery links expire after 15 minutes and scholarships are identified by public UUIDs. CORS only accepts exact origins and secrets live outside the repository.\n\nDesign. The interface is blue and white, restrained and built for reading. On phones, search stays pinned at the top and filters open in a panel within thumb reach, like a store. AA contrast, keyboard use and the reduced-motion preference are all covered.',
       },
       technologies: [
         'React',
         'TypeScript',
         'Tailwind CSS',
         'Spring Boot',
+        'Spring Security',
         'PostgreSQL',
+        'Docker',
         'Playwright',
+        'GitHub Actions',
         'Python',
         'Scrapy',
       ],
       repository: 'https://github.com/BenjaAranda/BecasFind',
+      demo: 'https://becasfind.vercel.app',
       image: {
         url: '/projects/becasfind/inicio.webp',
         alt: {
-          es: 'Inicio de BecasFind, capturado desde el frontend del repositorio en un entorno local.',
-          en: 'BecasFind home page, captured from the repository frontend in a local environment.',
+          es: 'Inicio de BecasFind: buscador de becas, accesos rápidos a beneficios estatales y postulaciones abiertas, y botón para explorar sin cuenta.',
+          en: 'BecasFind home page: scholarship search, shortcuts to national benefits and open applications, and a button to explore without an account.',
         },
       },
       gallery: [
         {
           url: '/projects/becasfind/catalogo.webp',
           alt: {
-            es: 'Buscador de BecasFind ejecutado localmente, con filtros por RSH, NEM, región, tipo, institución y categoría.',
-            en: 'Locally running BecasFind catalogue with filters for household income band, grades, region, scholarship type, institution and category.',
+            es: 'Catálogo completo con 512 becas y el filtro de categoría abierto: centros de formación técnica, institutos, municipalidades, organismos del Estado y universidades.',
+            en: 'Full catalogue of 512 scholarships with the category filter open: technical training centres, institutes, municipalities, government bodies and universities.',
+          },
+        },
+        {
+          url: '/projects/becasfind/busqueda.webp',
+          alt: {
+            es: 'Búsqueda de «universidad católica»: 22 becas ordenadas por relevancia, con estado, institución, tipo y resumen del beneficio.',
+            en: 'Search for "universidad católica": 22 scholarships sorted by relevance, with status, institution, type and a summary of the benefit.',
+          },
+        },
+        {
+          url: '/projects/becasfind/abiertas.webp',
+          alt: {
+            es: 'Vista de postulaciones abiertas y próximas, con la fecha de cierre y los días que quedan para postular.',
+            en: 'Open and upcoming applications view, with closing dates and the days left to apply.',
           },
         },
         {
           url: '/projects/becasfind/detalle.webp',
           alt: {
-            es: 'Ficha local de una beca con institución, cobertura, fechas, requisitos y acceso a la convocatoria oficial.',
-            en: 'Local scholarship detail page showing institution, coverage, dates, requirements and a link to the official call.',
+            es: 'Ficha de la Beca Presidente de la República: beneficio, monto, fechas de postulación, requisitos y enlace a la convocatoria oficial.',
+            en: 'Beca Presidente de la República page: benefit, amount, application dates, requirements and a link to the official call.',
+          },
+        },
+        {
+          url: '/projects/becasfind/movil.webp',
+          alt: {
+            es: 'BecasFind en el teléfono: inicio, explorador con búsqueda fija, panel de filtros y ficha de una beca.',
+            en: 'BecasFind on a phone: home page, explorer with pinned search, filter panel and a scholarship page.',
+          },
+        },
+        {
+          url: '/projects/becasfind/recomendadas.webp',
+          alt: {
+            es: 'Recomendaciones según el RSH, NEM, región e institución de una cuenta de demostración, con las becas de su casa de estudios primero.',
+            en: 'Recommendations based on the income band, grades, region and institution of a demo account, with its own institution’s scholarships first.',
+          },
+        },
+        {
+          url: '/projects/becasfind/perfil.webp',
+          alt: {
+            es: 'Perfil académico de una cuenta de demostración, con los datos que se usan para recomendar becas.',
+            en: 'Academic profile of a demo account, with the details used to recommend scholarships.',
+          },
+        },
+        {
+          url: '/projects/becasfind/favoritos.webp',
+          alt: {
+            es: 'Becas favoritas guardadas en una cuenta de demostración para comparar condiciones y plazos.',
+            en: 'Favourite scholarships saved in a demo account to compare conditions and deadlines.',
+          },
+        },
+        {
+          url: '/projects/becasfind/admin-catalogo.webp',
+          alt: {
+            es: 'Panel de administración en un entorno local: búsqueda, estado de cada beca, importación CSV y creación de nuevas fichas.',
+            en: 'Administration panel in a local environment: search, status of each scholarship, CSV import and creation of new listings.',
           },
         },
         {
           url: '/projects/becasfind/admin-beca.webp',
           alt: {
-            es: 'Formulario administrativo local para crear una beca y registrar sus fechas, requisitos y descripciones.',
-            en: 'Local administration form for creating a scholarship and recording its dates, requirements and descriptions.',
+            es: 'Edición de una beca en el panel local: tipo, institución, cobertura, enlace oficial, fechas y descripciones.',
+            en: 'Editing a scholarship in the local panel: type, institution, coverage, official link, dates and descriptions.',
           },
         },
       ],
       results: {
-        es: 'El informe final documenta 67 casos de prueba y una matriz de trazabilidad. Las imágenes seleccionadas muestran la portada, el catálogo, el detalle y la administración en un entorno local; no se publican credenciales, conexiones de base de datos ni datos de usuarios.',
-        en: 'The final report documents 67 test cases and a traceability matrix. The selected images show the landing page, catalogue, detail view and administration in a local environment; credentials, database connections and user data are not published.',
+        es: 'La plataforma está publicada en becasfind.vercel.app y se puede usar gratis y sin cuenta. En diciembre de 2026 el catálogo reúne 512 becas de 320 instituciones y municipalidades, con cobertura en las 16 regiones.\n\nEl repositorio incluye 204 pruebas de backend con JUnit y 131 pruebas de navegador con Playwright, que se ejecutan en Chromium y Firefox. GitHub Actions corre la suite en cada pull request, repite las pruebas críticas sobre PostgreSQL 17 real y vigila el tamaño de los archivos, la velocidad de carga y el tiempo de respuesta de la búsqueda con 5.000 becas de prueba. El proyecto de título dejó además un plan de 67 casos de prueba con su matriz de trazabilidad.',
+        en: 'The platform is live at becasfind.vercel.app and can be used for free without an account. As of December 2026 the catalogue holds 512 scholarships from 320 institutions and municipalities, covering all 16 regions.\n\nThe repository includes 204 backend tests with JUnit and 131 browser tests with Playwright, run in both Chromium and Firefox. GitHub Actions runs the suite on every pull request, repeats the critical tests on a real PostgreSQL 17 database and monitors file size, loading speed and search response time with 5,000 test scholarships. The capstone also produced a plan of 67 test cases with its traceability matrix.',
       },
       lessons: {
-        es: 'Unir búsqueda, perfiles y preparación de datos. El repositorio contiene pruebas Playwright de portada, inicio de sesión, búsqueda y detalle de beca; no se presentan aquí como pruebas aprobadas en esta revisión. Proyecto en equipo; el repositorio atribuye infraestructura y despliegue a José Naour.',
-        en: 'Connecting search, profiles and data preparation. The repository includes Playwright tests for the landing page, login, search and scholarship detail; this review does not claim they passed. A team project; the repository credits José Naour with infrastructure and deployment.',
+        es: 'Lo más difícil no fue programar el buscador, sino que los datos fueran confiables. Aprendí a separar lo confirmado de lo desconocido y a mostrar esa diferencia, porque una fecha inventada puede costarle una beca a alguien.\n\nTambién aprendí lo que cambia al pasar de un proyecto académico a uno publicado: respaldos antes de cada cambio, migraciones controladas, límites de uso, pruebas que se parecen al entorno real y un plan para volver atrás.',
+        en: 'The hardest part was not building the search but making the data trustworthy. I learned to separate what is confirmed from what is unknown and to show that difference, because an invented date can cost someone a scholarship.\n\nI also learned what changes when an academic project goes live: backups before every change, controlled migrations, usage limits, tests that resemble the real environment and a plan to roll back.',
       },
     },
     {

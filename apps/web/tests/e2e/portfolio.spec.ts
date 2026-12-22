@@ -59,6 +59,10 @@ test('BecasFind has a working detail page and supplied links', async ({ page }) 
     'href',
     'https://github.com/BenjaAranda/BecasFind',
   );
+  await expect(page.getByRole('link', { name: 'Ver sitio en vivo' })).toHaveAttribute(
+    'href',
+    /^https:\/\/becasfind\.vercel\.app\/?$/,
+  );
 });
 
 test('header remains visible and layouts fit narrow phones and tablets', async ({ page }) => {
@@ -344,13 +348,17 @@ test('stack tools have distinct labels and learning icons', async ({ page }) => 
   expect(await sql.evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe('1px');
 });
 
-test('all project previews keep their complete images visible', async ({ page }) => {
+test('project previews fill their cards unless cropping would lose text', async ({ page }) => {
   for (const route of ['/es', '/es/proyectos']) {
     await page.goto(route);
-    const previews = page.locator('.project-card .media img');
-    expect(await previews.count()).toBe(route === '/es' ? 4 : 7);
-    for (const preview of await previews.all()) {
-      await expect(preview).toHaveCSS('object-fit', 'contain');
+    const cards = page.locator('.project-card');
+    await expect(cards).toHaveCount(route === '/es' ? 4 : 7);
+    for (const card of await cards.all()) {
+      const title = (await card.locator('h3').textContent())?.trim() ?? '';
+      await expect(card.locator('.media img')).toHaveCSS(
+        'object-fit',
+        ['SIVIS', 'CasosPrueba'].includes(title) ? 'contain' : 'cover',
+      );
     }
   }
 });
@@ -422,7 +430,7 @@ test('project pages provide a clear route back home without arrow icons', async 
 test('project images open at full size without a separate gallery button', async ({ page }) => {
   await page.goto('/es/proyectos/becasfind');
   const imageLinks = page.locator('.project-figure .project-image-link');
-  await expect(imageLinks).toHaveCount(4);
+  await expect(imageLinks).toHaveCount(11);
   await expect(page.getByText('Abrir imagen completa', { exact: true })).toHaveCount(0);
   for (const link of await imageLinks.all()) {
     const href = await link.getAttribute('href');

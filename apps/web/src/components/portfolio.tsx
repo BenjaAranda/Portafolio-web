@@ -58,6 +58,19 @@ export function EmptyProjects({ locale }: { locale: Locale }) {
   );
 }
 
+// Card covers fill the frame. SIVIS and CasosPrueba lose text when cropped, so they
+// stay whole over their own background colour; DepartamentoT7 shifts to show the whole flat.
+const cardMediaClass: Record<string, string> = {
+  'departamento-t7': 'media-card-lower',
+  sivis: 'media-card-whole',
+  'casos-prueba': 'media-card-whole media-card-whole--top',
+};
+
+// The app captures are portrait; the card uses a landscape cover made from them.
+const cardCovers: Record<string, string> = {
+  'levelup-mobile': '/projects/levelup-mobile/portada.webp',
+};
+
 export function ProjectCard({ project, locale }: { project: Project; locale: Locale }) {
   const c = copy[locale];
   return (
@@ -70,10 +83,10 @@ export function ProjectCard({ project, locale }: { project: Project; locale: Loc
           aria-hidden="true"
         >
           <Media
-            image={project.image}
+            image={{ ...project.image, url: cardCovers[project.slug] ?? project.image.url }}
             locale={locale}
             sizes="(max-width: 960px) 100vw, 50vw"
-            className={project.slug === 'levelup-mobile' ? 'media-mobile-card' : ''}
+            className={cardMediaClass[project.slug]}
           />
         </PortfolioLink>
       ) : (
