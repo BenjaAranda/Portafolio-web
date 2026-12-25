@@ -430,7 +430,7 @@ test('project pages provide a clear route back home without arrow icons', async 
 test('project images open at full size without a separate gallery button', async ({ page }) => {
   await page.goto('/es/proyectos/becasfind');
   const imageLinks = page.locator('.project-figure .project-image-link');
-  await expect(imageLinks).toHaveCount(11);
+  await expect(imageLinks).toHaveCount(12);
   await expect(page.getByText('Abrir imagen completa', { exact: true })).toHaveCount(0);
   for (const link of await imageLinks.all()) {
     const href = await link.getAttribute('href');
