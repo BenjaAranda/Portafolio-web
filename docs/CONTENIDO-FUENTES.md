@@ -1,5 +1,12 @@
 # Contenido incorporado el 19 de septiembre de 2026
 
+## BecasFind actualizado · 25 de diciembre de 2026
+
+- Ficha revisada contra el commit `6e31fd4` del repositorio y el sitio en producción. Las cifras y capturas de este apartado reemplazan las del 21 de diciembre.
+- Cifras: 781 becas, 322 instituciones y 16 regiones en la API pública; 82 fichas en `catalogo-solo-administracion.txt`; 217 métodos `@Test`; 151 pruebas de Playwright en dos navegadores (`playwright test --list`). El flujo Quality de `main` figuraba aprobado; las suites no se ejecutaron aquí.
+- Diez capturas nuevas; inicio y perfil no cambiaron. Las públicas vienen de producción. Recomendadas, favoritos y administración vienen de la aplicación en local con cuentas de demostración.
+- El panel local muestra 839 becas: las 781 públicas y 58 de las 82 apartadas, que son las que se habían leído antes por la API pública. No es el total de producción.
+
 ## SIVIS renovado · 22 de diciembre de 2026
 
 - Textos y capturas rehechos a partir del informe de práctica v1.0 y sus figuras, el diagrama de procesos y la portada, entregados por el propietario. Sustituyen las seis imágenes anteriores; se conserva `diagrama.webp`, que es la figura del Anexo 6 (posterior al PDF v3.0).

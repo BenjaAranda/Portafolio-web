@@ -28,6 +28,7 @@ export function Media({
     '/projects/becasfind/recomendadas.webp': '1440 / 900',
     '/projects/becasfind/perfil.webp': '1440 / 900',
     '/projects/becasfind/favoritos.webp': '1440 / 900',
+    '/projects/becasfind/admin-dashboard.webp': '1440 / 900',
     '/projects/becasfind/admin-catalogo.webp': '1440 / 900',
     '/projects/becasfind/admin-beca.webp': '1440 / 900',
     '/projects/levelup-react/inicio.webp': '1900 / 1073',
