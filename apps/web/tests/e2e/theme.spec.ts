@@ -47,3 +47,34 @@ test('credential IDs show next to the dates, without a toggle', async ({ page })
   await expect(card.locator('.credential-dates dt').last()).toHaveText('ID de la credencial');
   await expect(page.locator('.credential-details')).toHaveCount(0);
 });
+
+test('the contact sketch fades with the theme instead of flashing a box', async ({ page }) => {
+  await page.goto('/es');
+  const sketch = () =>
+    page.locator('.contact-section').evaluate((section) => {
+      const style = getComputedStyle(section, '::before');
+      return { filter: style.filter, mask: style.maskImage, color: style.backgroundColor };
+    });
+  const light = await sketch();
+  expect(light.filter).toBe('none');
+  expect(light.mask).toContain('boceto-lineas.webp');
+  await page.getByRole('button', { name: 'Activar modo oscuro' }).click();
+  await expect.poll(async () => (await sketch()).color).toBe('rgba(255, 255, 255, 0.2)');
+  expect((await sketch()).filter).toBe('none');
+});
+
+test('the logo shows left of the name on every phone width', async ({ page }) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto('/es');
+    const logo = page.locator('.header .brand-symbol');
+    await expect(logo).toBeVisible();
+    const [logoBox, wordmark, actions] = await Promise.all([
+      logo.boundingBox(),
+      page.locator('.header .wordmark').boundingBox(),
+      page.locator('.header .nav-actions').boundingBox(),
+    ]);
+    expect(logoBox!.x).toBeLessThanOrEqual(wordmark!.x + 1);
+    expect(wordmark!.x + wordmark!.width).toBeLessThanOrEqual(actions!.x);
+  }
+});
