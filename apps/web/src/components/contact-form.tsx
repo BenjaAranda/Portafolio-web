@@ -1,12 +1,19 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useForm, ValidationError } from '@formspree/react';
 import { copy } from '@/lib/i18n';
 import type { Locale } from '@/lib/model';
+import { messageSentEvent } from './mascot';
 
 export function ContactForm({ locale }: { locale: Locale }) {
   const c = copy[locale];
   const [state, handleSubmit] = useForm('xvkglanb');
+
+  // Perla, the cat above the footer, celebrates a delivered message.
+  useEffect(() => {
+    if (state.succeeded) window.dispatchEvent(new Event(messageSentEvent));
+  }, [state.succeeded]);
 
   if (state.succeeded) {
     return <div className="contact-form-success" role="status">{c.formSuccess}</div>;

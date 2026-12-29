@@ -15,6 +15,7 @@ import { ExternalIcon, SocialIcon } from './icons';
 import { NetworkBackdrop } from './network-backdrop';
 import { CopyEmail } from './copy-email';
 import { ContactForm } from './contact-form';
+import { Mascot } from './mascot';
 import { Media } from './media';
 import { BrandMark } from './brand-mark';
 import { Credentials } from './credentials';
@@ -425,6 +426,7 @@ export function Contact({ data, locale }: { data: Portfolio; locale: Locale }) {
           </div>
         </div>
       </div>
+      <Mascot locale={locale} />
     </section>
   );
 }
