@@ -1888,6 +1888,47 @@ html[data-theme='light'] .contact-field textarea {
   box-shadow: inset 0 0 0 1px var(--success-soft);
 }
 
+/* Perla, the pixel cat on the line above the footer (mascot.tsx). The canvas
+   spans the page and never takes the pointer, so what is behind stays usable. */
+.contact-section {
+  padding-bottom: 176px;
+}
+.mascot {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 400px;
+  pointer-events: none;
+}
+.mascot canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.mascot-tag {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 250ms;
+}
+.mascot-tag.is-visible {
+  opacity: 1;
+}
+html[data-mascot='over'] {
+  cursor: grab;
+}
+html[data-mascot='held'],
+html[data-mascot='held'] * {
+  cursor: grabbing;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -2833,5 +2874,16 @@ html[data-theme='light'] .project-figure .media {
   .all-projects-button {
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+}
+
+@media (max-width: 980px) {
+  .contact-section {
+    padding-bottom: 176px;
+  }
+}
+@media (max-width: 599px) {
+  .contact-section {
+    padding-bottom: 140px;
   }
 }
