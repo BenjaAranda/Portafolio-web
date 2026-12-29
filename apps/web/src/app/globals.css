@@ -60,9 +60,8 @@ html[data-theme='dark'] {
   /* Logos that are drawn in black need a light treatment on dark surfaces */
   --dark-logo-filter: invert(1);
   --section-photo-opacity: 0.07;
-  --contact-photo-opacity: 0.2;
+  --contact-sketch: rgb(255 255 255 / 20%);
   --hero-photo-opacity: 0.22;
-  --sketch-filter: invert(1);
   --network-opacity: 0.28;
   --network-line: 245 197 24;
   --network-dot: 255 214 90;
@@ -111,9 +110,8 @@ html[data-theme='light'] {
 
   --dark-logo-filter: none;
   --section-photo-opacity: 0.05;
-  --contact-photo-opacity: 0.16;
+  --contact-sketch: rgb(0 0 0 / 16%);
   --hero-photo-opacity: 0.17;
-  --sketch-filter: none;
   --network-opacity: 0.22;
   --network-line: 30 100 215;
   --network-dot: 30 100 225;
@@ -616,11 +614,12 @@ html:not([data-theme='dark']) .theme-icon-sun {
 .contact-section::before {
   inset: 0 0 0 auto;
   width: min(48%, 640px);
-  background-image: url('/backgrounds/boceto.webp');
-  opacity: var(--contact-photo-opacity);
-  background-size: contain;
-  background-position: right bottom;
-  filter: var(--sketch-filter);
+  /* Only the lines are painted (the drawing is a transparent mask), so changing
+     the theme fades their colour with the page instead of flashing a grey box. */
+  background: var(--contact-sketch);
+  opacity: 1;
+  -webkit-mask: url('/backgrounds/boceto-lineas.webp') right bottom / contain no-repeat;
+  mask: url('/backgrounds/boceto-lineas.webp') right bottom / contain no-repeat;
 }
 .profile-stage::before {
   content: '';
@@ -2854,16 +2853,28 @@ html[data-theme='light'] .project-figure .media {
 
 @media (max-width: 380px) {
   .wordmark {
+    gap: 7px;
     font-size: 14px;
   }
   .brand-symbol {
-    display: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
   }
   .nav-shell {
     gap: var(--space-2);
   }
   .language {
     padding: 0 6px;
+  }
+}
+@media (max-width: 340px) {
+  .wordmark {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .language {
+    padding: 0 2px;
   }
 }
 
