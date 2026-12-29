@@ -1898,10 +1898,13 @@ html[data-theme='light'] .contact-field textarea {
   z-index: 1;
   inset: auto 0 0;
   height: 400px;
+  overflow-x: clip;
   pointer-events: none;
 }
 .mascot canvas {
-  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   image-rendering: pixelated;
@@ -1917,6 +1920,29 @@ html[data-theme='light'] .contact-field textarea {
   white-space: nowrap;
   opacity: 0;
   transition: opacity 250ms;
+}
+.mascot-touch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (any-pointer: coarse) {
+  .mascot-touch {
+    pointer-events: auto;
+  }
+}
+/* While a finger is on her, the phone must not select text or open its menu. */
+html[data-mascot='press'] body,
+html[data-mascot='press'] body *,
+html[data-mascot='held'] body,
+html[data-mascot='held'] body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 .mascot-tag.is-visible {
   opacity: 1;
@@ -2885,5 +2911,13 @@ html[data-theme='light'] .project-figure .media {
 @media (max-width: 599px) {
   .contact-section {
     padding-bottom: 140px;
+  }
+}
+
+/* On phones she passes behind the main button, which stays whole and tappable. */
+@media (max-width: 760px) {
+  .contact-section .gmail-button {
+    position: relative;
+    z-index: 2;
   }
 }
