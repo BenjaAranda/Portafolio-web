@@ -28,3 +28,5 @@ Perla es la gata romana del propietario, dibujada en píxel. Vive sobre la líne
 - El lienzo nunca captura el puntero, así que los enlaces que quedan detrás siguen funcionando.
 - El código y las imágenes se cargan al acercarse al pie, y la animación se detiene fuera de pantalla.
 - Con `prefers-reduced-motion` no camina ni salta.
+- En pantallas táctiles una zona invisible (`.mascot-touch`) la sigue. Un toque la enoja, frotarla hacia los lados es hacerle cariño, mantener el dedo la levanta y un toque en el piso la llama. Deslizar hacia arriba o abajo sobre ella sigue desplazando la página.
+- En celulares pasa por detrás del botón "Abrir en Gmail".

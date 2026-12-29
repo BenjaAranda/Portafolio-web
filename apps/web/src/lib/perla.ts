@@ -208,6 +208,7 @@ export class Perla {
   private goal: Goal = null;
   private inbed = false;
   private lift = 0;
+  private called = false;
   private aim = '';
   private last = -9;
   private side = 1;
@@ -236,7 +237,7 @@ export class Perla {
     this.resize();
     this.x = this.W * start;
     this.resizer = new ResizeObserver(() => this.resize());
-    this.resizer.observe(canvas);
+    this.resizer.observe(canvas.parentElement ?? canvas);
     // Fuera de pantalla no se anima
     this.watcher = new IntersectionObserver((e) => {
       this.on = e[e.length - 1].isIntersecting;
@@ -260,10 +261,18 @@ export class Perla {
     this.watcher.disconnect();
   }
   resize() {
-    const r = this.canvas.getBoundingClientRect();
-    this.unit = r.width < 600 ? 3 : 4;
-    this.W = this.canvas.width = Math.ceil(r.width / this.unit);
-    this.H = this.canvas.height = Math.ceil(r.height / this.unit);
+    const { clientWidth, clientHeight } = this.canvas.parentElement ?? this.canvas;
+    const unit = clientWidth < 600 ? 3 : 4;
+    const W = Math.ceil(clientWidth / unit);
+    const H = Math.ceil(clientHeight / unit);
+    // Cambiar el tamaño borra el lienzo: solo se hace cuando de verdad cambió
+    if (unit === this.unit && W === this.W && H === this.H) return;
+    this.unit = unit;
+    this.W = this.canvas.width = W;
+    this.H = this.canvas.height = H;
+    // Tamaño exacto en píxeles enteros, para que el dibujo no se deforme
+    this.canvas.style.width = `${W * unit}px`;
+    this.canvas.style.height = `${H * unit}px`;
     this.x = cl(this.x || 0, 28, this.W - 28);
   }
   // Lugares fijos: la cama a la izquierda y los platos a la derecha
@@ -308,6 +317,27 @@ export class Perla {
     const w = this.lying || /walk|despertar/.test(this.state) ? 24 : 15,
       b = this.H - 1 - this.y - this.lift;
     return Math.abs(p.x - this.x) < w && p.y > b - this.height && p.y <= b + 2;
+  }
+  // Zona que ocupa, en píxeles del dibujo, para la pantalla táctil
+  get box() {
+    const half = this.lying || /walk|despertar/.test(this.state) ? 24 : 15;
+    const h = this.height + 3;
+    return { x: this.x - half, y: this.H - 1 - this.y - this.lift - h + 2, w: half * 2, h };
+  }
+  // Toque cerca de ella: manotazo si la alcanza, y si no, se acerca caminando
+  call(p: Point) {
+    this.ptr = p;
+    this.still = 0;
+    if (this.lying) return this.wake();
+    if (this.busy()) return;
+    if (this.seq) {
+      // En medio de un movimiento: atiende apenas se siente
+      this.called = true;
+      return;
+    }
+    this.called = false;
+    if (Math.hypot(p.x - this.x, p.y - (this.H - 22)) < 32) this.swat(1.3);
+    else if (!this.calm) this.walk(12, true);
   }
   // Camina hasta un punto y ahí hace algo
   go(x: number, then: () => void) {
@@ -368,6 +398,7 @@ export class Perla {
   }
   leave() {
     this.ptr = null;
+    this.called = false;
   }
   tap(p: Point) {
     if (this.over(p)) {
@@ -538,7 +569,8 @@ export class Perla {
           this.play('sentar', 'sit', rnd(3, 5));
       }
     } else if (s === 'sit') {
-      if (p) {
+      if (p && this.called) this.call(p);
+      else if (p) {
         this.left = Math.max(this.left, 1.4);
         // Si el cursor pasa por detrás, primero gira la cabeza y recién después el cuerpo
         if (dx * this.dir < -9) {

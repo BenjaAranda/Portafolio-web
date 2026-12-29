@@ -18,12 +18,14 @@ const readTheme = () => (document.documentElement.dataset.theme === 'dark' ? 'da
 export function Mascot({ locale }: { locale: Locale }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const tagRef = useRef<HTMLSpanElement>(null);
+  const touchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const tag = tagRef.current;
+    const touch = touchRef.current;
     const section = canvas?.closest('section');
-    if (!canvas || !tag || !section) return;
+    if (!canvas || !tag || !touch || !section) return;
 
     let stop: (() => void) | undefined;
     let gone = false;
@@ -33,7 +35,7 @@ export function Mascot({ locale }: { locale: Locale }) {
         if (!entry.isIntersecting) return;
         near.disconnect();
         void import('@/lib/perla').then(({ Perla }) => {
-          if (!gone) stop = start(new Perla(canvas, readTheme()), canvas, tag, section);
+          if (!gone) stop = start(new Perla(canvas, readTheme()), canvas, tag, touch, section);
         });
       },
       { rootMargin: '400px' },
@@ -49,6 +51,7 @@ export function Mascot({ locale }: { locale: Locale }) {
   return (
     <div className="mascot">
       <canvas ref={canvasRef} role="img" aria-label={copy[locale].mascotLabel} />
+      <div ref={touchRef} className="mascot-touch" aria-hidden="true" />
       <span ref={tagRef} className="mascot-tag" aria-hidden="true">
         {copy[locale].mascot}
       </span>
@@ -56,18 +59,33 @@ export function Mascot({ locale }: { locale: Locale }) {
   );
 }
 
-function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section: HTMLElement) {
+function start(
+  cat: Perla,
+  canvas: HTMLCanvasElement,
+  tag: HTMLElement,
+  touch: HTMLElement,
+  section: HTMLElement,
+) {
   const root = document.documentElement;
   const listeners = new AbortController();
   const { signal } = listeners;
-  let press: { x: number; y: number; on: boolean; far: boolean; mouse: boolean } | null = null;
+  let press: {
+    x: number;
+    y: number;
+    on: boolean;
+    far: boolean;
+    mouse: boolean;
+    rub: number;
+    lastX: number;
+  } | null = null;
   let hold = 0;
+  let linger = 0;
   let frame = 0;
   let tagUntil = performance.now() + 5000;
 
   const free = (event: Event) =>
     !(event.target instanceof Element && event.target.closest(INTERACTIVE));
-  const cursor = (value: '' | 'over' | 'held') => {
+  const cursor = (value: '' | 'over' | 'press' | 'held') => {
     if (value) root.dataset.mascot = value;
     else delete root.dataset.mascot;
   };
@@ -89,8 +107,14 @@ function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section:
       tagUntil = now + 900;
     tag.classList.toggle('is-visible', now < tagUntil && !/held|fall/.test(cat.state));
     const width = tag.offsetWidth;
-    const x = Math.min(canvas.clientWidth - width - 16, Math.max(16, cat.x * cat.unit - width / 2));
+    const x = Math.min(root.clientWidth - width - 16, Math.max(16, cat.x * cat.unit - width / 2));
     tag.style.transform = `translateX(${Math.round(x)}px)`;
+    // On touch screens this invisible box follows her, so a long press lands on
+    // it and never on the text or the buttons of the page.
+    const box = cat.box;
+    touch.style.width = `${box.w * cat.unit}px`;
+    touch.style.height = `${box.h * cat.unit}px`;
+    touch.style.transform = `translate(${Math.round(box.x * cat.unit)}px, ${Math.round(box.y * cat.unit)}px)`;
     frame = requestAnimationFrame(placeTag);
   };
   frame = requestAnimationFrame(placeTag);
@@ -98,7 +122,8 @@ function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section:
   window.addEventListener(
     'pointerdown',
     (event) => {
-      if (event.button !== 0) return;
+      if (event.button !== 0 || !event.isPrimary) return;
+      window.clearTimeout(linger);
       const p = cat.point(event.clientX, event.clientY);
       const on = free(event) && cat.over(p);
       press = {
@@ -107,10 +132,15 @@ function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section:
         on,
         far: false,
         mouse: event.pointerType === 'mouse',
+        rub: 0,
+        lastX: event.clientX,
       };
       if (!on) return;
       cat.move(event.clientX, event.clientY);
-      if (!press.mouse) hold = window.setTimeout(lift, 380);
+      if (!press.mouse) {
+        cursor('press');
+        hold = window.setTimeout(lift, 420);
+      }
     },
     { signal },
   );
@@ -125,12 +155,21 @@ function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section:
   window.addEventListener(
     'pointermove',
     (event) => {
+      if (!event.isPrimary) return;
       if (press) {
         const distance = Math.hypot(event.clientX - press.x, event.clientY - press.y);
         if (distance > 10) window.clearTimeout(hold);
         if (distance > 8) {
           press.far = true;
           if (press.on && press.mouse && cat.state !== 'held') lift();
+        }
+        // A finger has no hover: stroking her sideways is what pets her.
+        if (press.on && !press.mouse && cat.state !== 'held') {
+          press.rub += Math.abs(event.clientX - press.lastX);
+          press.lastX = event.clientX;
+          cat.move(event.clientX, event.clientY);
+          if (press.rub > 60) cat.caress();
+          return;
         }
       }
       const p = cat.point(event.clientX, event.clientY);
@@ -141,34 +180,47 @@ function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section:
         return;
       }
       cat.move(event.clientX, event.clientY);
-      if (cat.state !== 'held') cursor(free(event) && cat.over(p) ? 'over' : '');
+      if (cat.state !== 'held' && event.pointerType === 'mouse')
+        cursor(free(event) && cat.over(p) ? 'over' : '');
     },
     { signal, passive: true },
   );
   const release = (event: PointerEvent) => {
+    if (!event.isPrimary) return;
     window.clearTimeout(hold);
     const held = cat.state === 'held';
     cat.drop();
-    if (held) cursor('');
+    if (held || event.pointerType !== 'mouse') cursor('');
     if (press?.on && !press.far && !held && event.type === 'pointerup' && cat.ptr) cat.tap(cat.ptr);
-    if (event.pointerType !== 'mouse') cat.leave();
+    if (event.pointerType !== 'mouse') {
+      const p = cat.point(event.clientX, event.clientY);
+      const nearby = p.y > cat.H - 60 && p.y < cat.H + 8;
+      if (event.type === 'pointerup' && press && !press.on && !press.far && free(event) && nearby) {
+        // A tap next to her: she looks, swats or walks over, then loses interest.
+        cat.call(p);
+        linger = window.setTimeout(() => cat.leave(), 7500);
+      } else if (!press?.on || press.far || held) cat.leave();
+      else linger = window.setTimeout(() => cat.leave(), 2600);
+    }
     press = null;
   };
   window.addEventListener('pointerup', release, { signal });
   window.addEventListener('pointercancel', release, { signal });
   root.addEventListener(
     'pointerleave',
-    () => {
+    (event) => {
+      // A finger also "leaves" when it lifts; release() handles that.
+      if (event.pointerType !== 'mouse') return;
       if (cat.state !== 'held') cat.leave();
       cursor('');
     },
     { signal },
   );
   // On touch screens a long press picks her up; the page must not scroll then.
-  section.addEventListener(
+  touch.addEventListener(
     'touchmove',
     (event) => {
-      if (cat.state === 'held') event.preventDefault();
+      if (cat.state === 'held' && event.cancelable) event.preventDefault();
     },
     { signal, passive: false },
   );
@@ -192,6 +244,7 @@ function start(cat: Perla, canvas: HTMLCanvasElement, tag: HTMLElement, section:
     listeners.abort();
     themeObserver.disconnect();
     window.clearTimeout(hold);
+    window.clearTimeout(linger);
     cancelAnimationFrame(frame);
     cursor('');
     cat.destroy();
