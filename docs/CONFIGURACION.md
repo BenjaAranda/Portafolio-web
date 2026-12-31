@@ -25,9 +25,9 @@ Sin ID se usa la vista inicial. Con ID se exige contenido válido de Sanity; un 
 5. Vercel usa automáticamente su dominio de producción como origen canónico. Al conectar un dominio propio, establecer `SITE_URL` con ese origen HTTPS y volver a desplegar.
 6. Probar build, metadata, CV, contacto, enlaces y publicación CMS antes de activar `SITE_READY=true` en producción y volver a desplegar.
 
-Vercel Hobby queda sujeto a sus condiciones personales/no comerciales y cuotas actuales. El proyecto `portafolio-web` está desplegado con contenido de Sanity y conectado al repositorio `BenjaAranda/Portafolio-web`, con `main` como rama de producción. La publicación permanece con `SITE_READY=false` hasta la revisión final.
+Vercel Hobby queda sujeto a sus condiciones personales/no comerciales y cuotas actuales. El proyecto `portafolio-web` está desplegado con contenido de Sanity y conectado al repositorio `BenjaAranda/Portafolio-web`, con `main` como rama de producción. Production usa `SITE_READY=true`, así que el sitio es indexable; los previews siguen noindex.
 
-El alias gratuito de producción es `https://benjamin-aranda.vercel.app`. `apps/web/vercel.json` lo reasigna automáticamente a cada despliegue y `SITE_URL` debe conservar ese mismo origen para metadata, sitemap y enlaces canónicos.
+La dirección oficial es `https://benjaminaranda.dev` (`www` redirige a ella). En Production, `SITE_URL` debe conservar ese mismo origen, sin `/` final, para metadata, sitemap y enlaces canónicos. La dirección anterior de `vercel.app` sigue funcionando sin redirección: `apps/web/vercel.json` reasigna ese alias automáticamente a cada despliegue.
 
 ## Formulario de contacto
 
@@ -59,6 +59,6 @@ La proyección con `before()` cubre retiradas y eliminaciones. El webhook `Porta
 
 Opcional: configurar `CLOUDFLARE_ANALYTICS_TOKEN`. Se carga solo con `SITE_READY=true` fuera de preview. El aviso de privacidad refleja la activación real. No hay eventos personalizados ni cookies publicitarias.
 
-## Pendientes antes de producción
+## Pendientes de contenido
 
-Preparar el CV en inglés, revisar la versión inglesa y el contenido editorial, decidir el dominio definitivo y hacer una revisión final antes de activar `SITE_READY=true`. Hay un respaldo de Sanity en `backups/` (excluido de Git). Noindex es una indicación a buscadores y no un control de acceso; usar Deployment Protection de Vercel si se necesita una preview privada.
+Preparar el CV en inglés y revisar la versión inglesa y el contenido editorial. Hay un respaldo de Sanity en `backups/` (excluido de Git). Noindex es una indicación a buscadores y no un control de acceso; usar Deployment Protection de Vercel si se necesita una preview privada.
